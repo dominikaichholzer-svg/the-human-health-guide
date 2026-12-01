@@ -983,10 +983,6 @@
           <textarea id="plan_kunden_text" placeholder="z. B. 3 CC über Testboxen (20 Stück verschicken), 2 CC über ein WhatsApp-Event am 10. und 24., 1,5 CC über C9"></textarea>
         </div>
         <div class="plan-sum" id="planSum"></div>
-        <div class="field">
-          <label for="plan_persoenlich_text">Was machst du diesen Monat persönlich?</label>
-          <textarea id="plan_persoenlich_text" maxlength="3000" placeholder="z. B. jeden Tag 5 neue Kontakte, 2 Präsentationen pro Woche, 10 Testboxen verschicken, Nachfassen bei allen Kundinnen vom November"></textarea>
-        </div>
 
         <div class="plan-sub">Dein Team</div>
         <div class="field">
@@ -1943,10 +1939,10 @@
         <div class="ck-bar"><span style="width:0%"></span></div>${statusHtml}
         ${c.ccSoFar == null ? '<div class="ck-status">Dein CC-Stand kommt aus deinen Wochenzahlen.</div>' : ''}
         <div class="ck-plans">
-          <div class="ck-plan"><div class="ck-pl">👤 Persönlich</div>${c.persoenlichText ? `<div class="ck-pt">${escHtml(c.persoenlichText)}</div>` : '<div class="ck-pt empty">Noch nicht eingetragen.</div>'}</div>
+          <div class="ck-plan"><div class="ck-pl">👤 Persönlich</div>${c.kundenText ? `<div class="ck-pt">${escHtml(c.kundenText)}</div>` : '<div class="ck-pt empty">Noch nicht eingetragen.</div>'}</div>
           <div class="ck-plan"><div class="ck-pl">👥 Mit dem Team</div>${c.teamText ? `<div class="ck-pt">${escHtml(c.teamText)}</div>` : '<div class="ck-pt empty">Noch nicht eingetragen.</div>'}${c.teamCc ? `<div class="ck-pcc">Team-Ziel: ${fmtCc(c.teamCc)} CC</div>` : ''}</div>
         </div>
-        ${!c.persoenlichText || !c.teamText ? '<button type="button" class="btn ck-plan-btn" id="ckPlanBtn2">Planung ergänzen</button>' : ''}`;
+        ${!c.teamText ? '<button type="button" class="btn ck-plan-btn" id="ckPlanBtn2">Planung ergänzen</button>' : ''}`;
       const b2 = document.getElementById('ckPlanBtn2'); if(b2) b2.addEventListener('click', () => switchTab('plan'));
       requestAnimationFrame(() => { block.querySelector('.ck-bar span').style.width = Math.min(100, pct) + '%'; });
     }
@@ -3280,10 +3276,10 @@
     let manual = {};
     try { manual = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch(e){ manual = {}; }
     // Was fehlt noch, damit sich Punkt 1 und 2 selbst abhaken?
-    const missPers = !plan ? ['Monatsplanung speichern'] : [plan.plan_cc == null && 'dein CC-Ziel', !plan.persoenlich_text && '„Was machst du diesen Monat persönlich?“'].filter(Boolean);
+    const missPers = !plan ? ['Monatsplanung speichern'] : [plan.plan_cc == null && 'dein CC-Ziel'].filter(Boolean);
     const missTeam = !plan ? ['Monatsplanung speichern'] : [plan.team_cc == null && 'die Team-CC', !plan.team_text && '„Was machst du diesen Monat mit deinem Team?“'].filter(Boolean);
     const items = [
-      { id:'pers', auto:true, miss: missPers, done: !!(plan && plan.plan_cc != null && plan.persoenlich_text), t:'Persönliche Monatsplanung', s:'Dein CC-Ziel, die Aufteilung und was du diesen Monat persönlich machst.', go:'plan', btn:'Zur Monatsplanung' },
+      { id:'pers', auto:true, miss: missPers, done: !!(plan && plan.plan_cc != null), t:'Persönliche Monatsplanung', s:'Dein CC-Ziel und wie du es aufteilst.', go:'plan', btn:'Zur Monatsplanung' },
       { id:'team', auto:true, miss: missTeam, done: !!(plan && plan.team_cc != null && plan.team_text), t:'Monatsplanung mit dem Team', s:'Team-CC und was du diesen Monat mit deinem Team machst. Am besten gleich mit jeder Partnerin ihre eigene Planung machen.', go:'plan', btn:'Zur Monatsplanung' },
       { id:'cc', done: !!manual.cc, t:'Letzten Monat abschließen', s:'Im „Monatsabschluss“ den Vormonat wählen: persönliche CC nachtragen, Eigenverbrauch, Global gesamt CC und 4CC-Partnerinnen aus FLP360.', go:'plan', btn:'Zum Monatsabschluss' },
       { id:'fbo', done: !!manual.fbo, t:'Alle FBO nachtragen', s:'Jede Geschäftspartnerin aus FLP360 in „Mein Team“ eintragen, mit Rang und wer sie gesponsert hat.', go:'team', btn:'Zu Mein Team' },
@@ -3347,7 +3343,6 @@
     set('plan_team', plan && plan.team_cc);
     set('plan_kunden', plan && plan.kunden_cc);
     set('plan_kunden_text', plan && plan.kunden_text);
-    set('plan_persoenlich_text', plan && plan.persoenlich_text);
     set('plan_team_text', plan && plan.team_text);
     updatePlanSums();
   }
@@ -3398,7 +3393,6 @@
           kunden_cc: document.getElementById('plan_kunden').value,
           kunden_text: document.getElementById('plan_kunden_text').value,
           team_cc: document.getElementById('plan_team').value,
-          persoenlich_text: document.getElementById('plan_persoenlich_text').value,
           team_text: document.getElementById('plan_team_text').value,
         }),
       });

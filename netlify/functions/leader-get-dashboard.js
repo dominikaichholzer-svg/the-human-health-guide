@@ -149,7 +149,7 @@ exports.handler = async function (event) {
         month: mk,
         planCc: plan ? Number(plan.plan_cc) : null,
         teamCc: plan && plan.team_cc != null ? Number(plan.team_cc) : null,
-        persoenlichText: (plan && plan.persoenlich_text) || null,
+        kundenText: (plan && plan.kunden_text) || null,
         teamText: (plan && plan.team_text) || null,
         ccSoFar,
         status: plan ? planStatus(Number(plan.plan_cc), ccSoFar, today) : null,
