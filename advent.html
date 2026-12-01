@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coach Oaki Team">
 <meta property="og:title" content="Dein Adventskalender · 24 Tage Zeit für dich">
-<meta property="og:description" content="Jeden Tag ein Türchen und fünf Minuten nur für dich. Mit Gewinnspiel um eine Geschenkbox. Vom 1. bis 24. Dezember.">
+<meta property="og:description" content="Jeden Tag ein Türchen und fünf Minuten nur für dich. Mit Gewinnspiel: Hauptpreis ein Städtetrip für 2 Personen, dazu mehrere Geschenkboxen. Vom 1. bis 24. Dezember.">
 <meta property="og:image" content="https://mein-quiz-health.netlify.app/og/advent-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -296,7 +296,7 @@
 
   <div class="banner red">
     <div class="row" style="justify-content:space-between; margin-bottom:6px;"><h3 style="margin:0;">🎁 Das Gewinnspiel</h3><span class="count" id="drawCount"></span></div>
-    <p>Zu gewinnen: <b>eine Geschenkbox von <span class="pname">…</span></b>, gepackt mit Lieblingsprodukten für die Feiertage. Mit jedem Mitmach-Türchen landest du im Lostopf. <span id="prizeLine"></span></p>
+    <p>Zu gewinnen: Hauptpreis ist ein <b>2-tägiger Städtetrip für 2 Personen</b>. Dazu verlost <span class="pname">…</span> <b>mehrere Geschenkboxen</b> mit Lieblingsprodukten für die Feiertage. Mit jedem Mitmach-Türchen landest du im Lostopf. <span id="prizeLine"></span></p>
     <div class="row"><button class="pill" type="button" id="howBtn">Wie komme ich in den Lostopf?</button></div>
   </div>
 
@@ -318,7 +318,7 @@
   // Türchen öffnen sich ab dem jeweiligen Tag (Wiener Zeit).
   // ?vorschau=1 öffnet alle Türchen (zum Korrekturlesen).
   // ============================================================
-  const PRIZE = 'eine Geschenkbox'; // Preis im Gewinnspiel, steht von Anfang an im Kalender
+  const PRIZE = 'mehrere Geschenkboxen'; // Preis im Gewinnspiel, steht von Anfang an im Kalender
   const YEAR = 2026;
   const slug = (location.pathname.match(/\/advent\/([a-z0-9-]+)/) || [])[1] || new URLSearchParams(location.search).get('p') || '';
   const preview = new URLSearchParams(location.search).get('vorschau') === '1';
@@ -416,7 +416,7 @@
       tease:'Noch <b>5 Mal schlafen</b>, dann kommt der Nikolaus zu dir: Hinter Türchen 6 wartet eine <b>Überraschung per Post</b>. Nicht verpassen!' },
     { t:'rabatt', prod:'lips', title:'Kleines Geschenk, große Freude', body:`<p>Der Lippenpflegestift mit Aloe Vera, Jojobaöl und Bienenwachs passt in jede Jackentasche und in jeden Adventskalender.</p><p>Als Mitbringsel, Wichtelgeschenk oder einfach für dich, wenn die Kälte an den Lippen zieht.</p>`,
       tease:'Noch <b>4 Mal schlafen</b> bis zur Nikolaus-Überraschung 🎅' },
-    { t:'rubbel', title:'Dein Rubbel-Los', body:`<p>Heute wird gerubbelt! Hinter dem goldenen Feld versteckt sich dein persönliches <b>Glückswort</b>.</p><p>Rubbel es mit dem Finger frei und schick es an {name}. <b>Das ist ein Los im Gewinnspiel</b> und erhöht deine Chance auf die Geschenkbox.</p>`,
+    { t:'rubbel', title:'Dein Rubbel-Los', body:`<p>Heute wird gerubbelt! Hinter dem goldenen Feld versteckt sich dein persönliches <b>Glückswort</b>.</p><p>Rubbel es mit dem Finger frei und schick es an {name}. <b>Das ist ein Los im Gewinnspiel</b> und erhöht deine Chance auf die Geschenkboxen und den Städtetrip.</p>`,
       words:['SCHNEEFLOCKE','LEBKUCHEN','STERNENGLANZ','ZIMTSTERN','KERZENSCHEIN','WINTERZAUBER','TANNENDUFT','GLÜHWÜRMCHEN'],
       tease:'Noch <b>3 Mal schlafen</b> bis zur Nikolaus-Überraschung 🎅' },
     { t:'rabatt', prod:'first', title:'Heizungsluft? Kurz aufsprühen', body:`<p>Drinnen trockene Heizungsluft, draußen Kälte: Die Haut kommt im Dezember kaum zur Ruhe.</p><p>Aloe First ist ein leichtes Pflegespray mit Aloe Vera und Propolis. Einmal aufsprühen, kurz einziehen lassen, fertig. Fühlt sich frisch an und fettet nicht.</p>`,
@@ -426,7 +426,7 @@
     { t:'special', gift:'nikolaus', title:'Der Nikolaus kommt zu dir 🎅', body:`<p>Heute hat {name} eine <b>kleine Überraschung für dich</b>, per Post direkt zu dir nach Hause. Gratis, ohne Kauf, ohne Haken.</p><p>Was drin ist? Bleibt eine Überraschung! Schick {name} einfach deine Adresse per WhatsApp.</p>`,
       giftNote:'Solange der Vorrat reicht. {name} nutzt deine Adresse nur für diese Überraschung.',
       tease:'Das nächste Geschenk wartet schon: <b>Türchen 12</b> ist das Halbzeit-Geschenk 🎁' },
-    { t:'foto', title:'Dein gemütlichster Moment', body:`<p>Heute zeigst du {name} dein schönstes Winter-Ritual: die Tasse Tee am Fenster, die Kuscheldecke, der Spaziergang im Schnee.</p><div class="chance">🎟️ Foto an {name} schicken = <b>1 Los mehr</b><span>Das erhöht deine Gewinnchance auf die Geschenkbox!</span></div>` },
+    { t:'foto', title:'Dein gemütlichster Moment', body:`<p>Heute zeigst du {name} dein schönstes Winter-Ritual: die Tasse Tee am Fenster, die Kuscheldecke, der Spaziergang im Schnee.</p><div class="chance">🎟️ Foto an {name} schicken = <b>1 Los mehr</b><span>Das erhöht deine Gewinnchance auf Geschenkboxen und Städtetrip!</span></div>` },
     { t:'tipp', img:'set8', title:'Geschenke, die wirklich ankommen', body:`<p>Die schönsten Geschenke sind die, die man selbst benutzt: Lippenpflege, eine gute Handcreme, eine Seife, die nach Urlaub riecht.</p><ul><li>Für die Kollegin: Aloe Lips mit einer kleinen Karte</li><li>Für die Mama: ein Pflegeset für die Hände</li><li>Für den Partner: etwas für nach dem Rasieren</li></ul><p>{name} stellt dir gern ein Set zusammen.</p>` },
     { t:'geschenk', icon:'🏋️', title:'Dein erstes Training gratis', body:`<p>Bewegung, die Spaß macht und in der Gruppe einfach leichter fällt: <b>Nico</b> bietet Gruppen-Fitness an, und mit diesem Türchen ist <b>dein erstes Training gratis</b>.</p><p>Egal ob du lange keinen Sport gemacht hast oder schon fit bist: Nico holt dich da ab, wo du stehst.</p>`,
       giftNote:'Schick {name} kurz eine Nachricht, dann bekommst du alle Infos zu Nicos Training und deinem Gratis-Termin.',
@@ -447,7 +447,7 @@
     { t:'special', gift:'haut', title:'Halbzeit-Geschenk: passend zu deiner Haut', body:`<p>Zwölf Türchen geschafft! Dein Geschenk zur Halbzeit kommt <b>per Post zu dir nach Hause</b>: eine kleine Pflege-Überraschung, ausgesucht passend zu deinem Haut-Check aus Türchen 11. Gratis, ohne Kauf.</p>`,
       giftNote:'Solange der Vorrat reicht. {name} nutzt deine Adresse nur für diese Überraschung.',
       tease:'Das größte Geschenk kommt zum Schluss: <b>Türchen 24</b> 🎁' },
-    { t:'foto', title:'Zeig {name} deinen Weihnachtsbaum', body:`<p>Ob prachtvoll geschmückt, minimalistisch oder noch im Netz vor der Tür: {name} will ihn sehen!</p><div class="chance">🎟️ Foto an {name} schicken = <b>1 Los mehr</b><span>Das erhöht deine Gewinnchance auf die Geschenkbox!</span></div>` },
+    { t:'foto', title:'Zeig {name} deinen Weihnachtsbaum', body:`<p>Ob prachtvoll geschmückt, minimalistisch oder noch im Netz vor der Tür: {name} will ihn sehen!</p><div class="chance">🎟️ Foto an {name} schicken = <b>1 Los mehr</b><span>Das erhöht deine Gewinnchance auf Geschenkboxen und Städtetrip!</span></div>` },
     { t:'rezept', prod:'ultra', title:'Protein-Kekse mit Zimt', body:`<p>Weihnachtskekse ohne Zucker und Butter, dafür mit Eiweiß. Saftig, schnell gemacht und mit etwa <b>90 kcal pro Keks</b>.</p>
       <div class="recipe"><h4>Zutaten für ca. 12 Kekse</h4><ul>
         <li>100 g zarte Haferflocken</li><li>50 g Forever Ultra Vanille</li><li>1 reife Banane</li><li>1 Ei</li><li>2 EL Mandelmus</li><li>1 TL Zimt und 1 Prise Lebkuchengewürz</li><li>1 TL Backpulver</li><li>30 g Zartbitterschokolade, gehackt (oder Cranberries)</li></ul>
@@ -482,7 +482,7 @@
       clip:{ full:true, src:'/img/advent/c9-video.mp4', poster:'/img/advent/c9-video.jpg', text:'Jetzt weißt du, was sie gefunden hat. Ton an! 🔊 Und hast du die Uhrzeit auf dem Handy entdeckt? Schick sie an {name}, das ist 1 Los mehr.' }, hunt23:true,
       tease:'<b>Morgen ist Heiligabend</b>, und hinter Türchen 24 wartet dein Dankeschön-Gutschein ⭐' },
     { t:'special', gift:'gutschein', title:'Danke, dass du dabei warst ❤️', body:`<p>24 Türchen, 24 Mal Zeit für dich. Als Dankeschön hat {name} hier dein größtes Geschenk:</p>` ,
-      after:`<p>Frohe Weihnachten von {name} und dem ganzen Team. Am 27.12. lost {name} die Geschenkbox aus, und am 30.01. seht ihr euch hoffentlich bei der Neujahrs-Challenge.</p>` },
+      after:`<p>Frohe Weihnachten von {name} und dem ganzen Team. Am 27.12. lost {name} die Geschenkboxen aus und schickt die aktivste Teilnehmerin ins Finale um den Städtetrip, und am 30.01. seht ihr euch hoffentlich bei der Neujahrs-Challenge.</p>` },
   ];
 
   // ---------- Datum (Wiener Zeit) ----------
@@ -899,12 +899,17 @@
   $('howBtn').addEventListener('click', () => showSheet(`<h2>So kommst du in den Lostopf</h2>
     <ol class="how"><li><b>Rubbel-Los und Rätsel:</b> In Türchen 3 rubbelst du dein Glückswort frei, in Türchen 19 errätst du ein Produkt. Beides schickst du an ${esc(partner.name)}.</li>
     <li><b>Fotos:</b> In den Türchen 7 und 13 schickst du ein Foto an ${esc(partner.name)}.</li>
-    <li><b>Wunsch:</b> In Türchen 22 schickst du deinen Wunsch für 2027.</li></ol>
-    <p>Jede Einsendung ist ein Los, also bis zu 5 Lose. Richtig oder falsch ist beim Rätsel egal. Mitmachen bis 24.12., am 27.12. lost ${esc(partner.name)} die Geschenkbox aus. Teilnahme kostenlos und ohne Kauf.</p>`));
+    <li><b>Wunsch:</b> In Türchen 22 schickst du deinen Wunsch für 2027.</li>
+    <li><b>Detektiv-Aufgabe:</b> Die Uhrzeit auf dem Handy im Film (Türchen 15 bis 23) schickst du an ${esc(partner.name)}.</li></ol>
+    <p>Jede Einsendung ist ein Los, also bis zu 6 Lose. Richtig oder falsch ist beim Rätsel egal. Mitmachen bis 24.12.</p>
+    <p><b>Geschenkboxen:</b> Am 27.12. lost ${esc(partner.name)} mehrere Geschenkboxen unter allen Losen aus.</p>
+    <p><b>Hauptpreis Städtetrip:</b> Wer bei ${esc(partner.name)} die meisten Lose hat, kommt ins Finale. Unter allen Finalistinnen und Finalisten aus allen Adventskalendern wird ein 2-tägiger Städtetrip für 2 Personen verlost. Teilnahme kostenlos und ohne Kauf.</p>`));
   $('termsBtn').addEventListener('click', () => showSheet(`<h2>Teilnahmebedingungen</h2>
-    <p><b>Veranstaltet</b> wird das Gewinnspiel von der Person, die dir diesen Kalender geschickt hat (${esc(partner.name)}), als unabhängige Forever-Partnerin oder unabhängiger Forever-Partner. Das Gewinnspiel steht in keiner Verbindung zu Meta, WhatsApp oder Forever Living Products.</p>
-    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jede Rätsel-Antwort (Türchen 19), jedes eigene Foto (Türchen 7, 13) und den Wunsch für 2027 (Türchen 22), höchstens 5 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr.</p>
-    <p><b>Gewinn und Auslosung:</b> Die Auslosung findet am 27.12.${YEAR} unter allen Losen bei ${esc(partner.name)} statt. Zu gewinnen ist ${esc(PRIZE)} von ${esc(partner.name)}. Die Gewinnerin oder der Gewinner wird per WhatsApp benachrichtigt. Eine Barauszahlung ist nicht möglich.</p>
+    <p><b>Veranstaltet</b> wird die Verlosung der Geschenkboxen von der Person, die dir diesen Kalender geschickt hat (${esc(partner.name)}), der Hauptpreis vom Coach Oaki Team, jeweils als unabhängige Forever-Partnerinnen und -Partner. Das Gewinnspiel steht in keiner Verbindung zu Meta, WhatsApp oder Forever Living Products.</p>
+    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jede Rätsel-Antwort (Türchen 19), jedes eigene Foto (Türchen 7, 13), den Wunsch für 2027 (Türchen 22) und die Uhrzeit aus dem Film (Türchen 15 bis 23), höchstens 6 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr.</p>
+    <p><b>Geschenkboxen:</b> Die Auslosung findet am 27.12.${YEAR} unter allen Losen bei ${esc(partner.name)} statt. Zu gewinnen sind ${esc(PRIZE)} von ${esc(partner.name)}.</p>
+    <p><b>Hauptpreis:</b> Ein 2-tägiger Städtetrip für 2 Personen. Jede Partnerin, die einen Adventskalender verschickt hat, benennt die Person mit den meisten Losen bei ihr für das Finale (bei Gleichstand entscheidet das Los). Unter allen Finalistinnen und Finalisten lost das Coach Oaki Team bis 31.12.${YEAR} den Städtetrip aus. Reiseziel und Termin werden mit der Gewinnerin oder dem Gewinner abgestimmt.</p>
+    <p><b>Benachrichtigung:</b> Gewinnerinnen und Gewinner werden per WhatsApp benachrichtigt. Eine Barauszahlung ist nicht möglich.</p>
     <p><b>Fotos:</b> Bitte nur eigene Fotos schicken, auf denen keine anderen Personen ohne deren Einverständnis zu sehen sind. Fotos werden nur mit deiner ausdrücklichen Zustimmung veröffentlicht.</p>
     <p><b>Daten:</b> Deine Nachricht und Telefonnummer werden nur zur Durchführung des Gewinnspiels genutzt und danach gelöscht, wenn du nichts anderes möchtest.</p>`));
 
