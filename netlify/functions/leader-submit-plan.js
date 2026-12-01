@@ -54,11 +54,8 @@ exports.handler = async function (event) {
     const auth = await requireLeader(event, payload);
     if (!auth.ok) return auth.response;
     const leaders = [auth.leader];
-    const saved = await pgrest('monthly_plans', {
-      method: 'POST',
-      query: 'on_conflict=leader_id,target_month',
-      prefer: 'resolution=merge-duplicates,return=representation',
-      body: [{
+    const txt = (v) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 3000) : null);
+    const row = {
         leader_id: leaders[0].id,
         target_month,
         plan_cc: planCc,
@@ -67,9 +64,25 @@ exports.handler = async function (event) {
         kunden_cc: cc(payload.kunden_cc),
         kunden_text: kundenText,
         team_cc: cc(payload.team_cc),
+        persoenlich_text: txt(payload.persoenlich_text),
+        team_text: txt(payload.team_text),
         updated_at: new Date().toISOString(),
-      }],
+    };
+    const save = (body) => pgrest('monthly_plans', {
+      method: 'POST',
+      query: 'on_conflict=leader_id,target_month',
+      prefer: 'resolution=merge-duplicates,return=representation',
+      body: [body],
     });
+    // Fehlen die Textspalten noch (supabase/monthly-plans-texte.sql), ohne sie speichern
+    let saved;
+    try {
+      saved = await save(row);
+    } catch (err) {
+      if (!(err.data && err.data.code === 'PGRST204')) throw err;
+      const { persoenlich_text, team_text, ...basic } = row;
+      saved = await save(basic);
+    }
     return { statusCode: 200, body: JSON.stringify({ success: true, plan: saved && saved[0] }) };
   } catch (err) {
     return { statusCode: 500, body: JSON.stringify({ error: 'Serverfehler', detail: err.message }) };

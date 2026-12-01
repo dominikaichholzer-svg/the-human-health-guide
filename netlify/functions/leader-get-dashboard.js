@@ -56,8 +56,9 @@ exports.handler = async function (event) {
     let plans = [];
     let plansAvailable = true;
     try {
+      // select=* : persoenlich_text und team_text sind spätere Spalten und dürfen noch fehlen
       plans = await pgrest('monthly_plans', {
-        query: `leader_id=eq.${leader.id}&target_month=in.(${pw.current},${pw.next})&select=target_month,plan_cc,sponsoring_cc,eigen_cc,kunden_cc,kunden_text,team_cc`,
+        query: `leader_id=eq.${leader.id}&target_month=in.(${pw.current},${pw.next})&select=*`,
       });
     } catch (e) { plansAvailable = false; plans = []; }
     const planInfo = {
@@ -136,6 +137,9 @@ exports.handler = async function (event) {
       cockpit = {
         month: mk,
         planCc: plan ? Number(plan.plan_cc) : null,
+        teamCc: plan && plan.team_cc != null ? Number(plan.team_cc) : null,
+        persoenlichText: (plan && plan.persoenlich_text) || null,
+        teamText: (plan && plan.team_text) || null,
         ccSoFar,
         status: plan ? planStatus(Number(plan.plan_cc), ccSoFar, today) : null,
         contacts: Math.max(dayContacts, weekContacts),

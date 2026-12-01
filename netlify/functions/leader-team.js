@@ -23,7 +23,18 @@ const { requireLeader, json } = require('./_lib/auth');
 const { STEP_KEYS, MEMBER_RANKS, loadTeams } = require('./_lib/team');
 const { memberSignals } = require('./_lib/signals');
 const { supportList, teamPattern } = require('./_lib/support');
-const { monthsBack, viennaTodayStr } = require('./_lib/ranks');
+const { monthsBack, viennaTodayStr, monthlyTotals } = require('./_lib/ranks');
+
+// Erster Montag eines Monats ("2026-11" -> "2026-11-02")
+function firstMondayOf(monthKey) {
+  const d = new Date(monthKey + '-01T00:00:00Z');
+  while (d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+const nextMonthFirst = (monthKey) => {
+  const [y, m] = monthKey.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
+};
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -93,7 +104,13 @@ exports.handler = async function (event) {
           if (r.four_cc_count != null) fourCc[k] = Number(r.four_cc_count);
         }
       } catch (e) { /* noch nicht eingerichtet */ }
-      return json(200, { ccMonth: t.ccMonth, months: t.months, ranks: MEMBER_RANKS, eigen, globalCc, fourCc, coachingReady: t.coachingReady, support, pattern, ...t.byLeader[leaderId] });
+      // Persönliche CC pro Monat (aus den Wochenzahlen, auch nachgetragene)
+      let personal = {};
+      try {
+        const wk = await pgrest('weekly_entries', { query: `leader_id=eq.${leaderId}&week_start=gte.${t.months[0]}-01&select=week_start,cc_stand` });
+        personal = monthlyTotals(wk || []);
+      } catch (e) { personal = {}; }
+      return json(200, { ccMonth: t.ccMonth, months: t.months, ranks: MEMBER_RANKS, eigen, globalCc, fourCc, personal, coachingReady: t.coachingReady, support, pattern, ...t.byLeader[leaderId] });
     }
 
     const p = payload;
@@ -229,6 +246,8 @@ exports.handler = async function (event) {
       const globalP = parseOwn(p.global_cc, 'Global gesamt CC');
       if (globalP.error) return json(400, { error: globalP.error });
       const eigen = eigenP.value, globalCc = globalP.value;
+      const personalP = parseOwn(p.personal_cc, 'persönliche CC');
+      if (personalP.error) return json(400, { error: personalP.error });
       let fourCc;
       if (p.four_cc !== undefined) {
         const raw = p.four_cc === null ? '' : String(p.four_cc).trim();
@@ -274,6 +293,25 @@ exports.handler = async function (event) {
           console.error('monthly_actuals', e.message);
           if (eigen != null || globalCc != null || fourCc != null) return json(500, { error: 'Der Monatsabschluss konnte noch nicht gespeichert werden.' });
         }
+      }
+      // Persönliche CC nachtragen (nur abgeschlossene Monate): zählt als Monatsstand
+      // in den Wochenzahlen, damit Rang-Fortschritt, Pins und Rankings ihn sehen.
+      if (personalP.value != null) {
+        if (p.month >= today.slice(0, 7)) return json(400, { error: 'Persönliche CC trägst du für den laufenden Monat in deinen Wochenzahlen ein.' });
+        const v = personalP.value;
+        const from = p.month + '-01', to = nextMonthFirst(p.month);
+        // höhere Stände im selben Monat auf den Monatswert korrigieren (Monatsstand = Maximum)
+        await pgrest('weekly_entries', {
+          method: 'PATCH',
+          query: `leader_id=eq.${leaderId}&week_start=gte.${from}&week_start=lt.${to}&cc_stand=gt.${v}`,
+          body: { cc_stand: v },
+        });
+        await pgrest('weekly_entries', {
+          method: 'POST',
+          query: 'on_conflict=leader_id,week_start',
+          prefer: 'resolution=merge-duplicates',
+          body: [{ leader_id: leaderId, week_start: firstMondayOf(p.month), cc_stand: v }],
+        });
       }
       return json(200, { ok: true, saved: upserts.length });
     }

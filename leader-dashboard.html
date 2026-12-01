@@ -169,6 +169,32 @@
   .praise-pop .praise-text{ font-family: var(--serif); font-size:23px; line-height:1.25; color: var(--ink); }
   .praise-pop .praise-sub{ margin-top:10px; font-family: var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color: var(--gold); }
 
+  /* Vorläufig ausgeblendet (Dezember 2026): Coaching-Tipps, Durststrecke, Wochen-Challenge */
+  #coachingCard, #durststreckeCard, #challengeCard, #challengeQField{ display:none !important; }
+
+  /* Monatsplanung im Cockpit: persönlich und mit dem Team */
+  .ck-plans{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  @media (max-width:520px){ .ck-plans{ grid-template-columns:1fr; } }
+  .ck-plan{ padding:12px 13px; border-radius:12px; background: rgba(255,255,255,0.04); border:1px solid var(--hairline); }
+  .ck-plan .ck-pl{ font-family: var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color: var(--gold); margin-bottom:6px; }
+  .ck-plan .ck-pt{ font-size:13.5px; line-height:1.5; color: var(--ink); white-space:pre-line; }
+  .ck-plan .ck-pt.empty{ color: var(--ink-muted); font-style:italic; }
+  .ck-plan .ck-pcc{ font-size:12px; color: var(--ink-muted); margin-top:6px; }
+
+  /* Checkliste Monatsplanung */
+  .mp-card{ border-color: rgba(212,175,106,0.55); }
+  .mp-list{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .mp-item{ display:flex; gap:12px; align-items:flex-start; padding:12px 13px; border-radius:12px; background: rgba(255,255,255,0.04); border:1px solid var(--hairline); }
+  .mp-item.done{ opacity:0.6; }
+  .mp-item.done .mp-t{ text-decoration: line-through; }
+  .mp-box{ flex-shrink:0; width:24px; height:24px; border-radius:7px; border:1.5px solid var(--gold); background:transparent; color: var(--ink); font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+  .mp-item.done .mp-box{ background: var(--green-light); border-color: var(--green-light); color:#0b0b0b; }
+  .mp-box[disabled]{ cursor:default; }
+  .mp-t{ font-size:14px; font-weight:600; color: var(--ink); }
+  .mp-s{ font-size:12.5px; line-height:1.45; color: var(--ink-muted); margin-top:3px; }
+  .mp-go{ margin-top:8px; background:none; border:1px solid var(--gold); color: var(--gold); border-radius:999px; padding:5px 12px; font-size:12.5px; cursor:pointer; }
+  .mp-prog{ font-size:12.5px; color: var(--ink-muted); margin-top:4px; }
+
   /* Monatsplanung und Sperre ab dem 25. */
   .menu-item.locked{ opacity:0.4; pointer-events:none; }
   .lock-banner{ background: rgba(232,96,76,0.12); border:1.5px solid #E8604C; border-radius:12px; padding:14px 16px; margin-bottom:16px; font-size:14px; line-height:1.5; }
@@ -640,6 +666,12 @@
 
     <div class="tab-panel" data-tab="overview">
 
+    <section class="card mp-card" id="mpCheckCard" hidden>
+      <h2 class="card-title" id="mpCheckTitle">Checkliste: Monatsplanung</h2>
+      <p class="mp-prog" id="mpCheckProg"></p>
+      <ul class="mp-list" id="mpCheckList"></ul>
+    </section>
+
     <section class="card cockpit" id="cockpitCard">
       <div class="ck-head">
         <div>
@@ -654,6 +686,12 @@
         <div class="ck-stat"><div class="ck-l">Neue Kontakte</div><div class="ck-num" id="ckContacts">–</div></div>
         <div class="ck-stat"><div class="ck-l">Präsentationen</div><div class="ck-num" id="ckPres">–</div></div>
       </div>
+    </section>
+
+    <section class="card" id="progressCard">
+      <h2 class="card-title">Rang-Fortschritt</h2>
+      <div class="eagle-stage" id="eagleStage"></div>
+      <div id="progressContent"></div>
     </section>
 
     <div id="incentiveCards"></div>
@@ -697,11 +735,6 @@
       <div id="growthContent"></div>
     </section>
 
-    <section class="card" id="progressCard">
-      <h2 class="card-title">Rang-Fortschritt</h2>
-      <div class="eagle-stage" id="eagleStage"></div>
-      <div id="progressContent"></div>
-    </section>
 
 
 
@@ -921,11 +954,19 @@
           <textarea id="plan_kunden_text" placeholder="z. B. 3 CC über Testboxen (20 Stück verschicken), 2 CC über ein WhatsApp-Event am 10. und 24., 1,5 CC über C9"></textarea>
         </div>
         <div class="plan-sum" id="planSum"></div>
+        <div class="field">
+          <label for="plan_persoenlich_text">Was machst du diesen Monat persönlich?</label>
+          <textarea id="plan_persoenlich_text" maxlength="3000" placeholder="z. B. jeden Tag 5 neue Kontakte, 2 Präsentationen pro Woche, 10 Testboxen verschicken, Nachfassen bei allen Kundinnen vom November"></textarea>
+        </div>
 
         <div class="plan-sub">Dein Team</div>
         <div class="field">
           <label for="plan_team">Wie viel CC macht dein Team in Summe?</label>
           <input type="number" step="0.001" min="0" inputmode="decimal" id="plan_team" placeholder="z. B. 40">
+        </div>
+        <div class="field">
+          <label for="plan_team_text">Was machst du diesen Monat mit deinem Team?</label>
+          <textarea id="plan_team_text" maxlength="3000" placeholder="z. B. mit jeder Partnerin ihre Monatsplanung machen, Team-Call jeden Montag, gemeinsames WhatsApp-Event am 15., Sarah auf Supervisor begleiten"></textarea>
         </div>
 
         <button type="submit" class="btn" id="planSubmitBtn">Monatsplanung speichern</button>
@@ -945,6 +986,11 @@
       <div class="field">
         <label for="teamCcMonth">Monat</label>
         <select id="teamCcMonth"></select>
+      </div>
+      <div class="field" id="personalIstField">
+        <label for="personalIst">Deine persönlichen CC in diesem Monat</label>
+        <input type="number" step="0.001" min="0" inputmode="decimal" id="personalIst" placeholder="z. B. 6,25">
+        <small class="progress-sub" style="display:block; font-size:12px; margin-top:4px;">Vergessen, die Wochenzahlen einzutragen? Hier trägst du deinen Monatsstand nach. Er zählt dann im Rang-Fortschritt.</small>
       </div>
       <div class="field">
         <label for="eigenIst">Dein tatsächlicher Eigenverbrauch (CC)</label>
@@ -1865,7 +1911,13 @@
       block.innerHTML = `<div class="ck-label">Dein Monatsziel · ${monthLabel}</div>
         <div class="ck-goal"><span class="ck-big">${fmtCc(cc)} <small>/ ${fmtCc(c.planCc)} CC</small></span><span class="ck-pct">${pct} %</span></div>
         <div class="ck-bar"><span style="width:0%"></span></div>${statusHtml}
-        ${c.ccSoFar == null ? '<div class="ck-status">Dein CC-Stand kommt aus deinen Wochenzahlen.</div>' : ''}`;
+        ${c.ccSoFar == null ? '<div class="ck-status">Dein CC-Stand kommt aus deinen Wochenzahlen.</div>' : ''}
+        <div class="ck-plans">
+          <div class="ck-plan"><div class="ck-pl">👤 Persönlich</div>${c.persoenlichText ? `<div class="ck-pt">${escHtml(c.persoenlichText)}</div>` : '<div class="ck-pt empty">Noch nicht eingetragen.</div>'}</div>
+          <div class="ck-plan"><div class="ck-pl">👥 Mit dem Team</div>${c.teamText ? `<div class="ck-pt">${escHtml(c.teamText)}</div>` : '<div class="ck-pt empty">Noch nicht eingetragen.</div>'}${c.teamCc ? `<div class="ck-pcc">Team-Ziel: ${fmtCc(c.teamCc)} CC</div>` : ''}</div>
+        </div>
+        ${!c.persoenlichText || !c.teamText ? '<button type="button" class="btn ck-plan-btn" id="ckPlanBtn2">Planung ergänzen</button>' : ''}`;
+      const b2 = document.getElementById('ckPlanBtn2'); if(b2) b2.addEventListener('click', () => switchTab('plan'));
       requestAnimationFrame(() => { block.querySelector('.ck-bar span').style.width = Math.min(100, pct) + '%'; });
     }
     document.getElementById('ckContacts').textContent = c ? c.contacts : '–';
@@ -2402,17 +2454,23 @@
     document.getElementById('globalIst').value = globalVal != null ? globalVal : '';
     const fourVal = teamData.fourCc && teamData.fourCc[current];
     document.getElementById('fourCcIst').value = fourVal != null ? fourVal : '';
+    // Persönliche CC nur für abgeschlossene Monate nachtragen
+    const isPast = current < new Date().toISOString().slice(0, 7);
+    document.getElementById('personalIstField').hidden = !isPast;
+    const persVal = teamData.personal && teamData.personal[current];
+    document.getElementById('personalIst').value = persVal != null ? persVal : '';
   }
   document.getElementById('teamCcMonth').addEventListener('change', renderTeamCc);
   document.getElementById('teamCcSaveBtn').addEventListener('click', async function(){
     const status = document.getElementById('teamCcStatus');
     this.disabled = true; this.textContent = 'Wird gespeichert …';
-    const { res, data } = await teamPost({ action: 'save-cc', month: document.getElementById('teamCcMonth').value, entries: [], eigen_cc: document.getElementById('eigenIst').value, global_cc: document.getElementById('globalIst').value, four_cc: document.getElementById('fourCcIst').value });
+    const { res, data } = await teamPost({ action: 'save-cc', month: document.getElementById('teamCcMonth').value, entries: [], eigen_cc: document.getElementById('eigenIst').value, global_cc: document.getElementById('globalIst').value, four_cc: document.getElementById('fourCcIst').value, personal_cc: document.getElementById('personalIstField').hidden ? undefined : document.getElementById('personalIst').value });
     this.disabled = false; this.textContent = 'Monatsabschluss speichern';
     if(!res.ok){ status.textContent = data.error || 'Fehler beim Speichern.'; return; }
     status.textContent = 'Gespeichert ✓';
     setTimeout(() => { status.textContent = ''; }, 2500);
     await loadTeam();
+    if(!document.getElementById('personalIstField').hidden && document.getElementById('personalIst').value !== '') loadDashboard();
   });
 
   // ============ Chat mit JARVIS ============
@@ -2650,6 +2708,7 @@
       renderXmas(dashboardData.slug);
       renderNugget();
       renderCockpit(dashboardData);
+      renderMpCheck();
       renderInsight(dashboardData.insight);
       renderIncentives(dashboardData.incentives);
       renderReminders(dashboardData.reminders);
@@ -3144,6 +3203,48 @@
   }
 
 
+  // ============ Checkliste Monatsplanung (Startseite) ============
+  // Punkt 1 und 2 haken sich selbst ab, sobald die Planung gespeichert ist.
+  // FBO und FPC nachtragen hakt die Leaderin selbst ab (gespeichert im Browser, pro Monat).
+  function renderMpCheck(){
+    const card = document.getElementById('mpCheckCard');
+    const info = dashboardData && dashboardData.planInfo;
+    if(!info){ card.hidden = true; return; }
+    const month = info.requiredMonth || info.currentMonth;
+    const plan = (info.plans || []).find(p => p.target_month === month);
+    const key = `mpcheck:${dashboardData.slug || ''}:${month}`;
+    let manual = {};
+    try { manual = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch(e){ manual = {}; }
+    const items = [
+      { id:'pers', auto:true, done: !!(plan && plan.plan_cc != null && plan.persoenlich_text), t:'Persönliche Monatsplanung', s:'Dein CC-Ziel, die Aufteilung und was du diesen Monat persönlich machst.', go:'plan', btn:'Zur Monatsplanung' },
+      { id:'team', auto:true, done: !!(plan && plan.team_cc != null && plan.team_text), t:'Monatsplanung mit dem Team', s:'Team-CC und was du diesen Monat mit deinem Team machst. Am besten gleich mit jeder Partnerin ihre eigene Planung machen.', go:'plan', btn:'Zur Monatsplanung' },
+      { id:'cc', done: !!manual.cc, t:'Letzten Monat abschließen', s:'Im „Monatsabschluss“ den Vormonat wählen: persönliche CC nachtragen, Eigenverbrauch, Global gesamt CC und 4CC-Partnerinnen aus FLP360.', go:'plan', btn:'Zum Monatsabschluss' },
+      { id:'fbo', done: !!manual.fbo, t:'Alle FBO nachtragen', s:'Jede Geschäftspartnerin aus FLP360 in „Mein Team“ eintragen, mit Rang und wer sie gesponsert hat.', go:'team', btn:'Zu Mein Team' },
+      { id:'fpc', done: !!manual.fpc, t:'Alle FPC nachtragen', s:'Alle Vorzugskundinnen (FPC) in „Mein Team“ eintragen, Rang „FPC (VIP-Kundin)“.', go:'team', btn:'Zu Mein Team' },
+    ];
+    const doneCount = items.filter(i => i.done).length;
+    if(doneCount === items.length){ card.hidden = true; return; }
+    card.hidden = false;
+    document.getElementById('mpCheckTitle').textContent = `Heute erledigen: Monatsplanung ${monthLabel(month).split(' ')[0]}`;
+    document.getElementById('mpCheckProg').textContent = `${doneCount} von ${items.length} erledigt`;
+    document.getElementById('mpCheckList').innerHTML = items.map(i => `<li class="mp-item${i.done ? ' done' : ''}">
+      <button type="button" class="mp-box" data-mp="${i.id}" ${i.auto ? 'disabled title="Hakt sich selbst ab, sobald es gespeichert ist"' : ''} aria-label="${escHtml(i.t)} abhaken">${i.done ? '✓' : ''}</button>
+      <div><div class="mp-t">${escHtml(i.t)}</div><div class="mp-s">${escHtml(i.s)}</div>${i.done ? '' : `<button type="button" class="mp-go" data-mpgo="${i.go}">${escHtml(i.btn)} →</button>`}</div></li>`).join('');
+    card.dataset.key = key;
+  }
+  document.getElementById('mpCheckList').addEventListener('click', function(e){
+    const go = e.target.closest('[data-mpgo]');
+    if(go){ switchTab(go.dataset.mpgo); return; }
+    const box = e.target.closest('.mp-box');
+    if(!box || box.disabled) return;
+    const key = document.getElementById('mpCheckCard').dataset.key;
+    let manual = {};
+    try { manual = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch(e){ manual = {}; }
+    manual[box.dataset.mp] = !manual[box.dataset.mp];
+    try { localStorage.setItem(key, JSON.stringify(manual)); } catch(e){}
+    renderMpCheck();
+  });
+
   // ============ Monatsplanung (Sperre ab dem 25.) ============
   const MONTHS_DE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   const monthLabel = (iso) => `${MONTHS_DE[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
@@ -3179,6 +3280,8 @@
     set('plan_team', plan && plan.team_cc);
     set('plan_kunden', plan && plan.kunden_cc);
     set('plan_kunden_text', plan && plan.kunden_text);
+    set('plan_persoenlich_text', plan && plan.persoenlich_text);
+    set('plan_team_text', plan && plan.team_text);
     updatePlanSums();
   }
   document.getElementById('plan_month').addEventListener('change', () => { document.getElementById('planSaveStatus').textContent = ''; prefillPlan(); });
@@ -3228,6 +3331,8 @@
           kunden_cc: document.getElementById('plan_kunden').value,
           kunden_text: document.getElementById('plan_kunden_text').value,
           team_cc: document.getElementById('plan_team').value,
+          persoenlich_text: document.getElementById('plan_persoenlich_text').value,
+          team_text: document.getElementById('plan_team_text').value,
         }),
       });
       if(res.ok){
