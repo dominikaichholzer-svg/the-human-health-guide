@@ -7,7 +7,7 @@
 <title>Leicht ins neue Jahr · C9 Neujahrs-Challenge</title>
 <meta name="description" content="Die C9 Neujahrs-Challenge: 9 Tage mit Plan, Gruppe und Begleitung. Alle Infos im kostenlosen Webinar am 28.12. mit 4 Experten.">
 <meta property="og:title" content="Leicht ins neue Jahr · C9 Neujahrs-Challenge">
-<meta property="og:description" content="Kostenloses Webinar am 28.12.: 4 Experten erklären dir das C9 und beantworten deine Fragen. Gemeinsamer Start am 30.01.">
+<meta property="og:description" content="Kostenloses Webinar am 28.12.: 4 Experten erklären dir das C9 und beantworten deine Fragen. Danach gemeinsamer Gruppenstart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -133,7 +133,8 @@
   .close{ position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:var(--snow); font-size:20px; cursor:pointer; }
   .modal .garland{ justify-content:flex-start; margin:0 0 14px; gap:14px; }
   .modal .garland span{ width:9px; height:9px; }
-  .modal h2{ color:var(--snow); font-size:28px; margin:6px 0 4px; }
+  .modal .free{ display:inline-block; background:var(--gold); color:#21170A; font-weight:800; font-size:17px; letter-spacing:.02em; text-transform:uppercase; padding:8px 14px; border-radius:10px; box-shadow:0 0 22px rgba(217,174,92,.45); }
+  .modal h2{ color:var(--snow); font-size:28px; margin:10px 0 4px; }
   .modal h2 em{ color:var(--gold); }
   .modal .when{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:16px 0; }
   .modal .when div{ background:rgba(255,255,255,.07); border:1px solid rgba(217,174,92,.3); border-radius:12px; padding:10px 6px; text-align:center; }
@@ -152,6 +153,7 @@
     .together{ grid-template-columns:repeat(2, minmax(0,1fr)); }
     .videos{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
     .dates{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .date{ padding:12px 13px; } .date b{ font-size:20px; }
     .days{ gap:4px; } .days div{ font-size:13px; border-radius:8px; } .days div small{ font-size:8px; }
   }
   @media (prefers-reduced-motion:reduce){ .garland span{ animation:none; } .overlay, .modal{ transition:none; } }
@@ -169,7 +171,7 @@
     <p class="lede">9 Tage mit klarem Plan, in einer Gruppe und mit persönlicher Begleitung. Wie das C9 funktioniert und ob es zu dir passt, erfährst du im kostenlosen Webinar mit 4 Experten. Dort kannst du alle deine Fragen stellen.</p>
     <div class="dates">
       <div class="date"><small>Kostenloses Webinar</small><b>Mo, 28.12.</b><span id="dateTime">online · Uhrzeit folgt</span></div>
-      <div class="date"><small>Gemeinsamer Start</small><b>Sa, 30.01.</b><span>9 Tage C9 in der Gruppe</span></div>
+      <div class="date"><small>Danach</small><b>Gruppenstart</b><span>9 Tage C9 gemeinsam</span></div>
     </div>
     <div class="btns">
       <button class="btn" type="button" id="openInfo">Kostenlos zum Webinar</button>
@@ -193,11 +195,11 @@
   <section id="c9">
     <div class="sec-eyebrow">Dein Neustart</div>
     <h2>Das <em>C9</em>: 9 Tage mit klarem Plan</h2>
-    <p class="sub">Das C9 ist ein 9-Tage-Programm von Forever mit Aloe Vera Gel, Shakes und Nahrungsergänzung. Jeden Tag weißt du genau, was dran ist. Du musst nichts selbst planen.</p>
+    <p class="sub">Das C9 ist ein Programm, das genau auf 9 Tage abgestimmt ist. Jeden Tag weißt du, was dran ist, und musst nichts selbst planen. Schau dir die Videos der Experten weiter unten an, um mehr zu erfahren.</p>
     <div class="days" aria-label="Die 9 Tage">
       <div class="a">1<small>TAG</small></div><div class="a">2<small>TAG</small></div><div>3<small>TAG</small></div><div>4<small>TAG</small></div><div>5<small>TAG</small></div><div>6<small>TAG</small></div><div>7<small>TAG</small></div><div>8<small>TAG</small></div><div>9<small>TAG</small></div>
     </div>
-    <div class="days-legend"><span><i style="background:var(--green)"></i>Tag 1 und 2: Aloe, Kapseln, Fiber und Shakes nach Plan</span><span><i style="background:var(--green-soft)"></i>Tag 3 bis 9: dazu eine leichte Mahlzeit</span></div>
+    <div class="days-legend"><span><i style="background:var(--green)"></i>Tag 1 und 2: zwei leichte Tage zum Ankommen, eine Pause vom schweren Feiertagsessen</span><span><i style="background:var(--green-soft)"></i>Tag 3 bis 9: leckere Rezepte aus unserem Rezeptbuch, das du auch danach weiter verwenden kannst</span></div>
     <div class="c9grid" style="margin-top:18px;">
       <div class="box">
         <h3>Das ist in der Box</h3>
@@ -224,9 +226,9 @@
   <section>
     <div class="sec-eyebrow">Neujahrs-Challenge</div>
     <h2>Gemeinsam fällt es <em>leichter</em></h2>
-    <p class="sub">Am Samstag, 30. Jänner, starten alle zusammen. 9 Tage, eine Gruppe, ein Ziel.</p>
+    <p class="sub">Alle starten gemeinsam am selben Tag. 9 Tage, eine Gruppe, ein Ziel.</p>
     <div class="together">
-      <div><i>📅</i><b>Ein Starttag</b><span>Alle beginnen am 30.01.</span></div>
+      <div><i>📅</i><b>Gruppenstart</b><span>Alle beginnen gemeinsam</span></div>
       <div><i>💬</i><b>WhatsApp-Gruppe</b><span>Austausch und Motivation</span></div>
       <div><i>🤝</i><b>Begleitung</b><span>an allen 9 Tagen</span></div>
       <div><i>📖</i><b>Rezeptbuch</b><span>für die leichten Mahlzeiten</span></div>
@@ -258,10 +260,12 @@
   <section>
     <div class="sec-eyebrow">Häufige Fragen</div>
     <h2>Kurz <em>beantwortet</em></h2>
-    <details><summary>Muss ich beim C9 hungern?</summary><p>Nein. An Tag 1 und 2 gibt es Shakes nach Plan, ab Tag 3 jeden Tag eine leichte Mahlzeit. Wie das im Alltag aussieht, zeigen wir dir im Webinar.</p></details>
+    <details><summary>Muss ich beim C9 hungern?</summary><p>Nein. Die ersten beiden Tage sind bewusst leicht, ab Tag 3 kochst du jeden Tag eine Mahlzeit aus unserem Rezeptbuch. Wie das genau aussieht, zeigen wir dir im Webinar.</p></details>
     <details><summary>Passt das C9 zu mir?</summary><p>Das hängt von dir ab. Genau dafür ist das Webinar da: Du kannst deine Fragen stellen. Bei Erkrankungen oder Medikamenten sprich bitte vorher mit deiner Ärztin oder deinem Arzt.</p></details>
     <details><summary>Was kostet das Webinar?</summary><p>Nichts. Das Webinar ist kostenlos und unverbindlich.</p></details>
-    <details><summary>Wann geht die Challenge los?</summary><p>Am Samstag, 30. Jänner 2027. Alle starten am selben Tag.</p></details>
+    <details><summary>Lässt sich das C9 in den Alltag integrieren?</summary><p>Ja, ganz einfach. Der Tagesplan zeigt dir genau, was wann dran ist, und die Rezepte sind schnell gemacht. Arbeit, Familie und Termine laufen ganz normal weiter.</p></details>
+    <details><summary>Ist das C9 ein Abnehmprogramm?</summary><p>Nein. Im Mittelpunkt stehen 9 Tage mit leichtem Essen, viel Trinken, Bewegung und neuen Gewohnheiten, damit du dich wieder wohl in deiner Haut fühlst. Wie dein Körper darauf reagiert, ist ganz individuell. Mehr dazu erzählen dir die Experten im Webinar.</p></details>
+    <details><summary>Wann geht die Challenge los?</summary><p>Alle starten gemeinsam am selben Tag. Den Termin für den Gruppenstart erfährst du im Webinar.</p></details>
     <div class="btns" style="margin-top:22px;" id="c9Cta"></div>
   </section>
 </main>
@@ -274,7 +278,7 @@
   <div class="modal">
     <button class="close" type="button" id="mClose" aria-label="Schließen">×</button>
     <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="eyebrow">Kostenloses Online-Webinar</div>
+    <div class="free">🎁 Kostenloses Webinar</div>
     <h2 id="mTitle">Raus aus dem <em>Feiertags-Tief</em></h2>
     <p>4 Experten, 1 Abend. Alles über das C9 und die Neujahrs-Challenge, und du kannst deine Fragen stellen.</p>
     <div class="when">
