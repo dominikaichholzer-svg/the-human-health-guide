@@ -301,7 +301,7 @@
   <div id="mainContent" hidden>
     <section class="card" id="dryAlert" hidden style="border-color: var(--error);">
       <h2 class="card-title">⚠️ Brauchen deine Aufmerksamkeit</h2>
-      <p class="card-sub" style="margin-bottom:8px;">Diese Leaderinnen haben 2 Wochen hintereinander nichts eingetragen. Ein kurzer, persönlicher Anruf oder eine Sprachnachricht hilft meistens mehr als eine Erinnerung.</p>
+      <p class="card-sub" style="margin-bottom:8px;">Diese Leaderinnen haben 2 Wochen lang nichts eingetragen: keine Wochenzahlen, keinen Tagesabschluss und keine Monatsplanung. Ein kurzer, persönlicher Anruf oder eine Sprachnachricht hilft meistens mehr als eine Erinnerung.</p>
       <div id="dryAlertList"></div>
     </section>
 
@@ -501,13 +501,25 @@
     const prevMonday = mondayStr(1);
     if(prevMonday < DRY_SPELL_START) return false;
     const keys = (l.recentWeeks || []).map(w => w.week_start);
-    return !keys.includes(thisMonday) && !keys.includes(prevMonday);
+    if(keys.includes(thisMonday) || keys.includes(prevMonday)) return false;
+    // Aktiv ist auch, wer in den letzten 14 Tagen einen Tagesabschluss gemacht
+    // oder die Monatsplanung gespeichert hat
+    const since = mondayStr(1);
+    const lastDay = (l.recentDays || []).map(d => String(d.entry_date)).sort().pop();
+    if(lastDay && lastDay >= since) return false;
+    const lastPlan = (l.monthlyPlans || []).map(p => String(p.updated_at || '').slice(0, 10)).sort().pop();
+    if(lastPlan && lastPlan >= since) return false;
+    return true;
+  }
+  function lastActivity(l){
+    const dates = [l.lastSubmitted, ...(l.recentDays || []).map(d => String(d.entry_date)), ...(l.monthlyPlans || []).map(p => String(p.updated_at || '').slice(0, 10))].filter(Boolean).sort();
+    return dates.length ? dates.pop().split('-').reverse().join('.') : 'noch nie';
   }
   function renderDryAlert(leaders){
     const list = leaders.filter(inDrySpell);
     document.getElementById('dryAlert').hidden = list.length === 0;
     document.getElementById('dryAlertList').innerHTML = list
-      .map(l => `<p class="lmeta" style="margin:4px 0;"><b>${l.name}</b>, letzter Eintrag: ${l.lastSubmitted || 'noch nie'}</p>`)
+      .map(l => `<p class="lmeta" style="margin:4px 0;"><b>${l.name}</b>, letzte Aktivität: ${lastActivity(l)}</p>`)
       .join('');
   }
 
@@ -1284,6 +1296,7 @@
         <p class="lmeta"><b>${MONTHS[Number(p.target_month.slice(5, 7)) - 1]} ${p.target_month.slice(0, 4)}</b>: Plan <b>${n(p.plan_cc)} CC</b></p>
         <p class="lmeta">Sponsern ${p.sponsoring_cc != null ? n(p.sponsoring_cc) : '–'} · Eigenverbrauch ${p.eigen_cc != null ? n(p.eigen_cc) : '–'} · Kunden ${p.kunden_cc != null ? n(p.kunden_cc) : '–'}</p>
         ${p.kunden_text ? `<p class="lmeta"><b>Aufteilung / Konzept:</b> ${esc(p.kunden_text)}</p>` : ''}
+        ${p.team_text ? `<p class="lmeta"><b>Mit dem Team:</b> ${esc(p.team_text)}</p>` : ''}
         <p class="lmeta">Team gesamt: ${p.team_cc != null ? n(p.team_cc) + ' CC' : '–'}</p>
       </div>`;
     }).join('')}</details>`;
