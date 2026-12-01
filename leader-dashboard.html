@@ -894,8 +894,13 @@
         </div>
         <div class="field-grid">
           <div class="field">
-            <label for="cc_stand">CC-Stand (dieser Monat)</label>
+            <label for="cc_stand">CC-Stand persönlich (dieser Monat)</label>
             <input type="number" step="0.001" min="0" inputmode="decimal" id="cc_stand" name="cc_stand" placeholder="z. B. 17,767">
+          </div>
+          <div class="field">
+            <label for="team_cc_stand">Gesamt-CC mit Team (dieser Monat)</label>
+            <input type="number" step="0.001" min="0" inputmode="decimal" id="team_cc_stand" name="team_cc_stand" placeholder="laut FLP360, z. B. 48,5">
+            <small class="progress-sub" style="display:block; font-size:11.5px; margin-top:5px;">Du plus dein Team. Zählt für deinen Rang-Fortschritt.</small>
           </div>
           <div class="field">
             <label for="kontakte_gesamt">Kontakte gesamt</label>
@@ -1340,9 +1345,11 @@
       : `Noch ${progress.daysUntilManagerDeadline} Tage bis zur Manager-Deadline (30.04.2027)`;
     el.innerHTML = `
       <div class="progress-wrap">
-        <div class="progress-meta"><span>${RANK_LABELS[dashboardData.currentRank]} → ${nextLabel}</span><span>${progress.ccSoFar} / ${progress.ccTarget} CC</span></div>
+        <div class="progress-meta"><span>${RANK_LABELS[dashboardData.currentRank]} → ${nextLabel}</span><span>${fmtCc(progress.ccSoFar)} / ${progress.ccTarget} CC gesamt</span></div>
         <div class="progress-track"><div class="progress-fill" style="width:${progress.progressPct}%"></div></div>
       </div>
+      <p class="progress-sub">Du plus dein Team${progress.windowMonths ? (progress.windowMonths === 1 ? ', dieser Monat' : `, die letzten ${progress.windowMonths} Monate`) : ''}${progress.ccPersonal != null ? ` · davon persönlich <b>${fmtCc(progress.ccPersonal)} CC</b>` : ''}</p>
+      ${progress.onlyPersonal ? '<p class="progress-sub" style="color:var(--amber);">Hier fehlen noch deine Team-CC. Trag in deinen Wochenzahlen „Gesamt-CC mit Team“ ein (steht in FLP360), dann stimmt der Balken.</p>' : ''}
       <p class="progress-sub">${deadlineLine}</p>
       ${progress.nextRank === 'eagle_manager' ? '<p class="progress-sub">Neue CC, neue Supervisor-Linien und LBQ-Status bespricht Dominik aktuell noch manuell mit dir.</p>' : ''}
     `;
@@ -2682,7 +2689,7 @@
     prefillFromDays(currentWeekMonday);
     const current = (weeks || []).find(w => w.week_start === currentWeekMonday);
     if(!current) return;
-    ['cc_stand','kontakte_gesamt','geschaeftspraesentationen_versendet','produkte_verschenkt','offline_events_eingeladen','naechstes_event_mitgebracht','nachgefasst'].forEach(key => {
+    ['cc_stand','team_cc_stand','kontakte_gesamt','geschaeftspraesentationen_versendet','produkte_verschenkt','offline_events_eingeladen','naechstes_event_mitgebracht','nachgefasst'].forEach(key => {
       const input = document.getElementById(key);
       if(input && current[key] != null) input.value = current[key];
     });
@@ -2777,6 +2784,7 @@
       token,
       week_start: dashboardData.currentWeekMonday,
       cc_stand: document.getElementById('cc_stand').value,
+      team_cc_stand: document.getElementById('team_cc_stand').value,
       kontakte_gesamt: document.getElementById('kontakte_gesamt').value,
       geschaeftspraesentationen_versendet: document.getElementById('geschaeftspraesentationen_versendet').value,
       produkte_verschenkt: document.getElementById('produkte_verschenkt').value,
@@ -2797,13 +2805,14 @@
         body: JSON.stringify(payload),
       });
       if(res.ok){
+        let wd = {}; try { wd = await res.clone().json(); } catch(e){}
         // Antwort auf die Challenge-Frage wird mit den Wochenzahlen gespeichert
         const ch = dashboardData.challenge;
         const ta = document.getElementById('challenge_answer');
         if(ch && ch.content && ch.content.frage && !document.getElementById('challengeQField').hidden && ta.dataset.touched){
           if(await saveChallenge({ week_no: ch.weekNo, answer: ta.value })) delete ta.dataset.touched;
         }
-        status.textContent = 'Gespeichert ✓';
+        status.textContent = wd.teamCcSaved === false ? 'Gespeichert ✓ Nur die Gesamt-CC mit Team konnten noch nicht gespeichert werden. Bitte gib Dominik Bescheid.' : 'Gespeichert ✓';
         await loadDashboard();
         celebrate('Wochenzahlen gespeichert');
       } else {

@@ -108,7 +108,8 @@ exports.handler = async function (event) {
       const weeklyEntries = await pgrest('weekly_entries', {
         query: `leader_id=eq.${leader.id}&order=week_start.desc&limit=10`,
       });
-      const progress = computeProgress(leader, weeklyEntries);
+      const rankActuals = await (async () => { try { return (await pgrest('monthly_actuals', { query: `leader_id=eq.${leader.id}&order=month.desc&limit=12&select=*` })) || []; } catch (e) { return []; } })();
+      const progress = computeProgress(leader, weeklyEntries, rankActuals);
 
       const insightRows = await pgrest('ai_insights', {
         query: `leader_id=eq.${leader.id}&order=week_start.desc&limit=1&select=insight,week_start`,

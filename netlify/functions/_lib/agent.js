@@ -405,7 +405,7 @@ async function teamUebersicht() {
       name: leader.name,
       rang: leader.current_rank,
       spezialisierung: leader.specialized_products || null,
-      fortschritt: computeProgress(leader, weeks),
+      fortschritt: computeProgress(leader, weeks, await (async () => { try { return (await pgrest('monthly_actuals', { query: `leader_id=eq.${leader.id}&order=month.desc&limit=12&select=*` })) || []; } catch (e) { return []; } })()),
       letzter_eintrag: weeks[0] ? weeks[0].week_start : null,
       letzte_wochen: weeks.slice(0, 2).map(stripReflections),
       neuestes_insight: insight[0] || null,

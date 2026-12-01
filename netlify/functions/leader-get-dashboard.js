@@ -85,7 +85,9 @@ exports.handler = async function (event) {
     })();
     const missingThisWeek = !weeklyEntries.some((e) => e.week_start === currentWeekMonday);
 
-    const progress = computeProgress(leader, weeklyEntries);
+    // Gesamt-CC aus dem Monatsabschluss für den Rang-Fortschritt (fehlt die Tabelle: ohne)
+    const rankActuals = await (async () => { try { return (await pgrest('monthly_actuals', { query: `leader_id=eq.${leader.id}&order=month.desc&limit=12&select=*` })) || []; } catch (e) { return []; } })();
+    const progress = computeProgress(leader, weeklyEntries, rankActuals);
 
     // Erledigt erst, wenn die Fokus-Produkte gewählt sind. Wer nur die alte
     // Einstiegs-Umfrage (ohne Produkte) ausgefüllt hat, bekommt die neue.

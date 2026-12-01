@@ -78,6 +78,7 @@ exports.handler = async function (event) {
       leader_id: leaderId,
       week_start,
       cc_stand: ccOrNull(payload.cc_stand),
+      team_cc_stand: ccOrNull(payload.team_cc_stand),
       geschaeftspraesentationen_versendet: numOrNull(payload.geschaeftspraesentationen_versendet),
       produkte_verschenkt: numOrNull(payload.produkte_verschenkt),
       naechstes_event_mitgebracht: numOrNull(payload.naechstes_event_mitgebracht),
@@ -110,11 +111,19 @@ exports.handler = async function (event) {
     // erst ohne Call-Häkchen (supabase/rankings.sql), dann zusätzlich ohne
     // Gesundheit und Nachgefasst.
     const missingColumn = (err) => err.data && err.data.code === 'PGRST204';
-    const { call_montag, call_dienstag, ...withoutCalls } = row;
+    const { team_cc_stand, ...withoutTeamCc } = row;
+    const { call_montag, call_dienstag, ...withoutCalls } = withoutTeamCc;
     const { gesundheit_supplemente, gesundheit_sport, gesundheit_ernaehrung, nachgefasst, ...basic } = withoutCalls;
+    let teamCcSaved = true;
     try {
       await save(row);
-    } catch (err) {
+    } catch (err0) {
+      if (!missingColumn(err0)) throw err0;
+      // Spalte team_cc_stand fehlt noch (supabase/team-cc-stand.sql)
+      teamCcSaved = team_cc_stand == null;
+      try {
+        await save(withoutTeamCc);
+      } catch (err) {
       if (!missingColumn(err)) throw err;
       try {
         await save(withoutCalls);
@@ -122,9 +131,10 @@ exports.handler = async function (event) {
         if (!missingColumn(err2)) throw err2;
         await save(basic);
       }
+      }
     }
 
-    return { statusCode: 200, body: JSON.stringify({ success: true }) };
+    return { statusCode: 200, body: JSON.stringify({ success: true, teamCcSaved }) };
   } catch (err) {
     return { statusCode: 500, body: JSON.stringify({ error: 'Serverfehler', detail: err.message }) };
   }

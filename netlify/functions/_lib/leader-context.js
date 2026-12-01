@@ -49,9 +49,10 @@ async function buildLeaderContext(leader, todayStr) {
   lines.push(`Heute: ${today}. Daten von ${leader.name} (Rang: ${RANK_DE[leader.current_rank] || leader.current_rank}). Nur ihre eigenen Daten, nichts von anderen Leaderinnen.`);
 
   const weeks = (await safe(pgrest('weekly_entries', { query: `leader_id=eq.${leader.id}&order=week_start.desc&limit=10&select=*` }), [])) || [];
-  const progress = computeProgress(leader, weeks);
+  const rankActuals = (await safe(pgrest('monthly_actuals', { query: `leader_id=eq.${leader.id}&order=month.desc&limit=12&select=*` }), [])) || [];
+  const progress = computeProgress(leader, weeks, rankActuals);
   if (progress.status === 'in_progress' && progress.ccTarget) {
-    lines.push(`Rangweg: ${fmt(progress.ccSoFar || 0)} von ${progress.ccTarget} CC bis ${RANK_DE[progress.nextRank] || progress.nextRank}.`);
+    lines.push(`Rangweg (Gesamt-CC mit Team, davon persönlich ${fmt(progress.ccPersonal || 0)}): ${fmt(progress.ccSoFar || 0)} von ${progress.ccTarget} CC bis ${RANK_DE[progress.nextRank] || progress.nextRank}.`);
   }
 
   const plans = (await safe(pgrest('monthly_plans', { query: `leader_id=eq.${leader.id}&target_month=eq.${monthKey}-01&select=*` }), [])) || [];

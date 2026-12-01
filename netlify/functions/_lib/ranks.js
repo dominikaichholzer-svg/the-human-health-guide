@@ -74,13 +74,37 @@ function monthlyTotals(weeklyEntries) {
   return totals;
 }
 
+// Gesamt-CC (du + Team, wie Forever den Rang zählt) pro Monat:
+// 1. "Global gesamt CC" aus dem Monatsabschluss (monthly_actuals.global_cc)
+// 2. sonst höchster Wert "Gesamt-CC mit Team" aus den Wochenzahlen (team_cc_stand)
+// 3. sonst die persönlichen CC (cc_stand), damit nichts auf 0 fällt
+function combinedTotals(weeklyEntries, actuals) {
+  const personal = monthlyTotals(weeklyEntries || []);
+  const team = {};
+  for (const e of weeklyEntries || []) {
+    if (e.team_cc_stand == null) continue;
+    const key = monthKey(e.week_start);
+    const val = Number(e.team_cc_stand);
+    if (!(key in team) || val > team[key]) team[key] = val;
+  }
+  const global = {};
+  for (const a of actuals || []) if (a.global_cc != null) global[monthKey(a.month)] = Number(a.global_cc);
+  const totals = {}, source = {};
+  for (const k of new Set([...Object.keys(personal), ...Object.keys(team), ...Object.keys(global)])) {
+    if (k in global) { totals[k] = global[k]; source[k] = 'global'; }
+    else if (k in team) { totals[k] = Math.max(team[k], personal[k] || 0); source[k] = 'team'; }
+    else { totals[k] = personal[k]; source[k] = 'personal'; }
+  }
+  return { totals, personal, source };
+}
+
 function sumMonths(totals, keys) {
   return Math.round(keys.reduce((sum, k) => sum + (totals[k] || 0), 0) * 1000) / 1000;
 }
 
-function computeProgress(leader, weeklyEntries) {
+function computeProgress(leader, weeklyEntries, actuals) {
   const today = viennaTodayStr();
-  const totals = monthlyTotals(weeklyEntries || []);
+  const { totals, personal, source } = combinedTotals(weeklyEntries || [], actuals || []);
 
   if (leader.current_rank === 'eagle_manager') {
     return {
@@ -112,6 +136,8 @@ function computeProgress(leader, weeklyEntries) {
     }
     const ccSoFar = sumMonths(totals, keys);
     return {
+      ccPersonal: sumMonths(personal, keys),
+      onlyPersonal: keys.filter((k) => k in totals).every((k) => source[k] === 'personal'),
       currentRank: 'manager',
       nextRank: 'eagle_manager',
       status: 'in_progress',
@@ -135,6 +161,9 @@ function computeProgress(leader, weeklyEntries) {
   const ccSoFar = sumMonths(totals, keys);
 
   return {
+    ccPersonal: sumMonths(personal, keys),
+    // true: für keinen Monat im Fenster gibt es Team-Zahlen, Balken zeigt nur persönliche CC
+    onlyPersonal: keys.filter((k) => k in totals).every((k) => source[k] === 'personal'),
     currentRank: leader.current_rank,
     nextRank,
     status: 'in_progress',
@@ -160,6 +189,7 @@ module.exports = {
   monthsBack,
   daysBetween,
   monthlyTotals,
+  combinedTotals,
   sumMonths,
   computeProgress,
 };
