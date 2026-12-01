@@ -123,6 +123,30 @@
 
   footer{ border-top:1px solid var(--line); padding:22px 0 40px; font-size:12.5px; color:var(--muted); }
 
+  /* Mini-Test */
+  .testteaser{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-top:18px; background:var(--card); border:1.5px dashed var(--gold); border-radius:16px; padding:16px 18px; }
+  .testteaser b{ display:block; font-size:16px; } .testteaser span{ font-size:14px; color:var(--muted); }
+  .tmodal{ background:var(--bg) !important; color:var(--ink) !important; border-color:var(--line) !important; }
+  .tmodal .close{ background:var(--gold-soft); color:var(--ink); }
+  .tprog{ height:6px; border-radius:6px; background:var(--line); overflow:hidden; margin:6px 0 16px; }
+  .tprog span{ display:block; height:100%; background:var(--green); transition:width .3s ease; }
+  .tq{ font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-deep); font-weight:700; }
+  .tmodal h3{ font-family:var(--serif); font-size:22px; line-height:1.2; margin:6px 0 4px; }
+  .thint{ font-size:13.5px; color:var(--muted); margin:0 0 12px; }
+  .topts{ display:grid; gap:8px; }
+  .topt{ display:flex; gap:12px; align-items:center; text-align:left; width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--card); font:500 15px var(--sans); color:var(--ink); cursor:pointer; }
+  .topt.sel{ border-color:var(--green); background:var(--green-soft); }
+  .topt .ic{ font-size:20px; }
+  .tnav{ display:flex; justify-content:space-between; gap:10px; margin-top:14px; }
+  .tnav .btn{ padding:12px 18px; font-size:15px; }
+  .tnav .back{ background:none; border:0; color:var(--muted); font:500 14px var(--sans); cursor:pointer; }
+  .tres h3 em{ font-style:italic; color:var(--green); }
+  .tres ul{ margin:10px 0 0; padding-left:18px; } .tres li{ margin:5px 0; }
+  .tres .tbox{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:12px; font-size:14.5px; }
+  .tres .tbox b{ color:var(--green); }
+  .tres .tcta{ background:linear-gradient(160deg, var(--night2), var(--night)); color:var(--snow); border-radius:14px; padding:16px; margin-top:14px; }
+  .tres .tcta p{ margin:0 0 12px; font-size:14.5px; }
+
   /* Pop-up */
   .overlay{ position:fixed; inset:0; background:rgba(8,22,17,.62); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50; opacity:0; pointer-events:none; transition:opacity .25s ease; }
   .overlay.open{ opacity:1; pointer-events:auto; }
@@ -221,6 +245,7 @@
       </div>
     </div>
     <p class="note">Das C9 ist ein Plan für 9 Tage und kein Heilmittel. Bei Erkrankungen, Medikamenten, in der Schwangerschaft oder Stillzeit sprich vorher mit deiner Ärztin oder deinem Arzt. Ob es für dich passt, klären wir gerne im Webinar.</p>
+    <div class="testteaser"><div><b>1 Minute, 4 Fragen</b><span>Finde heraus, was dir beim Start ins neue Jahr am meisten hilft. Deine Auswertung siehst nur du.</span></div><button class="btn green" type="button" data-test>Mini-Test starten</button></div>
   </section>
 
   <section>
@@ -298,6 +323,14 @@
   </div>
 </div>
 
+<div class="overlay" id="testOverlay" role="dialog" aria-modal="true" aria-label="Mini-Test">
+  <div class="modal tmodal">
+    <button class="close" type="button" id="tClose" aria-label="Schließen">×</button>
+    <div id="tBody"></div>
+  </div>
+</div>
+
+<script src="/ms-test-questions.js"></script>
 <script>
   // ===== Hier eintragen, sobald bekannt =====
   const WEBINAR_TIME = '';   // z. B. '19:00 Uhr'
@@ -336,7 +369,7 @@
     }
     const q = slug ? '?p=' + encodeURIComponent(slug) : '';
     $('c9Cta').innerHTML = (webinarWa ? `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Zum Webinar anmelden</a>` : `<button class="btn green" type="button" data-open>Zum Webinar anmelden</button>`) +
-      `<a class="btn green" style="background:transparent;color:var(--green);border:1.5px solid var(--green);" href="/neujahr-challenge.html${q}">Mini-Test: Passt das C9 zu mir?</a>`;
+      `<button class="btn green" type="button" data-test style="background:transparent;color:var(--green);border:1.5px solid var(--green);">Mini-Test: Was brauche ich für meinen Neustart?</button>`;
   }
 
   // Pop-up bei jedem Öffnen der Seite
@@ -361,6 +394,59 @@
       .then(d => { if(d && d.name){ partner = d; renderCtas(); } })
       .catch(() => {});
   }
+
+  // ===== Anonymer Mini-Test: Auswertung nur für die Person, Antworten anonym gespeichert =====
+  const T = window.MS_TEST;
+  const tOverlay = $('testOverlay');
+  const ts = { i: 0, a: {} };
+  function tOpen(){ ts.i = 0; ts.a = {}; tRender(); tOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function tClose(){ tOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+  $('tClose').addEventListener('click', tClose);
+  tOverlay.addEventListener('click', e => { if(e.target === tOverlay) tClose(); });
+  document.addEventListener('click', e => { if(e.target.closest('[data-test]')) tOpen(); });
+  function tRender(){
+    const q = T.questions[ts.i];
+    const cur = ts.a[q.id];
+    const sel = (v) => q.multi ? (cur || []).includes(v) : cur === v;
+    $('tBody').innerHTML = `<div class="tq">Frage ${ts.i + 1} von ${T.questions.length}</div>
+      <div class="tprog"><span style="width:${Math.round(ts.i / T.questions.length * 100)}%"></span></div>
+      <h3>${esc(q.title)}</h3>${q.hint ? `<p class="thint">${esc(q.hint)}</p>` : '<p class="thint">Eine Antwort wählen</p>'}
+      <div class="topts">${q.options.map(o => `<button type="button" class="topt${sel(o.value) ? ' sel' : ''}" data-v="${o.value}"><span class="ic">${o.ic}</span><span>${esc(o.label)}</span></button>`).join('')}</div>
+      <div class="tnav"><button type="button" class="back" data-tback ${ts.i ? '' : 'style="visibility:hidden"'}>← Zurück</button>${q.multi ? `<button type="button" class="btn green" data-tnext ${(cur || []).length ? '' : 'disabled style="opacity:.5"'}>Weiter</button>` : ''}</div>`;
+  }
+  $('tBody').addEventListener('click', e => {
+    if(e.target.closest('[data-tback]')){ ts.i--; tRender(); return; }
+    if(e.target.closest('[data-tnext]')){ tNext(); return; }
+    const b = e.target.closest('.topt'); if(!b) return;
+    const q = T.questions[ts.i];
+    if(q.multi){
+      const cur = ts.a[q.id] || []; const k = cur.indexOf(b.dataset.v);
+      if(k >= 0) cur.splice(k, 1); else cur.push(b.dataset.v);
+      ts.a[q.id] = cur; tRender(); return;
+    }
+    ts.a[q.id] = b.dataset.v; tRender(); setTimeout(tNext, 200);
+  });
+  function tNext(){
+    if(ts.i < T.questions.length - 1){ ts.i++; tRender(); return; }
+    tResult();
+    fetch('/.netlify/functions/ms-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: ts.a }), keepalive: true }).catch(() => {});
+  }
+  function tResult(){
+    const goals = ts.a.ziel.map(v => T.goals[v]).filter(Boolean);
+    const g = goals[0];
+    const obst = ts.a.hindernis.map(v => T.obstacles[v]).filter(Boolean)[0];
+    const al = ts.a.alltag; const lever = al.find(v => v !== 'passt') || al[0];
+    const tips = [...new Set(goals.flatMap(x => x.tips))].slice(0, 3);
+    const groupy = ts.a.start === 'gruppe' || ts.a.start === 'plan' || ts.a.hindernis.includes('allein') || ts.a.hindernis.includes('anfang');
+    $('tBody').innerHTML = `<div class="tres"><div class="tq">Deine Auswertung · nur für dich</div>
+      <h3>${g.title}</h3>
+      <ul>${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${obst ? `<div class="tbox">${esc(obst)}</div>` : ''}
+      <div class="tbox"><b>Dein größter Hebel im Alltag:</b> ${esc(T.levers[lever] || '')}.</div>
+      <div class="tcta"><p>${groupy ? 'Ein klarer Plan und eine Gruppe, die mitzieht: genau so funktioniert die C9 Neujahrs-Challenge. ' : ''}Im kostenlosen Webinar am 28.12. erfährst du, wie die Challenge zu deinem Ziel passt, und kannst deine Fragen stellen.</p>
+      <button class="btn" type="button" data-towebinar>Zum kostenlosen Webinar</button></div></div>`;
+  }
+  $('tBody').addEventListener('click', e => { if(e.target.closest('[data-towebinar]')){ tClose(); openModal(); } });
 
   // Leiser Schneefall im Kopfbereich
   (function(){
