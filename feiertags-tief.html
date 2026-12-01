@@ -4,186 +4,279 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Raus aus dem Feiertags-Tief · More Success</title>
-<meta name="description" content="4 Experten, 1 Abend: kostenloses Online-Webinar am 28.12. und danach gemeinsam mit der C9 Neujahrs-Challenge ins neue Jahr.">
-<meta property="og:title" content="Raus aus dem Feiertags-Tief · 4 Experten, 1 Abend">
-<meta property="og:description" content="Kostenloses Online-Webinar am 28.12. mit Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer.">
+<title>Leicht ins neue Jahr · C9 Neujahrs-Challenge</title>
+<meta name="description" content="Die C9 Neujahrs-Challenge: 9 Tage mit Plan, Gruppe und Begleitung. Alle Infos im kostenlosen Webinar am 28.12. mit 4 Experten.">
+<meta property="og:title" content="Leicht ins neue Jahr · C9 Neujahrs-Challenge">
+<meta property="og:description" content="Kostenloses Webinar am 28.12.: 4 Experten erklären dir das C9 und beantworten deine Fragen. Gemeinsamer Start am 30.01.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Ruhige, helle Infoseite: viel Weißraum, ein Akzent (Gold), Tannengrün als Schrift */
+  /* Winternacht oben (Tannengrün, Gold, Schnee), darunter ruhige helle Inhalte mit Gold- und Beerenrot-Akzenten */
   :root{
-    --bg:#FAF8F4; --card:#FFFFFF; --ink:#16271F; --muted:#5D6B64; --line:#E6E1D7;
-    --green:#1F5A43; --green-soft:#E6F0EA; --gold:#B8893A; --gold-soft:#F5ECDA; --wa:#25D366;
+    --night:#0D2A21; --night2:#16443A; --snow:#F7F2E7; --gold:#D9AE5C; --gold-deep:#A87A2B; --berry:#B8443A;
+    --bg:#FBF8F2; --card:#FFFFFF; --ink:#15261E; --muted:#5D6B64; --line:#E8E1D3; --green:#1F5A43; --green-soft:#E6F0EA; --gold-soft:#F6ECD7; --wa:#25D366;
     --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
   }
   *{ box-sizing:border-box; }
   html,body{ margin:0; }
   body{ background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
-  .wrap{ max-width:880px; margin:0 auto; padding:28px max(18px, env(safe-area-inset-right)) 64px max(18px, env(safe-area-inset-left)); }
-  .brand{ display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-bottom:16px; border-bottom:1px solid var(--line); }
-  .brand b{ color:var(--ink); letter-spacing:.14em; }
+  .in{ max-width:900px; margin:0 auto; padding-left:max(18px, env(safe-area-inset-left)); padding-right:max(18px, env(safe-area-inset-right)); }
 
-  header.hero{ padding:44px 0 36px; }
-  .eyebrow{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
-  h1{ font-family:var(--serif); font-weight:700; font-size:clamp(34px, 6vw, 52px); line-height:1.08; margin:10px 0 14px; text-wrap:balance; }
-  h1 em{ font-style:italic; font-weight:500; color:var(--green); }
-  .lede{ font-size:18px; color:var(--muted); max-width:58ch; margin:0 0 22px; }
-  .facts{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
-  .facts span{ font-size:14px; font-weight:600; padding:7px 13px; border-radius:999px; background:var(--card); border:1px solid var(--line); }
-  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px; border-radius:12px; border:0; background:var(--green); color:#fff; font:700 15.5px var(--sans); text-decoration:none; cursor:pointer; }
-  .btn:hover{ filter:brightness(1.08); }
-  .btn.ghost{ background:transparent; color:var(--green); border:1.5px solid var(--green); }
+  /* Hero: Winternacht */
+  .hero{ position:relative; overflow:hidden; color:var(--snow);
+    background: radial-gradient(700px 380px at 85% -60px, rgba(217,174,92,.28), transparent 70%),
+                radial-gradient(600px 400px at -10% 110%, rgba(184,68,58,.22), transparent 70%),
+                linear-gradient(170deg, var(--night2), var(--night) 75%);
+    padding-top:calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom:56px; }
+  #snow{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .hero .in{ position:relative; }
+  .brand{ display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:rgba(247,242,231,.7); padding-bottom:14px; border-bottom:1px solid rgba(247,242,231,.16); }
+  .brand b{ color:var(--snow); letter-spacing:.16em; }
+  .garland{ display:flex; gap:22px; justify-content:center; margin:22px 0 8px; }
+  .garland span{ width:12px; height:12px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); opacity:.9; animation:twinkle 2.6s ease-in-out infinite; }
+  .garland span:nth-child(2n){ background:var(--berry); box-shadow:0 0 14px var(--berry); animation-delay:.6s; }
+  .garland span:nth-child(3n){ background:var(--snow); box-shadow:0 0 12px var(--snow); animation-delay:1.2s; }
+  @keyframes twinkle{ 0%,100%{ opacity:.95 } 50%{ opacity:.35 } }
+  .eyebrow{ font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .hero h1{ font-family:var(--serif); font-weight:700; font-size:clamp(36px, 7vw, 60px); line-height:1.04; margin:12px 0 16px; text-wrap:balance; }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .hero .lede{ font-size:18px; color:rgba(247,242,231,.85); max-width:56ch; margin:0 0 24px; }
+  .dates{ display:grid; grid-template-columns:repeat(2, minmax(0, 220px)); gap:12px; margin-bottom:26px; }
+  .date{ border:1px solid rgba(217,174,92,.45); border-radius:16px; padding:14px 16px; background:rgba(255,255,255,.05); }
+  .date small{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .date b{ display:block; font-family:var(--serif); font-size:24px; line-height:1.2; margin-top:4px; }
+  .date span{ font-size:13.5px; color:rgba(247,242,231,.75); }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 24px; border-radius:14px; border:0; background:var(--gold); color:#21170A; font:700 16px var(--sans); text-decoration:none; cursor:pointer; }
+  .btn:hover{ filter:brightness(1.06); }
+  .btn.green{ background:var(--green); color:#fff; }
+  .btn.ghost{ background:transparent; color:var(--snow); border:1.5px solid rgba(247,242,231,.5); }
   .btn.wa{ background:var(--wa); color:#06200F; }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; }
   .btn:focus-visible, .close:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
 
-  section{ padding:36px 0; border-top:1px solid var(--line); }
-  h2{ font-family:var(--serif); font-weight:700; font-size:28px; line-height:1.15; margin:0 0 6px; }
-  .sub{ color:var(--muted); margin:0 0 22px; max-width:60ch; }
+  section{ padding:46px 0; }
+  section + section{ border-top:1px solid var(--line); }
+  h2{ font-family:var(--serif); font-weight:700; font-size:clamp(26px, 4.4vw, 34px); line-height:1.12; margin:6px 0 8px; text-wrap:balance; }
+  h2 em{ font-style:italic; font-weight:500; color:var(--green); }
+  .sub{ color:var(--muted); margin:0 0 24px; max-width:60ch; font-size:16.5px; }
+  .sec-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
 
-  /* Videos */
-  .videos{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
-  .vid{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
-  .vid .frame{ position:relative; aspect-ratio:4/5; background:linear-gradient(160deg, var(--green-soft), var(--gold-soft)); display:flex; align-items:center; justify-content:center; }
-  .vid video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
-  .vid .ph{ text-align:center; color:var(--green); }
-  .vid .ph .ini{ width:78px; height:78px; border-radius:50%; background:var(--card); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font:700 30px var(--serif); box-shadow:0 6px 20px rgba(22,39,31,.08); }
-  .vid .ph small{ font-size:12.5px; color:var(--muted); }
-  .vid .meta{ padding:14px 16px 16px; }
-  .vid .meta b{ display:block; font-size:17px; }
-  .vid .meta span{ font-size:14px; color:var(--muted); }
-
-  /* Programm */
-  .list{ display:grid; gap:10px; margin:0; padding:0; list-style:none; }
-  .list li{ display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
-  .list li i{ font-style:normal; width:34px; height:34px; border-radius:10px; background:var(--green-soft); display:flex; align-items:center; justify-content:center; font-size:17px; }
-  .list li b{ display:block; }
-  .list li span{ color:var(--muted); font-size:14.5px; }
+  /* Kennst du das */
+  .feel{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .feel div{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .feel i{ font-style:normal; font-size:26px; }
+  .feel b{ display:block; margin:8px 0 2px; font-size:16.5px; }
+  .feel span{ color:var(--muted); font-size:14.5px; }
 
   /* C9 */
-  .c9{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start; }
-  .c9 .box{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
-  .c9 h3{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
-  .c9 ul{ margin:0; padding-left:18px; }
-  .c9 li{ margin:4px 0; }
-  .start{ display:flex; gap:14px; align-items:center; background:var(--green); color:#fff; border-radius:16px; padding:18px 20px; margin-bottom:16px; }
-  .start .d{ font:700 34px/1 var(--serif); text-align:center; min-width:62px; }
-  .start .d small{ display:block; font:600 11px var(--sans); letter-spacing:.12em; text-transform:uppercase; margin-top:4px; opacity:.85; }
-  .start p{ margin:0; font-size:15px; }
+  .c9grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
+  .box{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .box h3{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin:0 0 10px; }
+  .box ul{ margin:0; padding-left:18px; } .box li{ margin:5px 0; }
+  .days{ display:grid; grid-template-columns:repeat(9, minmax(0,1fr)); gap:6px; margin:18px 0 6px; }
+  .days div{ aspect-ratio:1; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:700; font-size:15px; background:var(--green-soft); color:var(--green); }
+  .days div small{ font-size:9.5px; font-weight:600; letter-spacing:.06em; }
+  .days div.a{ background:var(--green); color:#fff; }
+  .days-legend{ display:flex; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--muted); }
+  .days-legend i{ display:inline-block; width:12px; height:12px; border-radius:4px; vertical-align:-1px; margin-right:6px; }
   .note{ font-size:13.5px; color:var(--muted); background:var(--gold-soft); border-radius:12px; padding:12px 14px; margin-top:14px; }
-  .cta-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
 
-  footer{ border-top:1px solid var(--line); padding-top:20px; font-size:12.5px; color:var(--muted); }
+  /* Gemeinsam */
+  .together{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+  .together div{ text-align:center; padding:18px 12px; background:var(--card); border:1px solid var(--line); border-radius:16px; }
+  .together i{ font-style:normal; font-size:28px; }
+  .together b{ display:block; margin-top:6px; font-size:15px; }
+  .together span{ font-size:13.5px; color:var(--muted); }
+
+  /* Videos */
+  .videos{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+  .vid{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .vid .frame{ position:relative; aspect-ratio:9/14; background:linear-gradient(165deg, var(--night2), var(--night)); display:flex; align-items:center; justify-content:center; }
+  .vid video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+  .vid .ph{ text-align:center; color:var(--snow); }
+  .vid .ph .ini{ width:64px; height:64px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font:700 26px var(--serif); color:var(--gold); }
+  .vid .ph small{ font-size:12px; color:rgba(247,242,231,.7); }
+  .vid .meta{ padding:12px 14px 14px; }
+  .vid .meta b{ display:block; font-size:16px; }
+  .vid .meta span{ font-size:13px; color:var(--muted); line-height:1.35; display:block; }
+
+  /* Webinar-Band */
+  .band{ background:linear-gradient(160deg, var(--night2), var(--night)); color:var(--snow); border-radius:22px; padding:30px 26px; position:relative; overflow:hidden; }
+  .band::after{ content:"✦"; position:absolute; right:22px; bottom:10px; font-size:40px; color:var(--gold); opacity:.5; }
+  .band h2{ color:var(--snow); }
+  .band h2 em{ color:var(--gold); }
+  .band ul{ list-style:none; padding:0; margin:16px 0 22px; display:grid; gap:10px; }
+  .band li{ display:grid; grid-template-columns:28px 1fr; gap:10px; }
+  .band li i{ font-style:normal; color:var(--gold); font-weight:700; }
+  .band .q{ background:rgba(217,174,92,.14); border:1px solid rgba(217,174,92,.4); border-radius:14px; padding:14px 16px; margin-bottom:20px; }
+  .band .q b{ color:var(--gold); }
+
+  /* FAQ */
+  details{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+  details + details{ margin-top:10px; }
+  summary{ cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:10px; }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:"+"; color:var(--gold-deep); font-weight:700; font-size:20px; line-height:1; }
+  details[open] summary::after{ content:"–"; }
+  details p{ margin:10px 0 2px; color:var(--muted); }
+
+  footer{ border-top:1px solid var(--line); padding:22px 0 40px; font-size:12.5px; color:var(--muted); }
 
   /* Pop-up */
-  .overlay{ position:fixed; inset:0; background:rgba(16,28,22,.55); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  .overlay{ position:fixed; inset:0; background:rgba(8,22,17,.62); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50; opacity:0; pointer-events:none; transition:opacity .25s ease; }
   .overlay.open{ opacity:1; pointer-events:auto; }
-  .modal{ position:relative; width:100%; max-width:440px; max-height:calc(100vh - 36px); overflow:auto; background:var(--card); border-radius:20px; padding:26px 24px 22px; box-shadow:0 24px 60px rgba(0,0,0,.25); transform:translateY(10px); transition:transform .25s ease; }
+  .modal{ position:relative; width:100%; max-width:440px; max-height:calc(100vh - 36px); overflow:auto; border-radius:22px; color:var(--snow);
+    background: radial-gradient(400px 220px at 90% -40px, rgba(217,174,92,.3), transparent 70%), linear-gradient(170deg, var(--night2), var(--night));
+    border:1px solid rgba(217,174,92,.45); padding:26px 24px 20px; box-shadow:0 24px 60px rgba(0,0,0,.35); transform:translateY(10px) scale(.98); transition:transform .25s ease; }
   .overlay.open .modal{ transform:none; }
-  .close{ position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:0; background:var(--bg); color:var(--ink); font-size:20px; cursor:pointer; }
-  .modal h2{ font-size:27px; margin:8px 0 4px; }
+  .close{ position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:var(--snow); font-size:20px; cursor:pointer; }
+  .modal .garland{ justify-content:flex-start; margin:0 0 14px; gap:14px; }
+  .modal .garland span{ width:9px; height:9px; }
+  .modal h2{ color:var(--snow); font-size:28px; margin:6px 0 4px; }
+  .modal h2 em{ color:var(--gold); }
   .modal .when{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:16px 0; }
-  .modal .when div{ background:var(--green-soft); border-radius:12px; padding:10px 8px; text-align:center; }
-  .modal .when b{ display:block; font-size:15px; color:var(--green); }
-  .modal .when span{ font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
-  .modal ul{ list-style:none; margin:0 0 16px; padding:0; display:grid; gap:6px; font-size:14.5px; }
-  .modal ul li b{ color:var(--green); }
-  .modal .how{ font-size:14.5px; background:var(--gold-soft); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
+  .modal .when div{ background:rgba(255,255,255,.07); border:1px solid rgba(217,174,92,.3); border-radius:12px; padding:10px 6px; text-align:center; }
+  .modal .when b{ display:block; font-size:15px; color:var(--gold); }
+  .modal .when span{ font-size:11px; color:rgba(247,242,231,.7); text-transform:uppercase; letter-spacing:.08em; }
+  .modal p{ margin:0 0 12px; color:rgba(247,242,231,.88); font-size:15px; }
+  .modal ul{ list-style:none; margin:0 0 16px; padding:0; display:grid; gap:5px; font-size:14.5px; }
+  .modal ul b{ color:var(--gold); }
+  .modal .how{ font-size:14.5px; background:rgba(217,174,92,.14); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
   .modal .btn{ width:100%; }
-  .modal .later{ display:block; width:100%; margin-top:8px; background:none; border:0; color:var(--muted); font:500 14px var(--sans); padding:8px; cursor:pointer; }
+  .modal .later{ display:block; width:100%; margin-top:8px; background:none; border:0; color:rgba(247,242,231,.7); font:500 14px var(--sans); padding:8px; cursor:pointer; }
 
-  @media (max-width:640px){
-    .videos{ gap:10px; }
-    .vid .meta{ padding:10px 12px 12px; }
-    .vid .meta b{ font-size:15px; } .vid .meta span{ font-size:12.5px; }
-    .vid .ph .ini{ width:58px; height:58px; font-size:22px; }
-    .c9{ grid-template-columns:1fr; }
+  @media (max-width:760px){
+    .feel{ grid-template-columns:1fr; }
+    .c9grid{ grid-template-columns:1fr; }
+    .together{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .videos{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+    .dates{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .days{ gap:4px; } .days div{ font-size:13px; border-radius:8px; } .days div small{ font-size:8px; }
   }
-  @media (prefers-reduced-motion:reduce){ .overlay, .modal{ transition:none; } }
+  @media (prefers-reduced-motion:reduce){ .garland span{ animation:none; } .overlay, .modal{ transition:none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand"><b>More Success</b><span>Kostenloses Webinar</span></div>
 
-  <header class="hero">
-    <div class="eyebrow">Online-Webinar · Montag, 28. Dezember</div>
-    <h1>Raus aus dem <em>Feiertags-Tief</em></h1>
-    <p class="lede">4 Experten, 1 Abend. Wir sprechen darüber, warum wir uns nach den Feiertagen oft voll, müde und träge fühlen, und wie du mit Energie ins neue Jahr startest.</p>
-    <div class="facts"><span>📅 Mo, 28.12.</span><span id="timeFact">🕖 Uhrzeit folgt</span><span>💻 online</span><span>🎁 kostenlos</span></div>
-    <button class="btn" type="button" id="openInfo">Infos zum Webinar</button>
-  </header>
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="brand"><b>More Success</b><span>Neujahr 2027</span></div>
+    <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="eyebrow">C9 Neujahrs-Challenge</div>
+    <h1>Leicht ins <em>neue Jahr</em> starten</h1>
+    <p class="lede">9 Tage mit klarem Plan, in einer Gruppe und mit persönlicher Begleitung. Wie das C9 funktioniert und ob es zu dir passt, erfährst du im kostenlosen Webinar mit 4 Experten. Dort kannst du alle deine Fragen stellen.</p>
+    <div class="dates">
+      <div class="date"><small>Kostenloses Webinar</small><b>Mo, 28.12.</b><span id="dateTime">online · Uhrzeit folgt</span></div>
+      <div class="date"><small>Gemeinsamer Start</small><b>Sa, 30.01.</b><span>9 Tage C9 in der Gruppe</span></div>
+    </div>
+    <div class="btns">
+      <button class="btn" type="button" id="openInfo">Kostenlos zum Webinar</button>
+      <a class="btn ghost" href="#c9">Was ist das C9?</a>
+    </div>
+  </div>
+</header>
+
+<main class="in">
+  <section>
+    <div class="sec-eyebrow">Nach den Feiertagen</div>
+    <h2>Kennst du <em>das?</em></h2>
+    <p class="sub">Weihnachten war schön. Aber jetzt fühlt sich vieles schwer an, und die guten Vorsätze sind schon wieder wackelig.</p>
+    <div class="feel">
+      <div><i>🍪</i><b>Voll und träge</b><span>Kekse, Braten, Raclette. Der Bauch ist noch im Feiertagsmodus.</span></div>
+      <div><i>😴</i><b>Müde und lustlos</b><span>Wenig Bewegung, spät ins Bett. Der Schwung fehlt.</span></div>
+      <div><i>🎆</i><b>Vorsätze ohne Plan</b><span>Man will etwas ändern, weiß aber nicht, wo man anfangen soll.</span></div>
+    </div>
+  </section>
+
+  <section id="c9">
+    <div class="sec-eyebrow">Dein Neustart</div>
+    <h2>Das <em>C9</em>: 9 Tage mit klarem Plan</h2>
+    <p class="sub">Das C9 ist ein 9-Tage-Programm von Forever mit Aloe Vera Gel, Shakes und Nahrungsergänzung. Jeden Tag weißt du genau, was dran ist. Du musst nichts selbst planen.</p>
+    <div class="days" aria-label="Die 9 Tage">
+      <div class="a">1<small>TAG</small></div><div class="a">2<small>TAG</small></div><div>3<small>TAG</small></div><div>4<small>TAG</small></div><div>5<small>TAG</small></div><div>6<small>TAG</small></div><div>7<small>TAG</small></div><div>8<small>TAG</small></div><div>9<small>TAG</small></div>
+    </div>
+    <div class="days-legend"><span><i style="background:var(--green)"></i>Tag 1 und 2: Aloe, Kapseln, Fiber und Shakes nach Plan</span><span><i style="background:var(--green-soft)"></i>Tag 3 bis 9: dazu eine leichte Mahlzeit</span></div>
+    <div class="c9grid" style="margin-top:18px;">
+      <div class="box">
+        <h3>Das ist in der Box</h3>
+        <ul>
+          <li>2 × Forever Aloe Vera Gel (je 1 Liter)</li>
+          <li>Forever Ultra Shake</li>
+          <li>Forever Therm, Forever Garcinia Plus und Forever Fiber</li>
+          <li>Shaker, Maßband und Tagesplan</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Gut zu wissen</h3>
+        <ul>
+          <li>Kein Saftfasten: ab Tag 3 isst du jeden Tag eine leichte Mahlzeit</li>
+          <li>Viel Wasser trinken und jeden Tag ein bisschen bewegen</li>
+          <li>Eiweiß aus dem Shake trägt zur Erhaltung der Muskelmasse bei</li>
+          <li>Die B-Vitamine im Therm tragen zur Verringerung von Müdigkeit bei</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Das C9 ist ein Plan für 9 Tage und kein Heilmittel. Bei Erkrankungen, Medikamenten, in der Schwangerschaft oder Stillzeit sprich vorher mit deiner Ärztin oder deinem Arzt. Ob es für dich passt, klären wir gerne im Webinar.</p>
+  </section>
 
   <section>
-    <h2>Lerne die Experten kennen</h2>
-    <p class="sub">Jede und jeder stellt sich in einem kurzen Video vor. So weißt du schon vorher, wer am 28.12. zu dir spricht.</p>
+    <div class="sec-eyebrow">Neujahrs-Challenge</div>
+    <h2>Gemeinsam fällt es <em>leichter</em></h2>
+    <p class="sub">Am Samstag, 30. Jänner, starten alle zusammen. 9 Tage, eine Gruppe, ein Ziel.</p>
+    <div class="together">
+      <div><i>📅</i><b>Ein Starttag</b><span>Alle beginnen am 30.01.</span></div>
+      <div><i>💬</i><b>WhatsApp-Gruppe</b><span>Austausch und Motivation</span></div>
+      <div><i>🤝</i><b>Begleitung</b><span>an allen 9 Tagen</span></div>
+      <div><i>📖</i><b>Rezeptbuch</b><span>für die leichten Mahlzeiten</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-eyebrow">Im Webinar am 28.12.</div>
+    <h2>4 Experten, <em>4 Blickwinkel</em> auf das C9</h2>
+    <p class="sub">Schau dir die kurzen Videos an. Im Webinar erzählen alle vier mehr und beantworten deine Fragen.</p>
     <div class="videos" id="videos"></div>
   </section>
 
   <section>
-    <h2>Was dich am 28.12. erwartet</h2>
-    <p class="sub">Ein Abend, vier Blickwinkel, viele praktische Tipps für den Alltag.</p>
-    <ul class="list">
-      <li><i>🩺</i><div><b>Was nach den Feiertagen im Körper passiert</b><span>Warum wir uns nach viel gutem Essen schwer und müde fühlen, erklärt von Rahel, Ärztin für Innere Medizin.</span></div></li>
-      <li><i>🌿</i><div><b>Dein Bauch und dein Wohlbefinden</b><span>Was Blähungen und Trägheit mit dem Darm zu tun haben, mit Maria, Darm-Expertin.</span></div></li>
-      <li><i>🥗</i><div><b>Essen, das wieder leicht macht</b><span>Einfache Ideen für die Zeit nach den Feiertagen, mit Claudia, Ernährungsberaterin.</span></div></li>
-      <li><i>💪</i><div><b>Bewegung, die Spaß macht</b><span>Wie du ohne Druck wieder in Schwung kommst, mit Dominik, Personal Trainer.</span></div></li>
-      <li><i>💬</i><div><b>Deine Fragen</b><span>Am Ende beantworten die Experten deine Fragen live.</span></div></li>
-    </ul>
-  </section>
-
-  <section id="c9">
-    <div class="eyebrow">Danach gemeinsam weitermachen</div>
-    <h2>Die C9 Neujahrs-Challenge</h2>
-    <p class="sub">Wer nach dem Webinar nicht allein starten will, macht mit uns die C9 Neujahrs-Challenge. 9 Tage mit klarem Plan, in der Gruppe und mit Begleitung.</p>
-    <div class="c9">
-      <div>
-        <div class="start"><div class="d">30<small>Jänner</small></div><p><b>Gemeinsamer Start am Samstag, 30.01.2027.</b><br>Alle beginnen am selben Tag und gehen die 9 Tage zusammen.</p></div>
-        <div class="box">
-          <h3>Das ist in der Box</h3>
-          <ul>
-            <li>2 × Forever Aloe Vera Gel (je 1 Liter)</li>
-            <li>Forever Ultra Shake</li>
-            <li>Forever Therm, Forever Garcinia Plus und Forever Fiber</li>
-            <li>Shaker, Maßband und Tagesplan</li>
-          </ul>
-        </div>
-      </div>
-      <div>
-        <div class="box">
-          <h3>So läuft es ab</h3>
-          <ul>
-            <li>Tag 1 und 2: Aloe Vera Gel, Kapseln, Fiber und Shakes nach Plan</li>
-            <li>Tag 3 bis 9: dazu eine leichte Mahlzeit am Tag</li>
-            <li>Viel Wasser trinken und jeden Tag ein bisschen bewegen</li>
-          </ul>
-        </div>
-        <div class="box" style="margin-top:12px;">
-          <h3>Bei uns dazu</h3>
-          <ul>
-            <li>WhatsApp-Gruppe mit allen Teilnehmerinnen</li>
-            <li>Persönliche Begleitung an allen 9 Tagen</li>
-            <li>Rezeptbuch für die leichten Mahlzeiten</li>
-          </ul>
-        </div>
-      </div>
+    <div class="band">
+      <div class="eyebrow">Kostenlos · online · Mo, 28.12.</div>
+      <h2>Hol dir alle Infos im <em>Webinar</em></h2>
+      <ul>
+        <li><i>1</i><span>Warum wir uns nach den Feiertagen oft voll, müde und träge fühlen</span></li>
+        <li><i>2</i><span>Wie das C9 genau abläuft, Tag für Tag</span></li>
+        <li><i>3</i><span>Was du essen kannst, wie du dich bewegst und wie du danach dranbleibst</span></li>
+        <li><i>4</i><span>Wie die Neujahrs-Challenge in der Gruppe funktioniert</span></li>
+      </ul>
+      <div class="q"><b>Deine Fragen:</b> Unsicher, ob das C9 zu dir passt? Stell deine Fragen live an Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer.</div>
+      <button class="btn" type="button" id="openInfo2">Ich will beim Webinar dabei sein</button>
     </div>
-    <p class="note">Das C9 ist kein Saftfasten: Ab Tag 3 isst du eine leichte Mahlzeit am Tag. Es ist ein Plan für 9 Tage, kein Heilmittel. Bei Erkrankungen, in der Schwangerschaft oder Stillzeit sprich vorher mit deiner Ärztin oder deinem Arzt.</p>
-    <div class="cta-row" id="c9Cta"></div>
   </section>
 
-  <footer>
-    #werbung · More Success, unabhängige Forever-Partnerinnen und -Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Das Webinar gibt allgemeine Informationen und ersetzt keine ärztliche Beratung.
-  </footer>
-</div>
+  <section>
+    <div class="sec-eyebrow">Häufige Fragen</div>
+    <h2>Kurz <em>beantwortet</em></h2>
+    <details><summary>Muss ich beim C9 hungern?</summary><p>Nein. An Tag 1 und 2 gibt es Shakes nach Plan, ab Tag 3 jeden Tag eine leichte Mahlzeit. Wie das im Alltag aussieht, zeigen wir dir im Webinar.</p></details>
+    <details><summary>Passt das C9 zu mir?</summary><p>Das hängt von dir ab. Genau dafür ist das Webinar da: Du kannst deine Fragen stellen. Bei Erkrankungen oder Medikamenten sprich bitte vorher mit deiner Ärztin oder deinem Arzt.</p></details>
+    <details><summary>Was kostet das Webinar?</summary><p>Nichts. Das Webinar ist kostenlos und unverbindlich.</p></details>
+    <details><summary>Wann geht die Challenge los?</summary><p>Am Samstag, 30. Jänner 2027. Alle starten am selben Tag.</p></details>
+    <div class="btns" style="margin-top:22px;" id="c9Cta"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">#werbung · More Success, unabhängige Forever-Partnerinnen und -Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Das Webinar gibt allgemeine Informationen und ersetzt keine ärztliche Beratung.</div>
+</footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal">
     <button class="close" type="button" id="mClose" aria-label="Schließen">×</button>
+    <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <div class="eyebrow">Kostenloses Online-Webinar</div>
-    <h2 id="mTitle">Raus aus dem Feiertags-Tief</h2>
-    <div style="color:var(--muted);">4 Experten, 1 Abend</div>
+    <h2 id="mTitle">Raus aus dem <em>Feiertags-Tief</em></h2>
+    <p>4 Experten, 1 Abend. Alles über das C9 und die Neujahrs-Challenge, und du kannst deine Fragen stellen.</p>
     <div class="when">
       <div><b>Mo, 28.12.</b><span>Datum</span></div>
       <div><b id="mTime">folgt</b><span>Uhrzeit</span></div>
@@ -197,7 +290,7 @@
     </ul>
     <div class="how" id="mHow">So bist du dabei: Schreib einfach <b>„DABEI“</b> an die Person, die dir diesen Link geschickt hat. Du bekommst dann den Zugangslink.</div>
     <div id="mCta"></div>
-    <button class="later" type="button" id="mLater">Erst die Seite ansehen</button>
+    <button class="later" type="button" id="mLater">Erst mehr über das C9 lesen</button>
   </div>
 </div>
 
@@ -218,7 +311,7 @@
   const slug = (new URLSearchParams(location.search).get('p') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
   let partner = null;
 
-  if(WEBINAR_TIME){ $('timeFact').textContent = '🕖 ' + WEBINAR_TIME; $('mTime').textContent = WEBINAR_TIME; }
+  if(WEBINAR_TIME){ $('dateTime').textContent = 'online · ' + WEBINAR_TIME; $('mTime').textContent = WEBINAR_TIME; }
 
   $('videos').innerHTML = VIDEOS.map(v => `<div class="vid"><div class="frame">${v.src
     ? `<video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.src)}"></video>`
@@ -230,18 +323,16 @@
     return num ? `https://wa.me/${num}?text=${encodeURIComponent(text)}` : '';
   }
   function renderCtas(){
-    const webinarWa = waLink('DABEI · Ich möchte beim Webinar „Raus aus dem Feiertags-Tief“ am 28.12. dabei sein.');
+    const webinarWa = waLink('DABEI · Ich möchte beim kostenlosen Webinar am 28.12. dabei sein und mehr über das C9 erfahren.');
     if(webinarWa){
       $('mHow').innerHTML = `So bist du dabei: Tipp auf den Button und schick <b>„DABEI“</b> an ${esc(partner.name)}. Du bekommst dann den Zugangslink.`;
       $('mCta').innerHTML = `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Ich bin dabei · WhatsApp an ${esc(partner.name)}</a>`;
     } else {
-      $('mCta').innerHTML = `<button class="btn" type="button" data-close>Alles klar</button>`;
+      $('mCta').innerHTML = `<button class="btn" type="button" data-close>Alles klar, ich bin dabei</button>`;
     }
-    $('mLater').hidden = !webinarWa;
-    const c9Wa = waLink('Hallo, ich interessiere mich für die C9 Neujahrs-Challenge ab 30.01. Erzählst du mir mehr?');
     const q = slug ? '?p=' + encodeURIComponent(slug) : '';
-    $('c9Cta').innerHTML = `<a class="btn" href="/neujahr-challenge.html${q}">Mini-Test: Passt die Challenge zu mir?</a>` +
-      (c9Wa ? `<a class="btn ghost" href="${c9Wa}" target="_blank" rel="noopener">Frage an ${esc(partner.name)}</a>` : '');
+    $('c9Cta').innerHTML = (webinarWa ? `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Zum Webinar anmelden</a>` : `<button class="btn green" type="button" data-open>Zum Webinar anmelden</button>`) +
+      `<a class="btn green" style="background:transparent;color:var(--green);border:1.5px solid var(--green);" href="/neujahr-challenge.html${q}">Mini-Test: Passt das C9 zu mir?</a>`;
   }
 
   // Pop-up bei jedem Öffnen der Seite
@@ -252,11 +343,13 @@
   $('mClose').addEventListener('click', closeModal);
   $('mLater').addEventListener('click', closeModal);
   $('openInfo').addEventListener('click', openModal);
+  $('openInfo2').addEventListener('click', openModal);
+  document.addEventListener('click', e => { if(e.target.closest('[data-open]')) openModal(); });
   overlay.addEventListener('click', e => { if(e.target === overlay || e.target.closest('[data-close]')) closeModal(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
 
   renderCtas();
-  setTimeout(openModal, 600);
+  setTimeout(openModal, 700);
 
   if(slug){
     fetch('/.netlify/functions/c9-neujahr?p=' + encodeURIComponent(slug))
@@ -264,6 +357,27 @@
       .then(d => { if(d && d.name){ partner = d; renderCtas(); } })
       .catch(() => {});
   }
+
+  // Leiser Schneefall im Kopfbereich
+  (function(){
+    const c = $('snow'), ctx = c.getContext('2d');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, flakes = [];
+    function size(){ const r = c.parentElement.getBoundingClientRect(); w = c.width = r.width; h = c.height = r.height; }
+    size(); addEventListener('resize', size);
+    const n = Math.round(Math.min(90, w / 9));
+    for(let i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, s: 0.2 + Math.random() * 0.6, d: Math.random() * 6.28 });
+    function draw(){
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(247,242,231,0.75)';
+      for(const f of flakes){ ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); }
+    }
+    function step(){
+      for(const f of flakes){ f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3; if(f.y > h + 4){ f.y = -4; f.x = Math.random() * w; } }
+      draw(); requestAnimationFrame(step);
+    }
+    reduce ? draw() : step();
+  })();
 </script>
 </body>
 </html>
