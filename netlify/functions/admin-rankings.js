@@ -62,17 +62,17 @@ async function computeRankings(requestedMonth) {
     for (const l of leaders) {
       const lw = weeks.rows.filter((w) => w.leader_id === l.id);
       const totals = monthlyTotals(lw);
-      personal.push({ name: l.name, value: totals[month] != null ? totals[month] : null });
+      personal.push({ id: l.id, name: l.name, value: totals[month] != null ? totals[month] : null });
 
       const attended = lw.filter((w) => mondays.includes(w.week_start))
         .reduce((a, w) => a + (w.call_montag ? 1 : 0) + (w.call_dienstag ? 1 : 0), 0);
       const possible = mondays.length * 2;
-      calls.push({ name: l.name, value: possible && callsTracked ? Math.round((attended / possible) * 100) : null, detail: possible ? `${attended} von ${possible} Calls` : '' });
+      calls.push({ id: l.id, name: l.name, value: possible && callsTracked ? Math.round((attended / possible) * 100) : null, detail: possible ? `${attended} von ${possible} Calls` : '' });
 
       const a = actuals.rows.find((r) => r.leader_id === l.id);
-      eigen.push({ name: l.name, value: a && a.eigen_cc != null ? Number(a.eigen_cc) : null });
+      eigen.push({ id: l.id, name: l.name, value: a && a.eigen_cc != null ? Number(a.eigen_cc) : null });
 
-      fourCc.push({ name: l.name, value: a && a.four_cc_count != null ? Number(a.four_cc_count) : null });
+      fourCc.push({ id: l.id, name: l.name, value: a && a.four_cc_count != null ? Number(a.four_cc_count) : null });
     }
 
     return {

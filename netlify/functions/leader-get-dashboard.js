@@ -119,6 +119,17 @@ exports.handler = async function (event) {
       };
     } catch (e) { pins = null; }
 
+    // Monats-Medaillen (supabase/medals.sql): nur die eigenen
+    let medals = null;
+    try {
+      const { publicMedal } = require('./_lib/medals');
+      const rows = (await pgrest('leader_medals', { query: `leader_id=eq.${leader.id}&order=month.desc,place.asc&select=*` })) || [];
+      medals = rows.map(publicMedal);
+      if (rows.some((r) => !r.seen_at)) {
+        await pgrest('leader_medals', { method: 'PATCH', query: `leader_id=eq.${leader.id}&seen_at=is.null`, body: { seen_at: new Date().toISOString() } });
+      }
+    } catch (e) { medals = null; }
+
     // Cockpit der Startseite: Monatsziel (Plan vs. CC-Stand), Kontakte und Präsentationen im laufenden Monat
     let cockpit = null;
     try {
@@ -192,6 +203,7 @@ exports.handler = async function (event) {
       body: JSON.stringify({
         name: leader.name,
         cockpit,
+        medals,
         incentives,
         reminders,
         weeklyCoaching,

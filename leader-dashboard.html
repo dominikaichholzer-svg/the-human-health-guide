@@ -181,6 +181,22 @@
   .ck-plan .ck-pt.empty{ color: var(--ink-muted); font-style:italic; }
   .ck-plan .ck-pcc{ font-size:12px; color: var(--ink-muted); margin-top:6px; }
 
+  /* Monats-Medaillen (Platin/Gold/Silber) */
+  .medal-hero{ text-align:center; padding:18px 14px 16px; border-radius:14px; border:1px solid rgba(220,230,240,0.5); background: radial-gradient(ellipse at 50% 0%, rgba(220,230,240,0.20), rgba(220,230,240,0.03) 70%); }
+  .medal-hero.m2{ border-color: rgba(226,180,76,0.6); background: radial-gradient(ellipse at 50% 0%, rgba(226,180,76,0.20), rgba(226,180,76,0.03) 70%); }
+  .medal-hero.m3{ border-color: rgba(190,190,190,0.45); background: radial-gradient(ellipse at 50% 0%, rgba(190,190,190,0.14), rgba(190,190,190,0.02) 70%); }
+  .medal-hero + .medal-hero{ margin-top:10px; }
+  .medal-hero .mm{ font-family: var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#DCE4EC; font-weight:700; }
+  .medal-hero.m2 .mm{ color: var(--gold); }
+  .medal-hero .me{ line-height:0; margin:10px 0 4px; }
+  .medal-hero .mt{ font-size:24px; font-weight:700; margin:4px 0 2px; font-family: var(--serif); }
+  .medal-hero .mp{ font-size:13.5px; color: var(--ink); font-weight:600; }
+  .medal-hero .mv{ font-size:13px; color: var(--ink-muted); margin-top:6px; }
+  .medal-hero .mq{ font-size:13.5px; line-height:1.5; margin-top:12px; font-style:italic; }
+  .medal-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .medal-chip{ flex:1 1 90px; max-width:130px; border:1px solid var(--hairline); border-radius:12px; padding:8px 6px; text-align:center; }
+  .medal-chip .pe{ line-height:0; } .medal-chip .pl{ font-size:11.5px; margin-top:3px; } .medal-chip .pm{ font-size:10px; color: var(--ink-muted); }
+
   /* Checkliste Monatsplanung */
   .mp-card{ border-color: rgba(212,175,106,0.55); }
   .mp-list{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
@@ -672,6 +688,11 @@
       <ul class="mp-list" id="mpCheckList"></ul>
     </section>
 
+    <section class="card" id="medalHeroCard" hidden>
+      <h2 class="card-title" id="medalHeroTitle">Deine Auszeichnung</h2>
+      <div id="medalHeroContent"></div>
+    </section>
+
     <section class="card cockpit" id="cockpitCard">
       <div class="ck-head">
         <div>
@@ -722,6 +743,12 @@
     <section class="card" id="pinsCard" hidden>
       <h2 class="card-title">Dein Leadership-Pin</h2>
       <div id="pinsContent"></div>
+    </section>
+
+    <section class="card" id="medalCard" hidden>
+      <h2 class="card-title">Deine Medaillen-Sammlung</h2>
+      <p class="progress-sub" style="font-size:13px; margin-bottom:10px;">Jeden Monat bekommen die Plätze 1 bis 3 in vier Bereichen eine Medaille: Platin, Gold und Silber. Persönliche CC, Call-Teilnahme, Eigenverbrauch und Partnerinnen mit 4 CC.</p>
+      <div class="medal-row" id="medalRow"></div>
     </section>
 
     <section class="card" id="challengeCard" hidden>
@@ -1106,6 +1133,7 @@
 </div>
 
 <script src="/pin-badges.js"></script>
+<script src="/medal-badges.js"></script>
 <script>
   const RANK_LABELS = {
     supervisor: 'Supervisor',
@@ -2709,6 +2737,7 @@
       renderNugget();
       renderCockpit(dashboardData);
       renderMpCheck();
+      renderMedals(dashboardData.medals);
       renderInsight(dashboardData.insight);
       renderIncentives(dashboardData.incentives);
       renderReminders(dashboardData.reminders);
@@ -3202,6 +3231,39 @@
     raf = requestAnimationFrame(frame);
   }
 
+
+  // ============ Monats-Medaillen (Platin / Gold / Silber) ============
+  let medalCelebrated = false;
+  function renderMedals(list){
+    const hero = document.getElementById('medalHeroCard');
+    const card = document.getElementById('medalCard');
+    if(!list || !list.length || typeof MEDAL_BADGE !== 'function'){ hero.hidden = true; card.hidden = true; return; }
+    const MONTHS = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+    const mName = (k) => MONTHS[Number(k.slice(5, 7)) - 1];
+    // Vormonat: groß oben auf der Startseite
+    const cur = (dashboardData.planInfo && dashboardData.planInfo.currentMonth || new Date().toISOString()).slice(0, 7);
+    const [cy, cm] = cur.split('-').map(Number);
+    const prev = cm === 1 ? `${cy - 1}-12` : `${cy}-${String(cm - 1).padStart(2, '0')}`;
+    const fresh = list.filter(m => m.month === prev);
+    hero.hidden = !fresh.length;
+    if(fresh.length){
+      const first = (dashboardData.name || '').split(' ')[0];
+      document.getElementById('medalHeroTitle').textContent = `Deine Auszeichnung im ${mName(prev)}`;
+      document.getElementById('medalHeroContent').innerHTML = fresh.map(m => `<div class="medal-hero m${m.place}">
+        <div class="mm">${m.place === 1 ? '🏆 ' : ''}Platz ${m.place} · ${escHtml(m.metal)}</div>
+        <div class="me">${MEDAL_BADGE(m.key, m.place, fresh.length > 1 ? 104 : 130)}</div>
+        <div class="mt">${escHtml(m.title)}</div><div class="mp">${escHtml(m.what)}</div>
+        ${m.valueText ? `<div class="mv">${escHtml(m.valueText)} im ${mName(m.month)}</div>` : ''}
+        <div class="mq">${m.place === 1 ? `Du warst diesen Monat die Nummer 1. Wow, ${escHtml(first)}! 👑` : m.place === 2 ? `Platz 2 im ganzen Leader-Team. Stark, ${escHtml(first)}!` : `Auf dem Treppchen! Weiter so, ${escHtml(first)}.`}</div></div>`).join('');
+      if(!medalCelebrated && fresh.some(m => !m.seen)){
+        medalCelebrated = true;
+        const best = fresh[0];
+        setTimeout(() => celebrate(`${best.metal}-Medaille: ${best.title}`), 900);
+      }
+    }
+    card.hidden = false;
+    document.getElementById('medalRow').innerHTML = list.map(m => `<div class="medal-chip" title="${escHtml(m.what + (m.valueText ? ' · ' + m.valueText : ''))}"><div class="pe">${MEDAL_BADGE(m.key, m.place, 46)}</div><div class="pl">${escHtml(m.title)}</div><div class="pm">${escHtml(m.metal)} · ${mName(m.month).slice(0, 3)} ${m.month.slice(2, 4)}</div></div>`).join('');
+  }
 
   // ============ Checkliste Monatsplanung (Startseite) ============
   // Punkt 1 und 2 haken sich selbst ab, sobald die Planung gespeichert ist.

@@ -18,6 +18,10 @@
 [functions."scheduled-reminders"]
   schedule = "*/15 * * * *"
 
+# Monats-Medaillen (Platin/Gold/Silber): täglich 06:30 UTC, vergibt nur am 1. (Wiener Datum) für den Vormonat
+[functions."scheduled-medals"]
+  schedule = "30 6 * * *"
+
 # Leadership-Challenge: montags 07:00 UTC = 08:00 Wien (Winter) / 09:00 (Sommer)
 [functions."scheduled-challenge-push"]
   schedule = "0 7 * * 1"

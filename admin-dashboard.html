@@ -369,6 +369,7 @@
       <div class="mv-head" style="margin-bottom:6px;"><span class="mv-title">Master Leaderboard</span><span class="chip chip-red">Nur Admin</span></div>
       <p class="card-sub">Vier getrennte Blickwinkel, bewusst ohne Gesamtpunktzahl. Sie helfen dir, Potenziale zu erkennen und gezielt zu coachen. Die Leaderinnen sehen keine Rankings.</p>
       <select id="rkMonth" style="width:100%; padding:10px 12px; border-radius:10px; background: rgba(255,255,255,0.04); border:1.5px solid var(--hairline); color: var(--ink); font-family: var(--sans); font-size:14px; margin-bottom:12px;"></select>
+      <div id="rkMedals" style="margin-bottom:12px;"></div>
       <div class="rk-grid" id="rkGrid"></div>
     </section>
 
@@ -447,6 +448,7 @@
 </div>
 
 <script src="/pin-badges.js"></script>
+<script src="/medal-badges.js"></script>
 <script>
   const RANK_LABELS = {
     supervisor: 'Supervisor',
@@ -1072,8 +1074,39 @@
         eigen_cc: ['Eigenverbrauch CC', 'Wer nutzt die Produkte selbst am konsequentesten?'],
         four_cc: ['4CC Leader Development', 'Wie viele Partnerinnen haben 4 CC erreicht?'],
       };
+      // Monats-Medaillen: Platz 1 Platin, 2 Gold, 3 Silber (jede Leaderin sieht nur ihre eigenen)
+      const medalBox = document.getElementById('rkMedals');
+      const medalIcon = (key, place) => (typeof MEDAL_BADGE === 'function' && place && place <= 3) ? `<span style="display:inline-block; vertical-align:middle; line-height:0; margin-right:4px;">${MEDAL_BADGE(key, place, 22)}</span>` : '';
+      let awarded = null;
+      if(d.isCurrentMonth){
+        medalBox.innerHTML = `<p class="card-sub" style="margin:0;">🏅 Laufender Monat: Medaillen (Platin, Gold, Silber) werden am 1. des nächsten Monats automatisch vergeben.</p>`;
+      } else {
+        try {
+          const mr = await fetch('/.netlify/functions/admin-medals?' + new URLSearchParams({ ...(adminKey ? { key: adminKey } : {}), month: d.month }), { credentials: 'same-origin' });
+          if(mr.ok) awarded = (await mr.json()).medals || [];
+        } catch(e){}
+        medalBox.innerHTML = awarded == null
+          ? `<p class="card-sub" style="margin:0;">🏅 Medaillen noch nicht eingerichtet (supabase/medals.sql ausführen).</p>`
+          : `<p class="card-sub" style="margin:0 0 8px;">🏅 ${awarded.length ? `${awarded.length} Medaillen für ${pinMonthLabel(d.month)} vergeben.` : `Für ${pinMonthLabel(d.month)} sind noch keine Medaillen vergeben.`} Platz 1 Platin, 2 Gold, 3 Silber. Jede Leaderin sieht nur ihre eigenen. Haben Leaderinnen Zahlen nachgetragen, kannst du neu berechnen.</p>
+             <button type="button" class="btn" id="rkAwardBtn" style="padding:9px 14px; font-size:13px; width:auto;">${awarded.length ? 'Medaillen neu berechnen' : 'Medaillen jetzt vergeben'}</button> <span class="card-sub" id="rkAwardStatus"></span>`;
+        const ab = document.getElementById('rkAwardBtn');
+        if(ab) ab.addEventListener('click', async () => {
+          if(awarded.length && !confirm('Medaillen für diesen Monat neu berechnen? Bisherige Medaillen des Monats werden ersetzt.')) return;
+          ab.disabled = true; document.getElementById('rkAwardStatus').textContent = 'Wird berechnet …';
+          try {
+            const pr = await fetch('/.netlify/functions/admin-medals', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: adminKey, month: d.month }) });
+            const pd = await pr.json().catch(() => ({}));
+            if(!pr.ok){ document.getElementById('rkAwardStatus').textContent = pd.error || 'Fehler.'; ab.disabled = false; return; }
+            loadRankings(d.month);
+          } catch(e){ document.getElementById('rkAwardStatus').textContent = 'Fehler.'; ab.disabled = false; }
+        });
+      }
+      const placeFor = (key, id, place) => {
+        if(awarded){ const a = awarded.find(m => m.key === key && m.leader_id === id); return a ? a.place : null; }
+        return d.isCurrentMonth ? place : null;
+      };
       document.getElementById('rkGrid').innerHTML = d.rankings.map((r, i) => `<div class="rk"><h3><span class="rk-no">${String(i + 1).padStart(2, '0')}</span>${esc((RK[r.key] || [r.title])[0])}</h3><p class="rk-q">${esc((RK[r.key] || [, ''])[1] || '')}</p><p class="rk-hint">${esc(r.hint)}</p>${
-        r.rows.map(x => `<div class="rk-row ${x.value == null ? 'none' : ''}"><span class="rk-place ${x.place === 1 ? 'p1' : ''}">${x.place ? x.place + '.' : ''}</span><span class="rk-name">${esc(x.name)}${x.detail ? `<small>${esc(x.detail)}</small>` : ''}</span><span class="rk-val">${x.value == null ? '–' : fmt(x.value) + ' ' + esc(r.unit === 'Partnerinnen' && x.value === 1 ? 'Partnerin' : r.unit)}</span></div>`).join('')
+        r.rows.map(x => `<div class="rk-row ${x.value == null ? 'none' : ''}"><span class="rk-place ${x.place === 1 ? 'p1' : ''}">${x.place ? x.place + '.' : ''}</span><span class="rk-name">${medalIcon(r.key, placeFor(r.key, x.id, x.value > 0 ? x.place : null))}${esc(x.name)}${x.detail ? `<small>${esc(x.detail)}</small>` : ''}</span><span class="rk-val">${x.value == null ? '–' : fmt(x.value) + ' ' + esc(r.unit === 'Partnerinnen' && x.value === 1 ? 'Partnerin' : r.unit)}</span></div>`).join('')
       }</div>`).join('');
     } catch(e){}
   }
