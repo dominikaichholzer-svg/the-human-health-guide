@@ -3403,7 +3403,11 @@
         }),
       });
       if(res.ok){
-        status.textContent = 'Gespeichert ✓';
+        let rd = {}; try { rd = await res.json(); } catch(e){}
+        status.textContent = rd.textsSaved === false
+          ? 'Zahlen gespeichert ✓ Deine zwei Texte konnten noch nicht gespeichert werden. Bitte gib Dominik Bescheid und kopier sie dir kurz weg.'
+          : 'Gespeichert ✓';
+        if(rd.textsSaved === false){ btn.disabled = false; btn.textContent = 'Monatsplanung speichern'; return; }
         await loadDashboard();
         celebrate('Monatsplanung ' + monthLabel(month));
         if(wasLocked && !planLocked) switchTab('overview');

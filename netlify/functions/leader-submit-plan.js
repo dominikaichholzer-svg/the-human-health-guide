@@ -75,15 +75,17 @@ exports.handler = async function (event) {
       body: [body],
     });
     // Fehlen die Textspalten noch (supabase/monthly-plans-texte.sql), ohne sie speichern
-    let saved;
+    let saved, textsSaved = true;
     try {
       saved = await save(row);
     } catch (err) {
       if (!(err.data && err.data.code === 'PGRST204')) throw err;
+      console.error('leader-submit-plan: Textspalten fehlen (supabase/monthly-plans-texte.sql)', err.message);
       const { persoenlich_text, team_text, ...basic } = row;
       saved = await save(basic);
+      textsSaved = false;
     }
-    return { statusCode: 200, body: JSON.stringify({ success: true, plan: saved && saved[0] }) };
+    return { statusCode: 200, body: JSON.stringify({ success: true, textsSaved, plan: saved && saved[0] }) };
   } catch (err) {
     return { statusCode: 500, body: JSON.stringify({ error: 'Serverfehler', detail: err.message }) };
   }
