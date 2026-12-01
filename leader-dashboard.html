@@ -809,6 +809,16 @@
       <p class="progress-sub" id="cycleTip" style="font-size:13.5px; margin-top:10px;"></p>
     </section>
 
+    <section class="card" id="getfitCard" hidden>
+      <h2 class="card-title">Dein Link: Webinar &amp; C9 🎁</h2>
+      <p class="progress-sub" style="font-size:13.5px;">Deine persönliche Infoseite zum kostenlosen Webinar am 28.12. um 20:00 Uhr und zur C9 Neujahrs-Challenge. Wer über deinen Link kommt, schreibt dir „DABEI“ auf WhatsApp und macht deine Neujahrs-Umfrage (zählt bei Road to 200).</p>
+      <div class="note-box" style="word-break:break-all; margin:10px 0;" id="getfitLink"></div>
+      <button class="btn" type="button" id="getfitCopyBtn">Link kopieren</button>
+      <p class="progress-sub" style="font-size:13px; margin-top:12px;">Vorschlag für deine Nachricht:</p>
+      <div class="note-box" id="getfitMsg" style="font-size:13.5px;"></div>
+      <button class="btn btn-ghost" type="button" id="getfitCopyMsgBtn" style="margin-top:10px; width:100%;">Nachricht kopieren</button>
+    </section>
+
     <section class="card" id="xmasCard" hidden>
       <h2 class="card-title">Deine Weihnachts-Geschenke-Umfrage 🎁</h2>
       <p class="progress-sub" style="font-size:13.5px;">Das ist dein persönlicher Link mit den 9 Geschenksets. Teil ihn in deiner Story, im Status und mit allen, die noch Geschenke suchen. Jede Anmeldung kommt mit deinem Namen bei Dominik an.</p>
@@ -1418,6 +1428,29 @@
 
   // ============ Weihnachts-Geschenke-Umfrage (nur in Sondermonaten mit xmas) ============
   const GESCHENKE_PAGES = ['alicia','bianca','chiara','laura','sandra','kathrin','ramona','sarah','rebecca','sandy','caroline','frank','nagel','melanie','stefanie'];
+  // Persönliche Webinar- und C9-Infoseite (/getfit/kürzel), nur wenn das Kürzel bei Road to 200 hinterlegt ist
+  let getfitShown = false;
+  async function renderGetfit(slug){
+    const card = document.getElementById('getfitCard');
+    if(!slug){ card.hidden = true; return; }
+    try {
+      const r = await fetch('/.netlify/functions/c9-neujahr?p=' + encodeURIComponent(slug));
+      if(!r.ok){ card.hidden = true; return; }
+    } catch(e){ card.hidden = true; return; }
+    const url = 'https://mein-quiz-health.netlify.app/getfit/' + slug;
+    const msg = 'Hey 😊 Am 28.12. um 20:00 Uhr gibt es ein kostenloses Online-Webinar mit 4 Experten: Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer. Thema: wie du nach den Feiertagen wieder leicht ins neue Jahr startest. Alle Infos und die Anmeldung hier: ' + url;
+    document.getElementById('getfitLink').textContent = url;
+    document.getElementById('getfitMsg').textContent = msg;
+    card.hidden = false;
+    if(getfitShown) return;
+    getfitShown = true;
+    const copy = (text, btn, label) => {
+      navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Kopiert ✓'; setTimeout(() => { btn.textContent = label; }, 1800); }).catch(() => {});
+    };
+    document.getElementById('getfitCopyBtn').addEventListener('click', function(){ copy(document.getElementById('getfitLink').textContent, this, 'Link kopieren'); });
+    document.getElementById('getfitCopyMsgBtn').addEventListener('click', function(){ copy(document.getElementById('getfitMsg').textContent, this, 'Nachricht kopieren'); });
+  }
+
   function renderXmas(slug){
     const special = SPECIAL_MONTHS[currentMonthKey()];
     const card = document.getElementById('xmasCard');
@@ -2746,6 +2779,7 @@
       renderProgress(dashboardData.progress);
       renderCycle();
       renderXmas(dashboardData.slug);
+      renderGetfit(dashboardData.slug);
       renderNugget();
       renderCockpit(dashboardData);
       renderMpCheck();
