@@ -245,7 +245,7 @@
       </div>
     </div>
     <p class="note">Das C9 ist ein Plan für 9 Tage und kein Heilmittel. Bei Erkrankungen, Medikamenten, in der Schwangerschaft oder Stillzeit sprich vorher mit deiner Ärztin oder deinem Arzt. Ob es für dich passt, klären wir gerne im Webinar.</p>
-    <div class="testteaser"><div><b>1 Minute, 4 Fragen</b><span>Finde heraus, was dir beim Start ins neue Jahr am meisten hilft. Deine Auswertung siehst nur du.</span></div><button class="btn green" type="button" data-test>Mini-Test starten</button></div>
+    <div class="testteaser"><div><b>1 Minute, 4 Fragen</b><span id="teaserText">Finde heraus, was dir beim Start ins neue Jahr am meisten hilft. Deine Auswertung siehst nur du.</span></div><button class="btn green" type="button" data-test>Mini-Test starten</button></div>
   </section>
 
   <section>
@@ -345,7 +345,9 @@
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const slug = (new URLSearchParams(location.search).get('p') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+  // Partner-Kürzel: /getfit/sarah oder ?p=sarah. Ohne Kürzel = allgemeine More-Success-Version (anonymer Mini-Test)
+  const pathSlug = (location.pathname.match(/\/getfit\/([a-z0-9-]+)/i) || [])[1] || '';
+  const slug = (pathSlug || new URLSearchParams(location.search).get('p') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
   let partner = null;
 
   if(WEBINAR_TIME){ $('dateTime').textContent = 'online · ' + WEBINAR_TIME; $('mTime').textContent = WEBINAR_TIME; }
@@ -359,7 +361,13 @@
     const num = partner && partner.whatsapp ? String(partner.whatsapp).replace(/[^\d]/g, '') : '';
     return num ? `https://wa.me/${num}?text=${encodeURIComponent(text)}` : '';
   }
+  // Partner-Version: statt anonymem Test die Neujahrs-Umfrage der Partnerin (zählt für sie bei Road to 200)
+  function surveyUrl(){ return '/neujahr-challenge.html?p=' + encodeURIComponent(slug); }
   function renderCtas(){
+    if(partner){
+      const t = $('teaserText'); if(t) t.textContent = `Mach die Neujahrs-Umfrage von ${partner.name} und bekomm sofort deine persönliche Auswertung.`;
+      document.querySelectorAll('.testteaser [data-test]').forEach(b => { b.textContent = 'Zur Umfrage'; });
+    }
     const webinarWa = waLink('DABEI · Ich möchte beim kostenlosen Webinar am 28.12. dabei sein und mehr über das C9 erfahren.');
     if(webinarWa){
       $('mHow').innerHTML = `So bist du dabei: Tipp auf den Button und schick <b>„DABEI“</b> an ${esc(partner.name)}. Du bekommst dann den Zugangslink.`;
@@ -369,7 +377,7 @@
     }
     const q = slug ? '?p=' + encodeURIComponent(slug) : '';
     $('c9Cta').innerHTML = (webinarWa ? `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Zum Webinar anmelden</a>` : `<button class="btn green" type="button" data-open>Zum Webinar anmelden</button>`) +
-      `<button class="btn green" type="button" data-test style="background:transparent;color:var(--green);border:1.5px solid var(--green);">Mini-Test: Was brauche ich für meinen Neustart?</button>`;
+      `<button class="btn green" type="button" data-test style="background:transparent;color:var(--green);border:1.5px solid var(--green);">${partner ? 'Neujahrs-Umfrage machen' : 'Mini-Test: Was brauche ich für meinen Neustart?'}</button>`;
   }
 
   // Pop-up bei jedem Öffnen der Seite
@@ -403,7 +411,7 @@
   function tClose(){ tOverlay.classList.remove('open'); document.body.style.overflow = ''; }
   $('tClose').addEventListener('click', tClose);
   tOverlay.addEventListener('click', e => { if(e.target === tOverlay) tClose(); });
-  document.addEventListener('click', e => { if(e.target.closest('[data-test]')) tOpen(); });
+  document.addEventListener('click', e => { if(e.target.closest('[data-test]')){ if(partner) location.href = surveyUrl(); else tOpen(); } });
   function tRender(){
     const q = T.questions[ts.i];
     const cur = ts.a[q.id];

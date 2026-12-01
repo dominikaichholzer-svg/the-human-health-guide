@@ -117,3 +117,14 @@
   from = "/moresuccess-getfit"
   to = "/feiertags-tief.html"
   status = 200
+
+# Partner-Version der Infoseite: /getfit/sarah (Kürzel wie bei Road to 200)
+[[redirects]]
+  from = "/getfit/*"
+  to = "/feiertags-tief.html"
+  status = 200
+
+[[redirects]]
+  from = "/GetFit/*"
+  to = "/feiertags-tief.html"
+  status = 200
