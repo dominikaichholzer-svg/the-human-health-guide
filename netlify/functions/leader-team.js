@@ -93,7 +93,7 @@ exports.handler = async function (event) {
       const support = t.coachingReady ? supportList(t.byLeader[leaderId].members, t.ccMonth, today) : [];
       const pattern = t.coachingReady ? teamPattern(t.byLeader[leaderId].members, today) : null;
       // Ist-Eigenverbrauch (supabase/rankings.sql); fehlt die Tabelle, ohne
-      const eigen = {}, globalCc = {}, fourCc = {};
+      const eigen = {}, globalCc = {}, fourCc = {}, newCc = {};
       try {
         // select=* : global_cc ist eine spätere Spalte und darf noch fehlen
         const rows = await pgrest('monthly_actuals', { query: `leader_id=eq.${leaderId}&month=gte.${t.months[0]}-01&select=*` });
@@ -102,6 +102,7 @@ exports.handler = async function (event) {
           if (r.eigen_cc != null) eigen[k] = Number(r.eigen_cc);
           if (r.global_cc != null) globalCc[k] = Number(r.global_cc);
           if (r.four_cc_count != null) fourCc[k] = Number(r.four_cc_count);
+          if (r.new_cc != null) newCc[k] = Number(r.new_cc);
         }
       } catch (e) { /* noch nicht eingerichtet */ }
       // Persönliche CC pro Monat (aus den Wochenzahlen, auch nachgetragene)
@@ -110,7 +111,7 @@ exports.handler = async function (event) {
         const wk = await pgrest('weekly_entries', { query: `leader_id=eq.${leaderId}&week_start=gte.${t.months[0]}-01&select=week_start,cc_stand` });
         personal = monthlyTotals(wk || []);
       } catch (e) { personal = {}; }
-      return json(200, { ccMonth: t.ccMonth, months: t.months, ranks: MEMBER_RANKS, eigen, globalCc, fourCc, personal, coachingReady: t.coachingReady, support, pattern, ...t.byLeader[leaderId] });
+      return json(200, { ccMonth: t.ccMonth, months: t.months, ranks: MEMBER_RANKS, eigen, globalCc, fourCc, newCc, personal, coachingReady: t.coachingReady, support, pattern, ...t.byLeader[leaderId] });
     }
 
     const p = payload;
@@ -246,6 +247,9 @@ exports.handler = async function (event) {
       const globalP = parseOwn(p.global_cc, 'Global gesamt CC');
       if (globalP.error) return json(400, { error: globalP.error });
       const eigen = eigenP.value, globalCc = globalP.value;
+      const newCcP = parseOwn(p.new_cc, 'Neugeschäft-CC');
+      if (newCcP.error) return json(400, { error: newCcP.error });
+      const newCc = newCcP.value;
       const personalP = parseOwn(p.personal_cc, 'persönliche CC');
       if (personalP.error) return json(400, { error: personalP.error });
       let fourCc;
@@ -255,6 +259,7 @@ exports.handler = async function (event) {
         else if (/^\d{1,4}$/.test(raw)) fourCc = Number(raw);
         else return json(400, { error: 'Bitte bei den 4CC-Partnerinnen eine ganze Zahl eingeben.' });
       }
+      let newCcMissing = false;
       const own = new Set((await ownMembers(leaderId)).map((m) => m.id));
       const upserts = [];
       const deletes = [];
@@ -277,18 +282,28 @@ exports.handler = async function (event) {
       if (deletes.length) {
         await pgrest('team_member_cc', { method: 'DELETE', query: `member_id=in.(${deletes.join(',')})&month=eq.${p.month}-01` });
       }
-      if (eigen !== undefined || globalCc !== undefined || fourCc !== undefined) {
+      if (eigen !== undefined || globalCc !== undefined || fourCc !== undefined || newCc !== undefined) {
         const row = { leader_id: leaderId, month: p.month + '-01', updated_at: new Date().toISOString() };
         if (eigen !== undefined) row.eigen_cc = eigen;
         if (globalCc !== undefined) row.global_cc = globalCc;
         if (fourCc !== undefined) row.four_cc_count = fourCc;
+        if (newCc !== undefined) row.new_cc = newCc;
+        const saveActuals = (body) => pgrest('monthly_actuals', {
+          method: 'POST',
+          query: 'on_conflict=leader_id,month',
+          prefer: 'resolution=merge-duplicates',
+          body: [body],
+        });
         try {
-          await pgrest('monthly_actuals', {
-            method: 'POST',
-            query: 'on_conflict=leader_id,month',
-            prefer: 'resolution=merge-duplicates',
-            body: [row],
-          });
+          try {
+            await saveActuals(row);
+          } catch (e0) {
+            // Spalte new_cc fehlt noch (supabase/new-cc.sql): den Rest trotzdem speichern
+            if (!(e0.data && e0.data.code === 'PGRST204') || !('new_cc' in row)) throw e0;
+            const { new_cc, ...rest } = row;
+            await saveActuals(rest);
+            if (new_cc != null) newCcMissing = true;
+          }
         } catch (e) {
           console.error('monthly_actuals', e.message);
           if (eigen != null || globalCc != null || fourCc != null) return json(500, { error: 'Der Monatsabschluss konnte noch nicht gespeichert werden.' });
@@ -313,7 +328,7 @@ exports.handler = async function (event) {
           body: [{ leader_id: leaderId, week_start: firstMondayOf(p.month), cc_stand: v }],
         });
       }
-      return json(200, { ok: true, saved: upserts.length });
+      return json(200, { ok: true, saved: upserts.length, newCcMissing });
     }
 
     return json(400, { error: 'Unbekannte Aktion' });

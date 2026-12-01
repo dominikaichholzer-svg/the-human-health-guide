@@ -1031,6 +1031,11 @@
         <input type="number" step="0.001" min="0" inputmode="decimal" id="globalIst" placeholder="z. B. 48,25">
       </div>
       <div class="field">
+        <label for="newCcIst">Neugeschäft-CC (CC deiner neuen Partnerinnen)</label>
+        <input type="number" step="0.001" min="0" inputmode="decimal" id="newCcIst" placeholder="z. B. 12,5">
+        <small class="progress-sub" style="display:block; font-size:11.5px; margin-top:4px;">Steht in FLP360 als „New CC“ bzw. Neugeschäft. Damit füllen sich deine Incentives automatisch.</small>
+      </div>
+      <div class="field">
         <label for="fourCcIst">Anzahl Partnerinnen mit mindestens 4 CC</label>
         <input type="number" step="1" min="0" inputmode="numeric" id="fourCcIst" placeholder="z. B. 3">
       </div>
@@ -1628,7 +1633,7 @@
         return;
       }
       const pct = g.target ? Math.min(100, Math.round(g.value / g.target * 100)) : 0;
-      html += `<div class="inc-row ${g.ok ? 'ok' : ''}"><div class="inc-row-top"><span>${g.ok ? '✓ ' : ''}${escHtml(g.label)}${g.manual ? ' <small style="color:var(--ink-muted);">(eingetragen)</small>' : ''}</span><b>${fmtCc(g.value)}/${fmtCc(g.target)}</b></div>
+      html += `<div class="inc-row ${g.ok ? 'ok' : ''}"><div class="inc-row-top"><span>${g.ok ? '✓ ' : ''}${escHtml(g.label)}${g.manual ? ' <small style="color:var(--ink-muted);">(eingetragen)</small>' : g.fromClose ? ' <small style="color:var(--ink-muted);">(aus Monatsabschluss)</small>' : ''}</span><b>${fmtCc(g.value)}/${fmtCc(g.target)}</b></div>
         <div class="inc-bar"><span style="width:${pct}%"></span></div>
         ${g.names && g.names.length ? `<div class="inc-names">${g.names.map(escHtml).join(', ')}</div>` : ''}</div>`;
     });
@@ -1643,14 +1648,14 @@
       const f = (k, lbl, dec) => has(k) ? `<div class="field" style="margin-bottom:8px;"><label>${lbl}</label><input data-incf="${k}" inputmode="${dec ? 'decimal' : 'numeric'}" value="${v(e[k])}" placeholder="leer = automatisch"></div>` : '';
       const pLbl = lv.period === 'bonus' ? ' (Feb und März)' : '';
       html += `<details class="inc-more inc-entry" ${incOpen[inc.id] ? 'open' : ''}><summary>✎ Stand aus FLP360 eintragen${lv.entry ? ` · zuletzt ${incDate(lv.entry.updated)}` : ''}</summary>
-        <p style="margin-bottom:10px;">Trag ein, was FLP360 dir zeigt${pLbl}. Deine Zahl gilt dann statt der automatischen. Feld leer lassen = wieder automatisch aus Mein Team.</p>
+        <p style="margin-bottom:10px;">Trag ein, was FLP360 dir zeigt${pLbl}. Normalerweise brauchst du das nicht: Dein Stand kommt automatisch aus deinem Monatsabschluss und aus Mein Team. Nur wenn etwas nicht stimmt, trag hier die Zahl ein, sie gilt dann statt der automatischen. Feld leer lassen = wieder automatisch.</p>
         ${f('new_cc', 'Neugeschäft-CC' + pLbl, true)}${f('new_as', 'Neue Assistant Supervisor' + pLbl)}${f('new_s', (lv.period === 'bonus' ? 'Weitere Supervisor' : 'Neue Supervisor') + pLbl)}
         <button type="button" class="btn" data-incsave="${inc.id}" data-period="${lv.period}" style="padding:11px; font-size:14px;">Speichern</button>
         <p class="progress-sub" data-incstatus="${inc.id}" style="text-align:center;"></p></details>`;
     }
     html += `<details class="inc-more"><summary>Belohnung und so wird gezählt</summary>
       ${lv.reward ? `<p><b>Belohnung ${escHtml(lv.name)}:</b> ${escHtml(lv.reward)}</p>` : ''}
-      <p>Gezählt wird aus <b>Mein Team</b>: Partnerinnen mit Startdatum ab ${incDate(inc.start)} (VIP-Kundinnen zählen nicht), ihre eingetragenen Monats-CC und ihr Rang. „Aktiv“ ist dein CC-Stand aus den Wochenzahlen. Halte Mein Team aktuell, dann stimmt der Stand. Im Zweifel gilt FLP360.</p>
+      <p>Alles wird <b>automatisch</b> gezählt, du musst hier nichts extra eintragen. <b>Neugeschäft-CC</b> kommen aus deinem <b>Monatsabschluss</b>. Neue Assistant Supervisor und Supervisor kommen aus <b>Mein Team</b> (Partnerinnen mit Startdatum ab ${incDate(inc.start)}, VIP-Kundinnen zählen nicht). „Aktiv“ ist dein persönlicher CC-Stand aus den Wochenzahlen. Halte Monatsabschluss und Mein Team aktuell, dann stimmt der Stand. Im Zweifel gilt FLP360.</p>
       <p>Neu dabei in diesem Zeitraum: <b>${lv.newMembers}</b> ${lv.newMembers === 1 ? 'Partnerin' : 'Partnerinnen'}.</p></details>`;
     return html;
   }
@@ -2487,6 +2492,8 @@
     document.getElementById('globalIst').value = globalVal != null ? globalVal : '';
     const fourVal = teamData.fourCc && teamData.fourCc[current];
     document.getElementById('fourCcIst').value = fourVal != null ? fourVal : '';
+    const newVal = teamData.newCc && teamData.newCc[current];
+    document.getElementById('newCcIst').value = newVal != null ? newVal : '';
     // Persönliche CC nur für abgeschlossene Monate nachtragen
     const isPast = current < new Date().toISOString().slice(0, 7);
     document.getElementById('personalIstField').hidden = !isPast;
@@ -2497,13 +2504,13 @@
   document.getElementById('teamCcSaveBtn').addEventListener('click', async function(){
     const status = document.getElementById('teamCcStatus');
     this.disabled = true; this.textContent = 'Wird gespeichert …';
-    const { res, data } = await teamPost({ action: 'save-cc', month: document.getElementById('teamCcMonth').value, entries: [], eigen_cc: document.getElementById('eigenIst').value, global_cc: document.getElementById('globalIst').value, four_cc: document.getElementById('fourCcIst').value, personal_cc: document.getElementById('personalIstField').hidden ? undefined : document.getElementById('personalIst').value });
+    const { res, data } = await teamPost({ action: 'save-cc', month: document.getElementById('teamCcMonth').value, entries: [], eigen_cc: document.getElementById('eigenIst').value, global_cc: document.getElementById('globalIst').value, four_cc: document.getElementById('fourCcIst').value, new_cc: document.getElementById('newCcIst').value, personal_cc: document.getElementById('personalIstField').hidden ? undefined : document.getElementById('personalIst').value });
     this.disabled = false; this.textContent = 'Monatsabschluss speichern';
     if(!res.ok){ status.textContent = data.error || 'Fehler beim Speichern.'; return; }
-    status.textContent = 'Gespeichert ✓';
-    setTimeout(() => { status.textContent = ''; }, 2500);
+    status.textContent = data.newCcMissing ? 'Gespeichert ✓ Nur die Neugeschäft-CC konnten noch nicht gespeichert werden. Bitte gib Dominik Bescheid.' : 'Gespeichert ✓';
+    if(!data.newCcMissing) setTimeout(() => { status.textContent = ''; }, 2500);
     await loadTeam();
-    if(!document.getElementById('personalIstField').hidden && document.getElementById('personalIst').value !== '') loadDashboard();
+    loadDashboard();
   });
 
   // ============ Chat mit JARVIS ============

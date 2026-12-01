@@ -12,6 +12,10 @@
 //   reach_manager  : im Zeitraum Manager geworden
 //   track          : 'below_manager' / 'manager' = Level gilt nur für diese Leaderinnen
 //   direct_as      : nur persönlich gesponserte AS zählen
+// Monatsabschluss (monthly_actuals) geht vor Mein Team, damit niemand doppelt einträgt:
+//   new_cc    -> Neugeschäft-CC je Monat
+//   global_cc -> CC-Stand gesamt (du + Team) für own_cc_total
+// Reihenfolge je Ziel: selbst im Incentive eingetragen > Monatsabschluss > Mein Team.
 // Incentives mit admin_only sieht nur Dominik.
 // FPC (VIP-Kundinnen) zählen nicht als Teampartner.
 
@@ -64,13 +68,23 @@ async function loadLeaderData(leaderId) {
     const k = String(w.week_start).slice(0, 7);
     ownCc[k] = Math.max(ownCc[k] || 0, Number(w.cc_stand));
   }
+  // Monatsabschluss: Neugeschäft-CC und Global gesamt CC je Monat (fehlt die Tabelle/Spalte: ohne)
+  const actNew = {}, actGlobal = {};
+  try {
+    const rows = (await pgrest('monthly_actuals', { query: `leader_id=eq.${leaderId}&select=*&order=month.desc&limit=24` })) || [];
+    for (const r of rows) {
+      const k = String(r.month).slice(0, 7);
+      if (r.new_cc != null) actNew[k] = Number(r.new_cc);
+      if (r.global_cc != null) actGlobal[k] = Number(r.global_cc);
+    }
+  } catch (e) { /* noch nicht angelegt */ }
   // Selbst eingetragener Stand aus FLP360 (geht vor der Automatik). Fehlt die Tabelle, ohne.
   const entries = {};
   try {
     const rows = (await pgrest('incentive_entries', { query: `leader_id=eq.${leaderId}&select=incentive_id,period,new_cc,new_as,new_s,updated_at` })) || [];
     rows.forEach((r) => { entries[`${r.incentive_id}|${r.period}`] = r; });
   } catch (e) { /* noch nicht angelegt */ }
-  return { members, cc, ownCc, entries, leader };
+  return { members, cc, ownCc, entries, leader, actNew, actGlobal };
 }
 
 function evalLevel(level, inc, data, today, reachedMain) {
@@ -89,6 +103,13 @@ function evalLevel(level, inc, data, today, reachedMain) {
     const k = String(r.month).slice(0, 7);
     ccByMonth[k] = (ccByMonth[k] || 0) + (Number(r.cc) || 0);
   });
+  // Neugeschäft-CC aus dem Monatsabschluss ersetzen Mein Team für die Monate, in denen sie eingetragen sind
+  const actNew = data.actNew || {};
+  const actMonths = months.filter((k) => k in actNew);
+  actMonths.forEach((k) => { ccByMonth[k] = actNew[k]; });
+  const newCcAuto = actMonths.length
+    ? round3(months.reduce((s, k) => s + (Number(ccByMonth[k]) || 0), 0))
+    : newCc;
   const asList = fresh.filter((m) => rankIdx(m.rank) >= rankIdx('assistant_supervisor') && (!level.direct_as || !m.sponsor_id));
   const sList = fresh.filter((m) => rankIdx(m.rank) >= rankIdx('supervisor'));
 
@@ -111,7 +132,7 @@ function evalLevel(level, inc, data, today, reachedMain) {
   });
 
   const goals = [];
-  if (Number(level.new_cc)) goals.push({ key: 'new_cc', label: 'Neugeschäft-CC', value: has('new_cc') ? Number(entry.new_cc) : newCc, target: Number(level.new_cc), manual: has('new_cc') });
+  if (Number(level.new_cc)) goals.push({ key: 'new_cc', label: 'Neugeschäft-CC', value: has('new_cc') ? Number(entry.new_cc) : newCcAuto, target: Number(level.new_cc), manual: has('new_cc'), fromClose: !has('new_cc') && actMonths.length > 0 });
   if (Number(level.new_as)) goals.push(has('new_as')
     ? { key: 'new_as', label: 'neue Assistant Supervisor', value: Number(entry.new_as), target: baseAs + Number(level.new_as), manual: true }
     : { key: 'new_as', label: 'neue Assistant Supervisor', value: asList.length, target: baseAs + Number(level.new_as), names: asList.map((m) => m.name) });
@@ -129,8 +150,9 @@ function evalLevel(level, inc, data, today, reachedMain) {
     goals.push({ key: 'combo_cc', label: `eigene + Neugeschäft-CC (beste ${n} Monate am Stück)`, value: round3(best), target: Number(level.combo_cc), windowFrom: bestFrom });
   }
   if (Number(level.own_cc_total)) {
-    const sum = months.reduce((a, k) => a + (Number(data.ownCc[k]) || 0), 0);
-    goals.push({ key: 'own_cc_total', label: 'eigene + Non-Manager-CC (CC-Stand gesamt)', value: round3(sum), target: Number(level.own_cc_total) });
+    const g = data.actGlobal || {};
+    const sum = months.reduce((a, k) => a + (k in g ? Number(g[k]) : (Number(data.ownCc[k]) || 0)), 0);
+    goals.push({ key: 'own_cc_total', label: 'eigene + Non-Manager-CC (CC-Stand gesamt)', value: round3(sum), target: Number(level.own_cc_total), fromClose: months.some((k) => k in g) });
   }
   if (level.reach_manager) {
     const L = data.leader || {};
