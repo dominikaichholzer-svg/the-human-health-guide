@@ -64,6 +64,12 @@
   .banner h3{ font-family:var(--serif); font-weight:600; font-size:19px; margin:0 0 6px; }
   .banner p{ margin:0 0 10px; font-size:14.5px; line-height:1.55; color:var(--ink); }
   .banner .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .banner.webinar{ border:1.5px solid var(--gold); background: radial-gradient(420px 200px at 95% -40px, rgba(232,194,106,.28), transparent 70%), #0B2620; color:var(--cream); }
+  .banner.webinar h3{ color:var(--cream); } .banner.webinar p{ color:rgba(247,240,225,.88); }
+  .banner.webinar .eyeb{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:4px; }
+  .webinv{ margin:12px 0 0; padding:12px 14px; border-radius:14px; border:1px solid rgba(232,194,106,.45); background:rgba(232,194,106,.1); font-size:14px; line-height:1.5; text-align:left; color:var(--cream); }
+  .webinv a{ color:var(--gold); font-weight:700; }
+  .webinv .btn{ margin-top:10px; width:100%; }
   .banner.red{ border:none; background: linear-gradient(135deg, var(--red), var(--red2)); box-shadow: 0 10px 30px rgba(168,50,42,.35); position:relative; overflow:hidden; }
   .banner.red{ padding-right:52px; }
   .banner.red::before{ content:''; position:absolute; top:0; bottom:0; right:18px; width:14px; background: linear-gradient(90deg, #D9AE52, var(--gold), #D9AE52); opacity:.9; }
@@ -281,6 +287,13 @@
     <div class="row"><a class="btn wa" id="joinBtn" href="#" target="_blank" rel="noopener">💬 „Ich bin dabei“ an <span class="pname">…</span></a></div>
   </div>
 
+  <div class="banner webinar" id="webinarBanner" hidden>
+    <div class="eyeb">Kostenloses Online-Webinar</div>
+    <h3>🎁 Mo, 28.12. um 20:00 Uhr: Raus aus dem Feiertags-Tief</h3>
+    <p>4 Experten, 1 Abend: Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer. Alles über die C9 Neujahrs-Challenge, und du kannst deine Fragen stellen.</p>
+    <div class="row"><a class="btn" id="webinarBtn" data-track="webinar" href="#" target="_blank" rel="noopener">Infos &amp; Anmeldung</a></div>
+  </div>
+
   <div class="banner red">
     <div class="row" style="justify-content:space-between; margin-bottom:6px;"><h3 style="margin:0;">🎁 Das Gewinnspiel</h3><span class="count" id="drawCount"></span></div>
     <p>Zu gewinnen: <b>eine Geschenkbox von <span class="pname">…</span></b>, gepackt mit Lieblingsprodukten für die Feiertage. Mit jedem Mitmach-Türchen landest du im Lostopf. <span id="prizeLine"></span></p>
@@ -482,6 +495,19 @@
   const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
   const wdOf = (day) => WD[new Date(isoOf(day) + 'T12:00:00Z').getUTCDay()];
   const isOpenable = (day) => preview || today >= isoOf(day);
+  // Webinar „Raus aus dem Feiertags-Tief“: Banner ab 15.12. bis zum Webinartag, Link auf die GetFit-Seite der Partnerin
+  const WEBINAR = { from: '2026-12-15', until: '2026-12-28' };
+  const getfitUrl = () => slug ? '/getfit/' + encodeURIComponent(slug) : '/Moresuccess-GetFit';
+  function webinarInvite(full){
+    return full
+      ? `<div class="webinv">🎁 Lust auf mehr? Im <b>kostenlosen Webinar am 28.12. um 20:00 Uhr</b> erzählen 4 Experten alles über die C9 Neujahrs-Challenge, und du kannst deine Fragen stellen.<a class="btn" data-track="webinar" href="${getfitUrl()}" target="_blank" rel="noopener">Zum kostenlosen Webinar</a></div>`
+      : `<div class="webinv">🎁 Wie es nach den Feiertagen weitergeht, erfährst du auch live: <b>kostenloses Webinar am 28.12. um 20:00 Uhr</b>. <a data-track="webinar" href="${getfitUrl()}" target="_blank" rel="noopener">Infos &amp; Anmeldung →</a></div>`;
+  }
+  (function(){
+    const show = preview || (today >= WEBINAR.from && today <= WEBINAR.until);
+    $('webinarBanner').hidden = !show;
+    $('webinarBtn').href = getfitUrl();
+  })();
   const daysUntil = (iso) => Math.round((Date.parse(iso + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
 
   // ---------- Merken, was schon offen war (nur im Browser) ----------
@@ -551,7 +577,7 @@
       ? `<video src="${c.src}" poster="${c.poster}" controls playsinline preload="none"></video>`
       : `<video src="${c.src}" poster="${c.poster}" autoplay muted loop playsinline preload="metadata"></video>`;
     const hunt = c.hunt ? `<div class="chance" style="text-align:left; margin:14px 0 0;">🔎 <b>Detektiv-Aufgabe:</b> Schau in allen Teilen genau hin! <b>Welche Uhrzeit zeigt das Handy im Film?</b> Schick sie bis 24.12. an ${esc(partner.name)} = <b>1 Los mehr</b><span>Ein Tipp: Ab Teil 4 (Türchen 21) hast du eine gute Chance.</span></div>` : '';
-    return hunt ? `<div class="clip"><div class="ck">🎬 Teil 1 von 6</div><p>${fill(c.text)}</p>${v}${hunt}</div>` : `<div class="clip${c.full ? ' full' : ''}"><div class="ck">${c.full ? '🎬 Teil 6 von 6 · Das ganze Video' : '🎬 Teil ' + c.n + ' von 6'}</div><p>${fill(c.text)}</p>${v}</div>`;
+    return hunt ? `<div class="clip"><div class="ck">🎬 Teil 1 von 6</div><p>${fill(c.text)}</p>${v}${hunt}${webinarInvite(false)}</div>` : `<div class="clip${c.full ? ' full' : ''}"><div class="ck">${c.full ? '🎬 Teil 6 von 6 · Das ganze Video' : '🎬 Teil ' + c.n + ' von 6'}</div><p>${fill(c.text)}</p>${v}${webinarInvite(!!c.full)}</div>`;
   }
   // Morgen-Vorschau: verschwommenes Bild vom nächsten Türchen mit Countdown
   const NEXT_HINT = { 2:'Klein, passt in jede Jackentasche 🧥', 3:'Morgen wird gerubbelt … 🎟️', 4:'Etwas Frisches gegen Heizungsluft 💨', 5:'Etwas für kalte Hände 🧤',
