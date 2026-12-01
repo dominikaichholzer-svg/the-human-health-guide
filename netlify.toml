@@ -106,3 +106,14 @@
   from = "/advent/*"
   to = "/advent.html"
   status = 200
+
+# Schöne Adresse für die More-Success-Infoseite (Webinar und C9)
+[[redirects]]
+  from = "/Moresuccess-GetFit"
+  to = "/feiertags-tief.html"
+  status = 200
+
+[[redirects]]
+  from = "/moresuccess-getfit"
+  to = "/feiertags-tief.html"
+  status = 200
