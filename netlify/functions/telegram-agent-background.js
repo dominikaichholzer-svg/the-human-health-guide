@@ -13,6 +13,7 @@
 const { runAgent, loadHistory, saveMessage, makeClient } = require('./_lib/agent');
 const books = require('./_lib/books');
 const flp = require('./_lib/flp');
+const flpSync = require('./_lib/flp-sync');
 const { transcribe } = require('./_lib/speech');
 const { sendMessage, sendTyping, downloadFile, agentSecret } = require('./_lib/telegram');
 
@@ -48,9 +49,17 @@ async function readBook({ fileId, fileName, caption }) {
 // FLP360-Excel einlesen und speichern (ohne Kontaktdaten)
 async function readFlpExport({ fileId, fileName }) {
   const parsed = flp.parseExport(await downloadFile(fileId));
-  await flp.saveExport(fileName, parsed);
+  const saved = await flp.saveExport(fileName, parsed);
   const s = flp.summarize(parsed);
-  return `📊 FLP-Export gespeichert: ${s.partner} Partner (${s.fbo} FBO, ${s.fpc} FPC), Monate ${s.monate.join(', ')}. Telefonnummern und E-Mails habe ich weggelassen.\n\nOhne persönliches CC im ${s.monate[0]}: ${s.fbo_ohne_cc_aktueller_monat} FBO und ${s.fpc_ohne_cc_aktueller_monat} FPC.\n\nFrag mich z. B. "Liste mir alle inaktiven FBO und FPC, zuerst die, die zuletzt bestellt haben, als PDF".`;
+  // Zahlen aller Leaderinnen und ihrer Teams im Dashboard aktualisieren
+  let syncText = '';
+  try {
+    syncText = '\n\n' + flpSync.reportText(await flpSync.syncAll(parsed, saved && saved.id));
+  } catch (e) {
+    console.error('flp-sync', e.message, e.data || '');
+    syncText = '\n\n⚠️ Das Dashboard konnte ich diesmal nicht aktualisieren.';
+  }
+  return `📊 FLP-Export gespeichert: ${s.partner} Partner (${s.fbo} FBO, ${s.fpc} FPC), Monate ${s.monate.join(', ')}. Telefonnummern und E-Mails habe ich weggelassen.\n\nOhne persönliches CC im ${s.monate[0]}: ${s.fbo_ohne_cc_aktueller_monat} FBO und ${s.fpc_ohne_cc_aktueller_monat} FPC.\n\nFrag mich z. B. "Liste mir alle inaktiven FBO und FPC, zuerst die, die zuletzt bestellt haben, als PDF".${syncText}`;
 }
 
 exports.handler = async function (event) {
