@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jahresplanung 2027 · Dominik & Chris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090A; --raised:#141416; --raised-2:#1C1C1F; --ink:#F5F5F4; --muted:#9B9BA1;
+    --hair:rgba(255,255,255,0.08); --green:#22C55E; --green-l:#4ADE80; --green-dim:rgba(34,197,94,0.14);
+    --amber:#F5A524; --gold:#D4AF6A; --gold-l:#E8CB8F; --gold-dim:rgba(212,175,106,0.12); --on-gold:#1A1510;
+    --red:#F87171; --red-dim:rgba(248,113,113,0.12); --radius:16px;
+    --serif:'Fraunces',serif; --sans:'Inter',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;padding:28px 16px 80px;background:radial-gradient(ellipse 1100px 600px at 50% -12%,rgba(34,197,94,0.06) 0%,rgba(34,197,94,0) 60%),var(--bg);background-attachment:fixed}
+  .app{max-width:1040px;margin:0 auto}
+  button,select,input,textarea{font:inherit;color:inherit}
+  a{color:var(--gold-l)}
+
+  .brandbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--hair);margin-bottom:26px}
+  .brandbar .name{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .brandbar .who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:12px;align-items:center}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;box-shadow:0 0 0 3px var(--gold-dim),0 0 8px rgba(212,175,106,.6)}
+  .linkbtn{background:none;border:0;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;padding:0}
+
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  h1{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.15;margin:0 0 8px}
+  h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+  .lead{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 22px;max-width:680px}
+  .lead b{color:var(--ink)}
+
+  .card{background:var(--raised);border:1px solid var(--hair);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .card-t{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .card-s{font-size:12px;color:var(--muted)}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+  .kpi{background:var(--raised);border:1px solid var(--hair);border-radius:14px;padding:14px}
+  .kpi .l{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kpi .n{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi.red .n{color:var(--red)} .kpi.gold .n{color:var(--gold-l)} .kpi.green .n{color:var(--green-l)}
+  .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--green)}
+
+  .two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .next{list-style:none;margin:0;padding:0}
+  .next li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--hair);cursor:pointer}
+  .next li:first-child{border-top:0}
+  .next .d{min-width:62px;font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+  .next .d.over{color:var(--red)} .next .d.soon{color:var(--amber)}
+  .next .t{flex:1;font-size:14px;line-height:1.35}
+  .next .m{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .pdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .p-hoch{background:var(--red)} .p-mittel{background:var(--amber)} .p-niedrig{background:#6B7280}
+  .miss h4{font-size:12px;font-weight:700;color:var(--gold-l);margin:12px 0 6px;letter-spacing:.02em}
+  .miss h4:first-child{margin-top:0}
+  .miss ul{margin:0;padding-left:18px;color:var(--ink);font-size:13.5px;line-height:1.55}
+  .miss li{cursor:pointer}
+  .ok{color:var(--green-l);font-size:13px}
+
+  .chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:7px;padding:3px 8px;border:1px solid var(--hair);color:var(--muted);white-space:nowrap}
+  .chip.gold{color:var(--gold-l);background:var(--gold-dim);border-color:rgba(212,175,106,.3)}
+  .chip.red{color:var(--red);background:var(--red-dim);border-color:rgba(248,113,113,.3)}
+  .chip.green{color:var(--green-l);background:var(--green-dim);border-color:rgba(34,197,94,.3)}
+
+  /* Zeitleiste */
+  .tl{position:relative;margin-top:6px}
+  .tl-head,.tl-row{display:grid;grid-template-columns:200px 1fr;align-items:center}
+  .tl-months{position:relative;height:22px;display:grid;grid-template-columns:repeat(13,1fr)}
+  .tl-months span{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:center;border-left:1px solid var(--hair)}
+  .tl-row{min-height:30px;border-top:1px solid var(--hair);cursor:pointer}
+  .tl-row:hover{background:rgba(255,255,255,.02)}
+  .tl-name{font-size:13px;padding:6px 10px 6px 0;line-height:1.25}
+  .tl-name small{display:block;color:var(--muted);font-size:11px}
+  .tl-track{position:relative;height:30px;background-image:linear-gradient(to right,var(--hair) 1px,transparent 1px);background-size:calc(100%/13) 100%}
+  .tl-bar{position:absolute;top:8px;height:14px;border-radius:7px;background:rgba(212,175,106,.22);border:1px solid var(--gold)}
+  .tl-bar.hl{background:var(--green-dim);border-color:var(--green)}
+  .tl-dia{position:absolute;top:8px;width:14px;height:14px;transform:translateX(-7px) rotate(45deg);background:var(--gold);border-radius:2px}
+  .tl-dia.hl{background:var(--green)}
+  .tl-today{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--green);z-index:2;pointer-events:none}
+  .tl-today b{position:absolute;top:-18px;left:4px;font-family:var(--mono);font-size:10px;color:var(--green-l);white-space:nowrap}
+
+  /* Listen */
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+  .fbtn{background:transparent;border:1px solid var(--hair);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+  .fbtn.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700}
+  select.fsel{background:var(--raised-2);border:1px solid var(--hair);border-radius:999px;padding:6px 10px;font-size:12.5px;color:var(--ink)}
+  .add{background:var(--gold);color:var(--on-gold);border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+  .add.ghost{background:transparent;color:var(--gold-l);border:1px solid rgba(212,175,106,.4)}
+  .rows{display:flex;flex-direction:column}
+  .row{display:grid;grid-template-columns:26px 1fr 92px 104px 104px 96px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--hair)}
+  .row.done .rt{color:var(--muted);text-decoration:line-through}
+  .rt{font-size:14px;line-height:1.35;cursor:pointer}
+  .rt small{display:block;font-size:11.5px;color:var(--muted);text-decoration:none;margin-top:2px}
+  .rdate{font-family:var(--mono);font-size:12px;color:var(--muted);cursor:pointer}
+  .rdate.over{color:var(--red)} .rdate.soon{color:var(--amber)}
+  .row select{width:100%;background:var(--raised-2);border:1px solid var(--hair);border-radius:8px;padding:5px 6px;font-size:12.5px}
+  .row select.empty{color:var(--gold-l);border-color:rgba(212,175,106,.35)}
+  .check{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--muted);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .check.on{background:var(--green);border-color:var(--green);color:#08130b;font-weight:900;font-size:13px}
+  .rhead{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0;padding-top:0}
+  .empty-note{color:var(--muted);font-size:13px;padding:10px 0}
+
+  .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .idea{background:rgba(255,255,255,.025);border:1px solid var(--hair);border-radius:12px;padding:12px;cursor:pointer}
+  .idea b{display:block;font-size:14px;margin:6px 0 4px}
+  .idea p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45;white-space:pre-line}
+  .meta{font-size:11px;color:var(--muted);margin-top:8px}
+
+  /* Dialog */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:50;overflow:auto}
+  .modal.open{display:flex}
+  .sheet{background:var(--raised);border:1px solid var(--hair);border-radius:18px;padding:20px;width:100%;max-width:520px}
+  .sheet h3{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:22px}
+  .f{margin-bottom:12px}
+  .f label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .f input,.f select,.f textarea{width:100%;background:var(--raised-2);border:1px solid var(--hair);border-radius:10px;padding:9px 11px;font-size:14px}
+  .f textarea{min-height:90px;resize:vertical}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+  .del{background:none;border:0;color:var(--red);cursor:pointer;font-size:13px}
+  .err{color:var(--red);font-size:13px;margin-top:8px;min-height:1em}
+
+  .login{max-width:400px;margin:8vh auto 0}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--raised-2);border:1px solid var(--hair);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;z-index:60}
+  .toast.show{opacity:1}
+  .copybox{display:flex;gap:8px;margin-top:10px}
+  .copybox input{flex:1;background:var(--raised-2);border:1px solid var(--hair);border-radius:8px;padding:8px;font-size:12px;font-family:var(--mono)}
+
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr}
+    .tl-head,.tl-row{grid-template-columns:1fr} .tl-head>div:first-child{display:none}
+    .tl-name{padding:8px 0 0}
+    .row{grid-template-columns:26px 1fr 1fr 1fr;grid-template-areas:"c t t d" ". p s o";row-gap:8px;column-gap:6px}
+    .row .check{grid-area:c} .row .rt{grid-area:t} .row .rdate{grid-area:d;text-align:right}
+    .row .c-prio{grid-area:p} .row .c-status{grid-area:s} .row .c-owner{grid-area:o}
+    .rhead{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="empty-note">Lade …</div></div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const API = '/.netlify/functions/jahresplanung';
+  const AREAS = ['Gruppen','Incentives','Events','Promo','C9','Kathrin','Sonstiges'];
+  const OWNERS = ['Dominik','Chris','Beide'];
+  const STATUS = { offen:'Offen', in_arbeit:'In Arbeit', erledigt:'Erledigt' };
+  const PRIO = { hoch:'Hoch', mittel:'Mittel', niedrig:'Niedrig' };
+  const MONTHS = ['Dez','Jän','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  const RANGE_START = Date.parse('2026-12-01'), RANGE_END = Date.parse('2028-01-01');
+  const DOC_URL = 'https://claude.ai/artifact/XLAaiwS5D8aAckePjvr7QY';
+
+  let S = { me:null, items:[], users:null, f:{ owner:'alle', status:'offen', area:'alle' } };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone:'Europe/Vienna' });
+  const addDays = (d, n) => new Date(Date.parse(d) + n * 86400000).toISOString().slice(0,10);
+  const fmt = (d) => d ? d.slice(8,10) + '.' + d.slice(5,7) + '.' + (d.slice(0,4) === '2027' ? '' : d.slice(2,4)) : '';
+  const fmtLong = (d) => d ? d.slice(8,10) + '.' + d.slice(5,7) + '.' + d.slice(0,4) : '';
+  const dueClass = (it) => (!it.end_date || it.status === 'erledigt') ? '' : it.end_date < today ? 'over' : it.end_date <= addDays(today, 7) ? 'soon' : '';
+
+  function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+  async function api(body){
+    const res = await fetch(API, body ? { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify(body) } : { credentials:'same-origin', cache:'no-store' });
+    let data = {}; try { data = await res.json(); } catch(e){}
+    if (!res.ok) { const err = new Error(data.error || 'Fehler'); err.status = res.status; err.data = data; throw err; }
+    return data;
+  }
+
+  // ---------- Anmeldung ----------
+  function showLogin(msg){
+    const setup = new URLSearchParams(location.search).get('setup');
+    $('app').innerHTML = `
+      <div class="brandbar"><div class="name"><span class="dot"></span>Jahresplanung 2027</div><div class="who">Dominik & Chris</div></div>
+      <div class="login card">
+        ${setup ? `<div class="eyebrow">Zugang einrichten</div><h1>Willkommen, <em>Chris</em></h1>
+          <p class="lead">Leg dir ein Passwort fest (mindestens 8 Zeichen). Danach bleibst du auf diesem Gerät angemeldet.</p>
+          <div class="f"><label>Neues Passwort</label><input id="pw1" type="password" autocomplete="new-password"></div>
+          <div class="f"><label>Passwort wiederholen</label><input id="pw2" type="password" autocomplete="new-password"></div>
+          <button class="add" id="go">Passwort speichern</button>`
+        : `<div class="eyebrow">Anmelden</div><h1>Jahres<em>planung</em> 2027</h1>
+          <div class="f"><label>Benutzername</label><input id="un" autocomplete="username" value="chris"></div>
+          <div class="f"><label>Passwort</label><input id="pw" type="password" autocomplete="current-password"></div>
+          <button class="add" id="go">Anmelden</button>
+          <p class="card-s" style="margin-top:16px">Dominik: Melde dich zuerst im <a href="/admin-dashboard.html">Admin-Dashboard</a> an und lade diese Seite dann neu.</p>`}
+        <div class="err" id="lerr">${esc(msg || '')}</div>
+      </div>`;
+    const go = async () => {
+      $('lerr').textContent = '';
+      try {
+        if (setup) {
+          if ($('pw1').value !== $('pw2').value) { $('lerr').textContent = 'Die Passwörter stimmen nicht überein.'; return; }
+          await api({ action:'setup', token: setup, password: $('pw1').value });
+          history.replaceState(null, '', '/jahresplanung');
+        } else {
+          await api({ action:'login', username: $('un').value, password: $('pw').value });
+        }
+        load();
+      } catch(e){ $('lerr').textContent = e.message; }
+    };
+    $('go').onclick = go;
+    $('app').querySelectorAll('input').forEach((i) => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); }));
+  }
+
+  async function load(){
+    try {
+      const d = await api();
+      S.me = d.me; S.items = d.items; S.users = d.users || null;
+      render();
+    } catch(e){
+      if (e.status === 401) showLogin();
+      else $('app').innerHTML = `<div class="card"><b>Fehler:</b> ${esc(e.message)}</div>`;
+    }
+  }
+
+  // ---------- Darstellung ----------
+  const tasks = () => S.items.filter((i) => i.type === 'task');
+  const miles = () => S.items.filter((i) => i.type === 'milestone');
+  const ideas = () => S.items.filter((i) => i.type === 'idea');
+  const byDue = (a, b) => (a.end_date || '9999').localeCompare(b.end_date || '9999');
+  const prioRank = { hoch:0, mittel:1, niedrig:2 };
+
+  function render(){
+    const T = tasks();
+    const open = T.filter((t) => t.status !== 'erledigt');
+    const done = T.length - open.length;
+    const over = open.filter((t) => t.end_date && t.end_date < today);
+    const inWork = T.filter((t) => t.status === 'in_arbeit').length;
+    const noOwner = open.filter((t) => !t.owner);
+    const noDate = miles().filter((m) => !m.start_date);
+    const noDue = open.filter((t) => !t.end_date);
+    const missing = noOwner.length + noDate.length + noDue.length;
+    const next = open.slice().sort((a, b) => byDue(a, b) || (prioRank[a.prio] ?? 3) - (prioRank[b.prio] ?? 3)).slice(0, 7);
+    const first = next[0];
+    const nextMile = miles().filter((m) => m.start_date && m.end_date >= today).sort((a, b) => a.start_date.localeCompare(b.start_date))[0];
+    const pct = T.length ? Math.round(done / T.length * 100) : 0;
+
+    $('app').innerHTML = `
+      <div class="brandbar">
+        <div class="name"><span class="dot"></span>Jahresplanung 2027 · Dominik & Chris</div>
+        <div class="who">Angemeldet: ${esc(S.me.name)} ${S.me.admin ? '' : '<button class="linkbtn" id="logout">Abmelden</button>'}</div>
+      </div>
+      <div class="eyebrow">Stand ${fmtLong(today)}</div>
+      <h1>Was <em>jetzt</em> ansteht</h1>
+      <p class="lead">${first ? `Als Nächstes: <b>${esc(first.title)}</b>${first.end_date ? ` bis ${fmtLong(first.end_date)}` : ''}.` : 'Alle Aufgaben sind erledigt.'}
+        ${nextMile ? ` Nächster Termin: <b>${esc(nextMile.title)}</b> am ${fmtLong(nextMile.start_date)}.` : ''}</p>
+
+      <div class="kpis">
+        <div class="kpi"><div class="l">Offen</div><div class="n">${open.length}</div></div>
+        <div class="kpi gold"><div class="l">In Arbeit</div><div class="n">${inWork}</div></div>
+        <div class="kpi green"><div class="l">Erledigt</div><div class="n">${done}<small style="font-size:14px;color:var(--muted)"> / ${T.length}</small></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+        <div class="kpi ${over.length ? 'red' : ''}"><div class="l">Überfällig</div><div class="n">${over.length}</div></div>
+        <div class="kpi ${missing ? 'gold' : ''}"><div class="l">Fehlt noch</div><div class="n">${missing}</div></div>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <div class="card-h"><div class="card-t">Als Nächstes</div><div class="card-s">nach Frist, dann Prio</div></div>
+          <ul class="next">${next.map((t) => `
+            <li data-id="${t.id}"><div class="d ${dueClass(t)}">${t.end_date ? fmt(t.end_date) : 'ohne Frist'}</div>
+              <div class="t"><span class="pdot p-${t.prio || 'niedrig'}"></span>${esc(t.title)}
+              <div class="m">${esc(t.area)} · ${t.owner ? esc(t.owner) : '<span style="color:var(--gold-l)">Wer?</span>'} · ${STATUS[t.status]}</div></div></li>`).join('') || '<li class="ok">Nichts offen.</li>'}
+          </ul>
+        </div>
+        <div class="card miss">
+          <div class="card-h"><div class="card-t">Was noch fehlt</div></div>
+          ${missing ? '' : '<div class="ok">Alles hat einen Zuständigen und ein Datum.</div>'}
+          ${noOwner.length ? `<h4>Aufgaben ohne Zuständigen (${noOwner.length})</h4><ul>${noOwner.slice(0, 6).map((t) => `<li data-id="${t.id}">${esc(t.title)}</li>`).join('')}${noOwner.length > 6 ? `<li style="list-style:none;color:var(--muted)">und ${noOwner.length - 6} weitere, Filter „Wer?“ unten</li>` : ''}</ul>` : ''}
+          ${noDate.length ? `<h4>Termine ohne Datum (${noDate.length})</h4><ul>${noDate.map((m) => `<li data-id="${m.id}">${esc(m.title)}</li>`).join('')}</ul>` : ''}
+          ${noDue.length ? `<h4>Aufgaben ohne Frist (${noDue.length})</h4><ul>${noDue.map((t) => `<li data-id="${t.id}">${esc(t.title)}</li>`).join('')}</ul>` : ''}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><div class="card-t">Jahreskalender</div><button class="add ghost" data-new="milestone">+ Termin</button></div>
+        ${timeline()}
+      </div>
+
+      <div class="card">
+        <div class="card-h"><div class="card-t">Aufgaben</div><button class="add" data-new="task">+ Aufgabe</button></div>
+        <div class="filters">
+          ${['alle','Dominik','Chris','Beide','ohne'].map((o) => `<button class="fbtn ${S.f.owner === o ? 'on' : ''}" data-fo="${o}">${o === 'alle' ? 'Alle' : o === 'ohne' ? 'Wer?' : o}</button>`).join('')}
+          <span style="width:8px"></span>
+          <select class="fsel" id="fstatus">
+            <option value="offen" ${S.f.status === 'offen' ? 'selected' : ''}>Nicht erledigt</option>
+            <option value="alle" ${S.f.status === 'alle' ? 'selected' : ''}>Alle Status</option>
+            <option value="erledigt" ${S.f.status === 'erledigt' ? 'selected' : ''}>Erledigt</option>
+          </select>
+          <select class="fsel" id="farea"><option value="alle">Alle Bereiche</option>${AREAS.map((a) => `<option ${S.f.area === a ? 'selected' : ''}>${a}</option>`).join('')}</select>
+        </div>
+        <div class="rows">${taskRows()}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><div class="card-t">Ideen & Notizen</div><button class="add ghost" data-new="idea">+ Idee</button></div>
+        <div class="ideas">${ideas().map((i) => `<div class="idea" data-id="${i.id}"><span class="chip">${esc(i.area)}</span><b>${esc(i.title)}</b><p>${esc(i.detail || '')}</p><div class="meta">${i.updated_by ? 'zuletzt ' + esc(i.updated_by) : ''}</div></div>`).join('') || '<div class="empty-note">Noch keine Ideen.</div>'}</div>
+      </div>
+
+      ${S.me.admin ? accessCard() : ''}
+
+      <p class="card-s" style="text-align:center;margin-top:24px">Alle Hintergründe (Gruppenstruktur, Kriterien, Promo-Plan) stehen im <a href="${DOC_URL}" target="_blank" rel="noopener">Planungsdokument</a>.</p>
+    `;
+    bind();
+  }
+
+  function timeline(){
+    const span = RANGE_END - RANGE_START;
+    const pos = (d) => Math.max(0, Math.min(100, (Date.parse(d) - RANGE_START) / span * 100));
+    const list = miles().slice().sort((a, b) => (a.start_date || '9999').localeCompare(b.start_date || '9999'));
+    const t = Date.parse(today);
+    const todayLine = (t >= RANGE_START && t < RANGE_END) ? `<div class="tl-today" style="left:${pos(today)}%"><b>heute</b></div>` : '';
+    return `<div class="tl">
+      <div class="tl-head"><div></div><div class="tl-months">${MONTHS.map((m, i) => `<span>${m}${i === 1 ? ' 27' : ''}</span>`).join('')}</div></div>
+      ${list.map((m, idx) => {
+        let mark = '<span class="card-s" style="position:absolute;top:7px;left:8px">Termin offen</span>';
+        if (m.start_date) {
+          const one = m.start_date === m.end_date || !m.end_date;
+          mark = one ? `<div class="tl-dia ${m.highlight ? 'hl' : ''}" style="left:${pos(m.start_date)}%"></div>`
+            : `<div class="tl-bar ${m.highlight ? 'hl' : ''}" style="left:${pos(m.start_date)}%;width:${Math.max(0.8, pos(addDays(m.end_date, 1)) - pos(m.start_date))}%"></div>`;
+        }
+        const when = m.start_date ? (m.start_date === m.end_date || !m.end_date ? fmtLong(m.start_date) : fmt(m.start_date) + ' bis ' + fmtLong(m.end_date)) : '';
+        return `<div class="tl-row" data-id="${m.id}"><div class="tl-name" ${m.highlight ? 'style="font-weight:700"' : ''}>${esc(m.title)}<small>${when}</small></div><div class="tl-track">${idx === 0 ? todayLine : ''}${mark}</div></div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  function taskRows(){
+    let L = tasks();
+    const f = S.f;
+    if (f.owner === 'ohne') L = L.filter((t) => !t.owner);
+    else if (f.owner !== 'alle') L = L.filter((t) => t.owner === f.owner || (f.owner !== 'Beide' && t.owner === 'Beide'));
+    if (f.status === 'offen') L = L.filter((t) => t.status !== 'erledigt');
+    else if (f.status === 'erledigt') L = L.filter((t) => t.status === 'erledigt');
+    if (f.area !== 'alle') L = L.filter((t) => t.area === f.area);
+    L.sort(byDue);
+    if (!L.length) return '<div class="empty-note">Keine Aufgaben für diesen Filter.</div>';
+    const sel = (field, opts, val, ph) => `<select data-field="${field}" class="${val ? '' : 'empty'}">${ph ? `<option value="">${ph}</option>` : ''}${Object.entries(opts).map(([k, v]) => `<option value="${k}" ${val === k ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
+    const ownerOpts = Object.fromEntries(OWNERS.map((o) => [o, o]));
+    return `<div class="row rhead"><div></div><div>Aufgabe</div><div>Frist</div><div>Prio</div><div>Status</div><div>Wer</div></div>` + L.map((t) => `
+      <div class="row ${t.status === 'erledigt' ? 'done' : ''}" data-row="${t.id}">
+        <button class="check ${t.status === 'erledigt' ? 'on' : ''}" data-toggle="${t.id}" title="Erledigt">${t.status === 'erledigt' ? '✓' : ''}</button>
+        <div class="rt" data-id="${t.id}">${esc(t.title)}<small>${esc(t.area)}${t.updated_by && t.updated_by !== 'Plan' ? ' · zuletzt ' + esc(t.updated_by) : ''}</small></div>
+        <div class="rdate ${dueClass(t)}" data-id="${t.id}">${t.end_date ? fmtLong(t.end_date) : '–'}</div>
+        <div class="c-prio">${sel('prio', PRIO, t.prio, 'Prio?')}</div>
+        <div class="c-status">${sel('status', STATUS, t.status)}</div>
+        <div class="c-owner">${sel('owner', ownerOpts, t.owner, 'Wer?')}</div>
+      </div>`).join('');
+  }
+
+  function accessCard(){
+    const c = (S.users || []).find((u) => u.username === 'chris');
+    const st = !c ? 'Zugang fehlt (SQL ausführen)' : c.eingerichtet ? 'eingerichtet' : c.link_offen ? 'Link verschickt, noch nicht eingerichtet' : 'noch nicht eingerichtet';
+    return `<div class="card">
+      <div class="card-h"><div class="card-t">Zugang für Chris</div><span class="chip ${c && c.eingerichtet ? 'green' : 'gold'}">${st}</span></div>
+      <p class="card-s" style="margin:0 0 12px">Chris sieht nur diese Jahresplanung, nichts aus deinem Leader-Dashboard. Der Link ist 14 Tage gültig. Ein neuer Link setzt das Passwort zurück, sobald Chris ihn benutzt.</p>
+      <button class="add ghost" id="invite">${c && c.eingerichtet ? 'Neuen Link (Passwort zurücksetzen)' : 'Einrichtungslink erzeugen'}</button>
+      <div id="invbox"></div>
+    </div>`;
+  }
+
+  // ---------- Bearbeiten ----------
+  const find = (id) => S.items.find((i) => i.id === id);
+
+  async function save(item, quiet){
+    const d = await api({ action:'save', item });
+    const i = S.items.findIndex((x) => x.id === d.item.id);
+    if (i >= 0) S.items[i] = d.item; else S.items.push(d.item);
+    render();
+    if (!quiet) toast('Gespeichert');
+  }
+
+  function bind(){
+    const b = $('logout'); if (b) b.onclick = async () => { await api({ action:'logout' }); showLogin(); };
+    $('app').querySelectorAll('[data-id]').forEach((el) => el.addEventListener('click', () => openEdit(find(el.dataset.id))));
+    $('app').querySelectorAll('[data-new]').forEach((el) => el.onclick = () => openEdit({ type: el.dataset.new, area:'Sonstiges', status:'offen', prio: el.dataset.new === 'task' ? 'mittel' : null }));
+    $('app').querySelectorAll('[data-fo]').forEach((el) => el.onclick = () => { S.f.owner = el.dataset.fo; render(); });
+    $('fstatus').onchange = (e) => { S.f.status = e.target.value; render(); };
+    $('farea').onchange = (e) => { S.f.area = e.target.value; render(); };
+    $('app').querySelectorAll('[data-toggle]').forEach((el) => el.onclick = async () => {
+      const t = find(el.dataset.toggle);
+      try { await save({ ...t, status: t.status === 'erledigt' ? 'offen' : 'erledigt' }); } catch(e){ toast(e.message); }
+    });
+    $('app').querySelectorAll('[data-row] select').forEach((el) => el.onchange = async () => {
+      const t = find(el.closest('[data-row]').dataset.row);
+      try { await save({ ...t, [el.dataset.field]: el.value || null }); } catch(e){ toast(e.message); }
+    });
+    const inv = $('invite');
+    if (inv) inv.onclick = async () => {
+      try {
+        const d = await api({ action:'invite', username:'chris' });
+        const url = location.origin + d.link;
+        $('invbox').innerHTML = `<div class="copybox"><input readonly value="${esc(url)}"><button class="add" id="copy">Kopieren</button></div><p class="card-s">Schick Chris diesen Link, z. B. per WhatsApp. Benutzername: chris</p>`;
+        $('copy').onclick = () => { navigator.clipboard.writeText(url).then(() => toast('Link kopiert')); };
+        const users = (await api()).users; S.users = users;
+      } catch(e){ toast(e.message); }
+    };
+  }
+
+  function openEdit(it){
+    if (!it) return;
+    const isT = it.type === 'task', isM = it.type === 'milestone';
+    const kind = isT ? 'Aufgabe' : isM ? 'Termin' : 'Idee';
+    $('sheet').innerHTML = `
+      <h3>${it.id ? kind + ' bearbeiten' : isM ? 'Neuer Termin' : 'Neue ' + kind}</h3>
+      <div class="f"><label>Titel</label><input id="e_title" value="${esc(it.title || '')}" maxlength="200"></div>
+      <div class="f"><label>${isT ? 'Notiz' : 'Beschreibung'}</label><textarea id="e_detail" maxlength="2000">${esc(it.detail || '')}</textarea></div>
+      <div class="grid2">
+        <div class="f"><label>Bereich</label><select id="e_area">${AREAS.map((a) => `<option ${it.area === a ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
+        ${isT ? `<div class="f"><label>Frist</label><input id="e_end" type="date" value="${it.end_date || ''}"></div>` : ''}
+        ${isM ? `<div class="f"><label>Hervorheben</label><select id="e_hl"><option value="">Nein</option><option value="1" ${it.highlight ? 'selected' : ''}>Ja</option></select></div>` : ''}
+      </div>
+      ${isM ? `<div class="grid2"><div class="f"><label>Von</label><input id="e_start" type="date" value="${it.start_date || ''}"></div><div class="f"><label>Bis (leer = ein Tag)</label><input id="e_end" type="date" value="${it.end_date && it.end_date !== it.start_date ? it.end_date : ''}"></div></div>` : ''}
+      ${isT ? `<div class="grid2">
+        <div class="f"><label>Prio</label><select id="e_prio"><option value="">–</option>${Object.entries(PRIO).map(([k, v]) => `<option value="${k}" ${it.prio === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+        <div class="f"><label>Wer</label><select id="e_owner"><option value="">Noch offen</option>${OWNERS.map((o) => `<option ${it.owner === o ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
+      </div>
+      <div class="f"><label>Status</label><select id="e_status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${it.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>` : ''}
+      ${it.id && it.updated_by ? `<div class="meta">Zuletzt geändert von ${esc(it.updated_by === 'Plan' ? 'Planung 02.12.' : it.updated_by)}</div>` : ''}
+      <div class="err" id="e_err"></div>
+      <div class="actions">
+        ${it.id ? '<button class="del" id="e_del">Löschen</button>' : '<span></span>'}
+        <div style="display:flex;gap:8px"><button class="add ghost" id="e_cancel">Abbrechen</button><button class="add" id="e_save">Speichern</button></div>
+      </div>`;
+    $('modal').classList.add('open');
+    setTimeout(() => $('e_title').focus(), 30);
+    const v = (id) => { const el = $(id); return el ? el.value : undefined; };
+    $('e_cancel').onclick = close;
+    $('e_save').onclick = async () => {
+      const item = { ...it, title: v('e_title'), detail: v('e_detail'), area: v('e_area') };
+      if (isT) Object.assign(item, { end_date: v('e_end') || null, prio: v('e_prio') || null, owner: v('e_owner') || null, status: v('e_status') });
+      if (isM) Object.assign(item, { start_date: v('e_start') || null, end_date: v('e_end') || v('e_start') || null, highlight: v('e_hl') === '1' });
+      try { await save(item); close(); } catch(e){ $('e_err').textContent = e.message; }
+    };
+    if (it.id) $('e_del').onclick = async () => {
+      if (!confirm('„' + it.title + '“ wirklich löschen?')) return;
+      try { await api({ action:'delete', id: it.id }); S.items = S.items.filter((x) => x.id !== it.id); close(); render(); toast('Gelöscht'); }
+      catch(e){ $('e_err').textContent = e.message; }
+    };
+  }
+  function close(){ $('modal').classList.remove('open'); }
+  $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  load();
+})();
+</script>
+</body>
+</html>

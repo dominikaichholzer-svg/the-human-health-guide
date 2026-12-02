@@ -128,3 +128,9 @@
   from = "/GetFit/*"
   to = "/feiertags-tief.html"
   status = 200
+
+# Jahresplanung 2027 (Dominik + Chris), Login über Admin bzw. eigenes Konto
+[[redirects]]
+  from = "/jahresplanung"
+  to = "/jahresplanung.html"
+  status = 200
