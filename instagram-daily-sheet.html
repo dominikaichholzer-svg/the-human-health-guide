@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Coach Oaki · Instagram Daily Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for the team
+   IDEA a daily scorecard plus a script binder you keep open next to Instagram
+   PICTURE the live day scorecard: counters with goal bars and the funnel rates
+   COLOUR Coach Oaki teal ground, cream ink, lime accent, coral for "fällig"
+   TYPE Fraunces display + Inter text
+   LAYOUT laptop: scorecard left, power hour right; then scripts full width, then contacts. phone: stacked */
+:root{color-scheme:dark;--bg:#0D2E2B;--raised:#133D39;--sunk:#0A2320;--ink:#F4F3EC;--muted:#A3BDB7;--line:#2A5450;--lime:#DCEB2E;--lime-dim:rgba(220,235,46,.14);--coral:#E2604F;--coral-dim:rgba(226,96,79,.14);--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.page{max-width:1180px;margin:0 auto}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.date{display:flex;align-items:center;gap:8px}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--lime)}
+.btn.main{background:var(--lime);color:#0D2E2B;border-color:var(--lime);font-weight:600}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.datelabel{font-weight:600;white-space:nowrap;min-width:9.5em;text-align:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sec{margin-top:44px}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+/* scorecard */
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.kpi:last-of-type{border-bottom:0}
+.kname{font-weight:600}
+.khint{color:var(--muted);font-size:13px}
+.kctl{display:flex;align-items:center;gap:6px;grid-row:span 2}
+.kctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--sunk);font-size:20px;cursor:pointer}
+.kctl button.plus{background:var(--lime);color:#0D2E2B;border-color:var(--lime);font-weight:700}
+.kval{font-family:var(--serif);font-size:28px;min-width:2.6em;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kval small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;grid-column:1}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .3s}
+.bar.done i{background:linear-gradient(90deg,var(--lime),#9BE35A)}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:16px}
+.rate{background:var(--sunk);border-radius:12px;padding:12px}
+.rate b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--lime);line-height:1.1}
+.rate span{font-size:13px;color:var(--muted)}
+.week{display:flex;align-items:end;gap:6px;height:84px;margin-top:16px}
+.week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:end;font-size:13px;color:var(--muted)}
+.week i{display:block;width:100%;max-width:34px;background:var(--line);border-radius:5px 5px 2px 2px;min-height:3px}
+.week .today i{background:var(--lime)}
+.goaledit{font-size:13px;color:var(--muted);margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.goaledit input{width:4.2em;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px;font-size:16px}
+/* checklist */
+.check{list-style:none;margin:0;padding:0}
+.check li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.check li:last-child{border-bottom:0}
+.check input{width:22px;height:22px;accent-color:var(--lime);margin-top:2px;grid-row:span 2}
+.check .t{font-weight:600}
+.check .t em{font-style:normal;color:var(--lime);font-weight:500;white-space:nowrap}
+.check .d{font-size:14px;color:var(--muted)}
+.check li.ok .t{text-decoration:line-through;opacity:.6}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;font-size:14px}
+.rules ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.rules h3{font-size:14px}
+.rules .no h3{color:var(--coral)}
+.rules .yes h3{color:var(--lime)}
+/* scripts */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tab{flex:none;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;white-space:nowrap;min-height:44px}
+.tab[aria-selected=true]{background:var(--lime);color:#0D2E2B;border-color:var(--lime);font-weight:600}
+.namefield{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.namefield input{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;width:12em}
+.phasebox{margin-top:16px}
+.goal{background:var(--lime-dim);border-left:3px solid var(--lime);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card .when{font-size:13px;color:var(--muted)}
+.msg{background:var(--sunk);border-radius:12px 12px 12px 4px;padding:12px 14px;white-space:pre-line;font-size:15px;flex:1}
+.msg mark{background:var(--lime-dim);color:var(--lime);border-radius:4px;padding:0 3px}
+.copy{align-self:flex-start}
+.copy.ok{background:var(--lime);color:#0D2E2B;border-color:var(--lime)}
+/* contacts */
+.addform{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr) auto auto;gap:10px;align-items:end}
+.addform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.addform input,.addform select,.crow select,.crow input{background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;min-height:44px;width:100%}
+.clist{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.crow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 10em auto;gap:10px;align-items:center;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.crow.due{border-color:var(--coral);background:linear-gradient(90deg,var(--coral-dim),var(--raised) 40%)}
+.crow .h{font-weight:600;overflow-wrap:anywhere}
+.crow .n{font-size:13px;color:var(--muted)}
+.crow .flag{font-size:13px;color:var(--coral);font-weight:600}
+.del{background:none;border:0;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px;font-size:20px}
+.del:hover{color:var(--coral)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:28px;border:1px dashed var(--line);border-radius:12px}
+.confirm{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+.foot{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.addform{grid-template-columns:1fr 1fr}.addform .wide{grid-column:1/-1}}
+@media(max-width:600px){.rules{grid-template-columns:1fr}.crow{grid-template-columns:minmax(0,1fr) auto}.crow select,.crow input{grid-column:1/-1}.crow .del{grid-row:1;grid-column:2}.kval{font-size:24px;min-width:2.2em}.kctl button{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{body{background:#fff;color:#000}.panel,.card{border-color:#ccc;background:#fff}.kctl,.copy,.tabs,.addform,.del,.top .date{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div>
+    <h1>Instagram Daily Sheet</h1>
+    <p class="lead">Deine tägliche Kaltakquise auf Instagram: zählen, abhaken, Skript kopieren, Kontakte im Blick behalten.</p>
+  </div>
+  <div class="date">
+    <button class="btn" id="prev" aria-label="Vorheriger Tag">‹</button>
+    <span class="datelabel" id="datelabel"></span>
+    <button class="btn" id="next" aria-label="Nächster Tag">›</button>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="panel" aria-labelledby="h-score">
+    <h2 id="h-score">Heute gezählt</h2>
+    <p class="lead" style="font-size:14px">Tippe auf +, sobald du etwas erledigt hast. Wird nur in deinem Browser gespeichert.</p>
+    <div id="kpis"></div>
+    <div class="rates" id="rates"></div>
+    <div class="week" id="week" aria-label="Erstnachrichten der letzten 7 Tage"></div>
+    <div class="goaledit"><span>Tagesziele anpassen:</span><span id="goals"></span><span id="resetwrap"><button class="btn" id="reset" style="min-height:36px;padding:6px 12px">Tag zurücksetzen</button></span></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-hour">
+    <h2 id="h-hour">Deine Power-Stunde</h2>
+    <p class="lead" style="font-size:14px">60 Minuten, jeden Tag in derselben Reihenfolge.</p>
+    <ul class="check" id="check"></ul>
+    <div class="rules">
+      <div class="yes"><h3>So geht's</h3><ul><li>Erst Profil anschauen, dann schreiben</li><li>Auf etwas Echtes aus dem Profil eingehen</li><li>Fragen stellen, mehr zuhören als erzählen</li><li>Angebot erst nach Erlaubnis</li><li>Sprachnachricht ab der 3. Nachricht</li></ul></div>
+      <div class="no"><h3>Lass das</h3><ul><li>Link oder Produkt in der Erstnachricht</li><li>Copy-Paste ohne Namen und Bezug</li><li>Mehr als 3 Follow-ups</li><li>Heilversprechen oder Einkommensversprechen</li><li>Mehr als ca. 30 neue DMs am Tag (Spam-Sperre)</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<section class="sec" aria-labelledby="h-scripts">
+  <div class="sechead">
+    <div>
+      <h2 id="h-scripts">Texte für jede Phase</h2>
+      <p class="lead">Nimm sie als Vorlage und sag es in deinen Worten. Markiertes ersetzt du durch das, was du im Profil gesehen hast.</p>
+    </div>
+    <label class="namefield" for="pname">Name der Person <input id="pname" placeholder="z. B. Lisa" autocomplete="off"></label>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="phasebox" id="phase"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-contacts">
+  <div class="sechead">
+    <div>
+      <h2 id="h-contacts">Kontaktliste</h2>
+      <p class="lead">Wer steht wo, und wann schreibst du wieder? Fällige Kontakte stehen oben.</p>
+    </div>
+  </div>
+  <form class="panel addform" id="addform">
+    <label>Instagram-Name<input id="c-handle" required placeholder="@lisa.lebt.gesund" autocomplete="off"></label>
+    <label>Notiz (Thema, Bezug)<input id="c-note" placeholder="2 Kinder, müde nachmittags" autocomplete="off"></label>
+    <label>Phase<select id="c-phase"></select></label>
+    <label>Nächster Kontakt<input id="c-date" type="date"></label>
+    <button class="btn main wide" type="submit">Hinzufügen</button>
+  </form>
+  <div class="filters" id="filters"></div>
+  <div class="clist" id="clist"></div>
+</section>
+
+<p class="foot">Alles hier wird nur auf diesem Gerät in deinem Browser gespeichert. Produkt- und Firmenaussagen bitte immer ohne Heil- und Einkommensversprechen formulieren.</p>
+</div>
+
+<script>
+{
+const KEY='oaki-ig-daily-v1';
+let S={days:{},goals:{},checks:{},contacts:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayIso=iso(new Date());
+let cur=new Date();
+
+const KPIS=[
+ {k:'dm',l:'Erstnachrichten',h:'neue Profile persönlich angeschrieben',g:20},
+ {k:'rep',l:'Antworten',h:'jemand hat zurückgeschrieben',g:8},
+ {k:'fu',l:'Follow-ups',h:'nachgefasst bei offenen Gesprächen',g:10},
+ {k:'off',l:'Angebote platziert',h:'Info, Video, Quiz oder Challenge geschickt',g:3},
+ {k:'win',l:'Termine und Abschlüsse',h:'Call ausgemacht, Bestellung oder Partnerin',g:1}
+];
+const goal=k=>S.goals[k]??KPIS.find(x=>x.k===k).g;
+const day=()=>S.days[iso(cur)]||(S.days[iso(cur)]={});
+
+const CHECK=[
+ ['Story posten','5 Min','Ein Einblick in deinen Alltag, eine Umfrage oder ein Sticker. Wer reagiert, ist ein warmer Kontakt.'],
+ ['Story-Reaktionen beantworten','5 Min','Jede Reaktion bekommt eine Antwort mit Gegenfrage.'],
+ ['Antworten von gestern','10 Min','Erst alle offenen Chats, bevor du neue Leute anschreibst.'],
+ ['Follow-ups','10 Min','Alle fälligen Kontakte aus deiner Liste unten.'],
+ ['Neue Profile finden','10 Min','Hashtags (#mamaalltag, #gesundleben, #fitnachdergeburt), Orte in deiner Nähe, Follower ähnlicher Accounts.'],
+ ['Erstnachrichten schreiben','15 Min','Liken, einen Post kommentieren, dann persönlich schreiben.'],
+ ['Zahlen eintragen','5 Min','Zähler oben aktualisieren, nächste Kontakte terminieren.']
+];
+
+const PHASES=[
+ {id:'erst',l:'1 · Erstnachricht',goal:'Ziel: ein ehrliches Gespräch starten. Kein Angebot, kein Link. Die Nachricht muss zeigen, dass du das Profil wirklich angeschaut hast, und mit einer leichten Frage enden.',
+  s:[
+  ['Auf eine Story reagieren','Am leichtesten, die Person hat gerade etwas geteilt.','Hey {name}, wie schön ist bitte [der Spaziergang / das Frühstück] in deiner Story! Wo ist das? 😍'],
+  ['Bezug auf einen Post','Vorher den Post liken und kommentieren.','Hey {name}, ich bin über [#hashtag] auf dich gestoßen und hab mich direkt ein bisschen durch dein Profil gescrollt. Dein Beitrag über [Thema] hat mich echt abgeholt. Machst du das schon lange?'],
+  ['Neue Followerin','Innerhalb von 24 Stunden nach dem Folgen.','Hey {name}, danke fürs Folgen, freut mich total! Was hat dich zu mir geführt, eher das Thema Gesundheit oder eher der Mama-Alltag? 😊'],
+  ['Gleiche Gegend','Gut für Kontakte über Ortsmarkierungen.','Hey {name}, ich hab gesehen, du bist auch aus der Nähe von [Ort]. Lustig, wie Instagram einem immer Leute aus der Gegend vorschlägt! Was machst du so, wenn du nicht gerade am Handy bist? 😄'],
+  ['Gemeinsame Situation','Für Mamas, Schichtarbeit, Sportlerinnen usw.','Hey {name}, ich musste bei deinem Post über [Thema] so lachen, das kenn ich nur zu gut. Wie alt sind deine Kleinen? Meine Tage sehen gerade ganz ähnlich aus 🙈'],
+  ['Kommentar auf deine Umfrage','Wenn jemand bei deiner Story-Umfrage abstimmt.','Hey {name}, danke fürs Mitmachen bei meiner Umfrage! Du hast [Antwort] gewählt, das interessiert mich. Wie ist das bei dir im Alltag?']
+ ]},
+ {id:'kennen',l:'2 · Kennenlernen',goal:'Ziel: herausfinden, was die Person gerade beschäftigt. Frag nach Familie, Beruf, Freizeit und Zielen. Sie redet, du hörst zu und merkst dir das wichtigste in deiner Kontaktliste.',
+  s:[
+  ['Alltag','','Wie bekommst du eigentlich alles unter einen Hut, Job, Familie und dann noch Zeit für dich? Ich bin da ehrlich gesagt oft am Jonglieren 😅'],
+  ['Beruf','','Was machst du beruflich, wenn ich fragen darf? Macht dir das Spaß, oder ist es eher Mittel zum Zweck?'],
+  ['Ziele','','Wenn du dir für die nächsten Monate eine Sache aussuchen dürftest, was wäre das? Mehr Energie, dich wohler fühlen in deinem Körper, oder einfach mehr Zeit für dich?'],
+  ['Nachhaken beim Gesundheitsthema','Wenn sie etwas erwähnt hat.','Du hattest geschrieben, dass du [nachmittags oft durchhängst]. Ist das schon länger so? Hast du schon was ausprobiert?'],
+  ['Nachhaken beim Geldthema','Wenn sie über Job oder Geld klagt.','Darf ich dich was fragen? Hast du dir schon mal überlegt, nebenbei noch etwas Eigenes aufzubauen, oder ist das gerade gar kein Thema für dich?'],
+  ['Sprachnachricht','Ab der 3. Nachricht wirkt das persönlicher.','Sprachnachricht, ca. 30 Sek.: Kurz auf ihre letzte Antwort eingehen, etwas Persönliches von dir erzählen, mit einer Frage zurückgeben.']
+ ]},
+ {id:'angebot',l:'3 · Angebot platzieren',goal:'Ziel: die Lösung zeigen, aber immer erst nach Erlaubnis. Du fragst, ob sie offen ist, und gibst ihr bewusst die Möglichkeit, Nein zu sagen. Das nimmt Druck raus.',
+  s:[
+  ['Erlaubnis holen','Die wichtigste Nachricht in dieser Phase.','Darf ich dir mal zeigen, was mir dabei geholfen hat? Ganz unverbindlich. Wenn es nichts für dich ist, sagst du es einfach, alles gut 😊'],
+  ['Quiz als Einstieg','Niedrige Hürde, liefert dir Infos für das Gespräch.','Ich hab ein kurzes Quiz gemacht, dauert 2 Minuten. Danach weißt du ziemlich genau, wo du am besten ansetzen kannst. Magst du es mal machen? Dann schauen wir dein Ergebnis zusammen an.'],
+  ['Challenge oder Gruppe','Zum Beispiel C9 oder eine Glow-up Woche.','Ich starte am [Datum] wieder eine kleine Gruppe mit dem C9 Programm. 9 Tage, gut in den Alltag einzubauen, und wir machen es gemeinsam mit Begleitung in der Gruppe. Soll ich dir die Infos dazu schicken?'],
+  ['Produkt aus eigener Erfahrung','Nur über deine eigene Erfahrung reden.','Ich benutze seit [Zeitraum] [Produkt] und für mich hat sich [was sich für dich verändert hat] verändert. Ich weiß nicht, ob es für dich passt, aber wenn du magst, erzähl ich dir mehr dazu.'],
+  ['Business-Möglichkeit','Für alle, die über Job, Geld oder Zeit geklagt haben.','Ich baue mir gerade nebenbei etwas mit Gesundheitsthemen auf und suche 2 bis 3 Leute, die Lust haben mitzumachen. Ich weiß nicht, ob das was für dich ist, aber wärst du offen, dir ein kurzes Video dazu anzuschauen? Sind ca. 5 Minuten.'],
+  ['Nach dem Video oder den Infos','Immer mit offener Frage nachfassen.','Und, was hat dir am besten gefallen? Auf einer Skala von 1 bis 10, wie spannend fandest du es?'],
+  ['Bei 6 oder mehr auf der Skala','','Cool! Was müsste passieren, damit es eine 10 wird? Dann schauen wir genau da gemeinsam drauf.']
+ ]},
+ {id:'einwand',l:'4 · Einwände',goal:'Ziel: verstehen statt überreden. Erst zustimmen, dann eine Frage stellen. Ein Einwand ist meistens eine Frage nach mehr Sicherheit.',
+  s:[
+  ['"Ich hab keine Zeit"','','Versteh ich total, genau deshalb mache ich das. Bei mir läuft es in ca. einer Stunde am Tag, meistens abends auf der Couch. Wenn es wirklich so in deinen Alltag passt, wäre es dann interessant für dich?'],
+  ['"Ich hab kein Geld dafür"','','Verstehe ich, danke dass du so offen bist. Darf ich fragen, ist es eher, dass es gerade nicht ins Budget passt, oder bist du dir noch nicht sicher, ob es sich für dich lohnt?'],
+  ['"Ist das so ein Schneeballsystem?"','Ehrlich und ruhig bleiben.','Gute Frage, das hab ich mich am Anfang auch gefragt. Bei einem Schneeballsystem wird nur fürs Anwerben bezahlt, ohne echtes Produkt. Bei uns geht es um Produkte, die Leute wirklich benutzen, und verdient wird über den Produktumsatz. Forever gibt es seit 1978. Magst du dir das anschauen und dir selbst ein Bild machen?'],
+  ['"Ich muss drüber nachdenken"','','Klar, mach das in Ruhe. Was ist denn der Punkt, über den du noch nachdenken möchtest? Vielleicht kann ich dir dazu noch etwas schicken.'],
+  ['"Ich muss erst meinen Partner fragen"','','Find ich sinnvoll! Soll ich dir das Wichtigste kurz zusammenfassen, damit du es ihm einfach zeigen kannst? Und wenn er Fragen hat, können wir auch gern zu dritt kurz telefonieren.'],
+  ['"Ich kann nicht verkaufen"','','Ging mir genauso! Ich verkaufe auch nicht im klassischen Sinn, ich erzähle einfach, was bei mir funktioniert, so wie wir jetzt hier schreiben. Und am Anfang zeigen wir dir alles Schritt für Schritt.'],
+  ['"Hat bei mir noch nie was gebracht"','','Das kann ich verstehen, das ist echt frustrierend. Was hast du denn schon ausprobiert? Dann kann ich dir ehrlich sagen, ob ich glaube, dass das hier anders ist, oder eben nicht.']
+ ]},
+ {id:'follow',l:'5 · Follow-up',goal:'Ziel: dranbleiben ohne zu nerven. Maximal 3 Follow-ups pro Kontakt, mit Abstand. Trag den nächsten Termin immer in die Kontaktliste ein.',
+  s:[
+  ['Keine Antwort auf Erstnachricht','Nach 2 bis 3 Tagen.','Hey {name}, ich wollte nur kurz schauen, ob meine Nachricht vielleicht untergegangen ist 🙈 Kein Stress!'],
+  ['Infos geschickt, keine Rückmeldung','Nach 2 Tagen.','Hey {name}, bist du schon dazu gekommen reinzuschauen? Mich würde echt interessieren, was du denkst.'],
+  ['Mit neuem Mehrwert','Nach ca. 1 Woche, mit Bezug auf ihre Situation.','Hey {name}, ich musste gerade an dich denken, weil [kurzer Bezug zu ihrem Thema]. Wie geht es dir inzwischen damit?'],
+  ['Gespräch eingeschlafen','Nach 2 bis 4 Wochen.','Hey {name}, lange nichts gehört! Ich hab gesehen, [etwas aus ihrer Story]. Wie läuft es bei dir gerade?'],
+  ['Letzte Nachricht','Nimmt Druck raus und bringt oft eine Antwort.','Hey {name}, ich will dich auf keinen Fall nerven, deshalb ist das meine letzte Nachricht dazu. Wenn das Thema irgendwann wieder spannend für dich wird, meld dich jederzeit. Ich freu mich trotzdem, dass wir uns hier gefunden haben 🤍']
+ ]},
+ {id:'abschluss',l:'6 · Abschluss',goal:'Ziel: einen klaren nächsten Schritt festmachen. Biete zwei Optionen zur Auswahl an, statt eine Ja-oder-Nein-Frage zu stellen.',
+  s:[
+  ['Telefontermin','','Klingt so, als könnte das gut zu dir passen. Wollen wir kurz telefonieren? 15 Minuten, dann zeige ich dir, wie der Start konkret aussieht. Passt dir eher Dienstag oder Donnerstag abends?'],
+  ['Dreiergespräch mit Upline','Wenn du Unterstützung beim Erklären möchtest.','Ich hab eine Mentorin, die das schon seit Jahren macht und Fragen viel besser beantworten kann als ich. Wollen wir uns zu dritt kurz in einem Call zusammensetzen? Wann würde es dir passen?'],
+  ['Bestellung','','Super, ich freu mich! Ich schick dir gleich den Link. Und ich nehm dich direkt in unsere Gruppe auf, damit du nicht allein startest. Sag mir gern Bescheid, sobald du bestellt hast.'],
+  ['Partnerin startet','','Wie schön, willkommen! Lass uns diese Woche kurz telefonieren, dann gehen wir die ersten Schritte gemeinsam durch. Wann hast du 30 Minuten?'],
+  ['Wenn die Antwort Nein ist','Freundlich bleiben, die Tür bleibt offen.','Danke dir für die ehrliche Antwort, das finde ich total okay! Ich folge dir trotzdem gern weiter, deine Beiträge zu [Thema] mag ich echt.']
+ ]}
+];
+const CPH=['Erstnachricht','Im Gespräch','Angebot platziert','Follow-up','Kundin','Partnerin','Kein Interesse'];
+
+/* scorecard */
+const fmtDate=d=>d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
+function renderScore(){
+ const D=day();
+ document.getElementById('datelabel').textContent=(iso(cur)===todayIso?'Heute, ':'')+fmtDate(cur);
+ document.getElementById('kpis').innerHTML=KPIS.map(x=>{const v=D[x.k]||0,g=goal(x.k),p=Math.min(100,g?v/g*100:0);
+  return `<div class="kpi"><div><div class="kname">${x.l}</div><div class="khint">${x.h}</div></div>
+  <div class="kctl"><button data-k="${x.k}" data-d="-1" aria-label="${x.l} minus eins">−</button><span class="kval">${v}<small> / ${g}</small></span><button class="plus" data-k="${x.k}" data-d="1" aria-label="${x.l} plus eins">+</button></div>
+  <div class="bar ${v>=g?'done':''}"><i style="width:${p}%"></i></div></div>`}).join('');
+ const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+ const v=k=>D[k]||0;
+ document.getElementById('rates').innerHTML=[
+  [pct(v('rep'),v('dm')),'Antwortquote'],
+  [pct(v('off'),v('rep')),'Antworten zu Angeboten'],
+  [pct(v('win'),v('off')),'Angebote zu Abschlüssen']
+ ].map(r=>`<div class="rate"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(cur);d.setDate(d.getDate()-i);days.push(d)}
+ const vals=days.map(d=>(S.days[iso(d)]||{}).dm||0),mx=Math.max(goal('dm'),...vals,1);
+ document.getElementById('week').innerHTML=days.map((d,i)=>`<div class="${i===6?'today':''}" title="${vals[i]} Erstnachrichten"><span>${vals[i]||''}</span><i style="height:${vals[i]/mx*60}px"></i><span>${d.toLocaleDateString('de-DE',{weekday:'short'}).slice(0,2)}</span></div>`).join('');
+ const ck=S.checks[iso(cur)]||[];
+ document.getElementById('check').innerHTML=CHECK.map((c,i)=>`<li class="${ck.includes(i)?'ok':''}"><input type="checkbox" id="ck${i}" data-i="${i}" ${ck.includes(i)?'checked':''}><label for="ck${i}" class="t">${c[0]} <em>${c[1]}</em></label><div class="d">${c[2]}</div></li>`).join('');
+}
+document.getElementById('goals').innerHTML=KPIS.map(x=>`<label title="${x.l}">${x.l.split(' ')[0]} <input type="number" min="0" inputmode="numeric" id="g-${x.k}" data-g="${x.k}" value="${goal(x.k)}"></label>`).join('');
+document.getElementById('kpis').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const D=day();D[b.dataset.k]=Math.max(0,(D[b.dataset.k]||0)+ +b.dataset.d);save();renderScore()});
+document.getElementById('goals').addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;const n=parseInt(e.target.value,10);if(n>=0){S.goals[k]=n;save();renderScore()}});
+document.getElementById('check').addEventListener('change',e=>{const i=+e.target.dataset.i,k=iso(cur);let a=S.checks[k]||[];a=e.target.checked?[...a,i]:a.filter(x=>x!==i);S.checks[k]=a;save();renderScore()});
+document.getElementById('prev').onclick=()=>{cur.setDate(cur.getDate()-1);renderScore()};
+document.getElementById('next').onclick=()=>{cur.setDate(cur.getDate()+1);renderScore()};
+const rw=document.getElementById('resetwrap');
+rw.addEventListener('click',e=>{
+ if(e.target.id==='reset'){rw.innerHTML='<span class="confirm">Zähler und Häkchen für diesen Tag löschen? <button class="btn" id="rs-yes" style="min-height:36px;padding:6px 12px">Ja</button><button class="btn" id="rs-no" style="min-height:36px;padding:6px 12px">Nein</button></span>'}
+ else if(e.target.id==='rs-yes'){delete S.days[iso(cur)];delete S.checks[iso(cur)];save();renderScore();rw.innerHTML='<button class="btn" id="reset" style="min-height:36px;padding:6px 12px">Tag zurücksetzen</button>'}
+ else if(e.target.id==='rs-no'){rw.innerHTML='<button class="btn" id="reset" style="min-height:36px;padding:6px 12px">Tag zurücksetzen</button>'}
+});
+
+/* scripts */
+let active='erst';
+const nameIn=document.getElementById('pname');
+const fill=(t,html)=>{const n=nameIn.value.trim();let s=html?esc(t):t;
+ s=s.replace(/\{name\}/g,n?(html?esc(n):n):(html?'<mark>Name</mark>':'Name'));
+ if(html)s=s.replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');return s};
+function renderPhase(){
+ document.getElementById('tabs').innerHTML=PHASES.map(p=>`<button class="tab" role="tab" aria-selected="${p.id===active}" data-p="${p.id}">${p.l}</button>`).join('');
+ const P=PHASES.find(p=>p.id===active);
+ document.getElementById('phase').innerHTML=`<div class="goal">${esc(P.goal)}</div><div class="cards">${P.s.map((s,i)=>`<article class="card"><div><h3>${esc(s[0])}</h3>${s[1]?`<div class="when">${esc(s[1])}</div>`:''}</div><div class="msg">${fill(s[2],true)}</div><button class="btn copy" data-i="${i}">Text kopieren</button></article>`).join('')}</div>`;
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;active=b.dataset.p;renderPhase();try{history.replaceState(null,'','#'+active)}catch(err){}});
+nameIn.addEventListener('input',renderPhase);
+document.getElementById('phase').addEventListener('click',async e=>{
+ const b=e.target.closest('.copy');if(!b)return;
+ const t=fill(PHASES.find(p=>p.id===active).s[+b.dataset.i][2],false);
+ let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(err){
+  try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}
+ b.textContent=ok?'Kopiert ✓':'Bitte Text markieren';b.classList.toggle('ok',ok);
+ setTimeout(()=>{b.textContent='Text kopieren';b.classList.remove('ok')},1600);
+});
+const h=location.hash.slice(1);if(PHASES.some(p=>p.id===h))active=h;
+
+/* contacts */
+let filter='offen';
+document.getElementById('c-phase').innerHTML=CPH.map(p=>`<option>${p}</option>`).join('');
+const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+document.getElementById('c-date').value=plusDays(2);
+if(!S.contacts.length&&!S.seeded){S.contacts=[{id:1,h:'@beispiel.kontakt',n:'Beispiel, kannst du löschen. Mama von 2, müde nachmittags',p:'Im Gespräch',d:todayIso}];S.seeded=true;save()}
+function renderContacts(){
+ const open=c=>!['Kundin','Partnerin','Kein Interesse'].includes(c.p);
+ const F={offen:open,'fällig':c=>open(c)&&c.d&&c.d<=todayIso,alle:()=>true};
+ const cnt=k=>S.contacts.filter(F[k]).length;
+ document.getElementById('filters').innerHTML=Object.keys(F).map(k=>`<button class="tab" aria-selected="${k===filter}" data-f="${k}">${k[0].toUpperCase()+k.slice(1)} (${cnt(k)})</button>`).join('');
+ const list=S.contacts.filter(F[filter]).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);
+ document.getElementById('clist').innerHTML=list.length?list.map(c=>{const due=open(c)&&c.d&&c.d<=todayIso;
+  return `<div class="crow ${due?'due':''}"><div><div class="h">${esc(c.h)}</div>${c.n?`<div class="n">${esc(c.n)}</div>`:''}${due?`<div class="flag">${c.d<todayIso?'überfällig':'heute dran'}</div>`:''}</div>
+  <select data-id="${c.id}" data-f="p" aria-label="Phase">${CPH.map(p=>`<option ${p===c.p?'selected':''}>${p}</option>`).join('')}</select>
+  <input type="date" data-id="${c.id}" data-f="d" value="${esc(c.d||'')}" aria-label="Nächster Kontakt">
+  <button class="del" data-del="${c.id}" aria-label="Kontakt löschen">×</button></div>`}).join('')
+  :`<div class="empty">${filter==='fällig'?'Heute ist niemand fällig. Zeit für neue Erstnachrichten.':'Noch keine Kontakte. Trag oben die Person ein, die du gerade angeschrieben hast.'}</div>`;
+}
+document.getElementById('addform').addEventListener('submit',e=>{e.preventDefault();
+ const h=document.getElementById('c-handle').value.trim();if(!h)return;
+ S.contacts.push({id:Date.now(),h:h.startsWith('@')?h:'@'+h,n:document.getElementById('c-note').value.trim(),p:document.getElementById('c-phase').value,d:document.getElementById('c-date').value});
+ save();e.target.reset();document.getElementById('c-date').value=plusDays(2);renderContacts();document.getElementById('c-handle').focus()});
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderContacts()}});
+document.getElementById('clist').addEventListener('change',e=>{const id=+e.target.dataset.id,c=S.contacts.find(x=>x.id===id);if(!c)return;c[e.target.dataset.f]=e.target.value;
+ if(e.target.dataset.f==='p'){const next={'Erstnachricht':2,'Im Gespräch':2,'Angebot platziert':2,'Follow-up':7};if(next[c.p])c.d=plusDays(next[c.p])}
+ save();renderContacts()});
+document.getElementById('clist').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;const row=e.target.closest('.crow');
+ if(row.dataset.confirm){S.contacts=S.contacts.filter(x=>x.id!==+id);save();renderContacts()}else{row.dataset.confirm=1;e.target.textContent='Löschen?';e.target.style.fontSize='14px';e.target.style.color='var(--coral)'}});
+
+renderScore();renderPhase();renderContacts();
+}
+</script>
+</body>
+</html>
