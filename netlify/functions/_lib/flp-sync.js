@@ -59,13 +59,25 @@ function iso(y, mo, d) {
   return Number.isNaN(Date.parse(out + 'T00:00:00Z')) ? null : out;
 }
 
+// Voller Name in FLP360, wo im Dashboard nur der Vorname steht (Schreibweise wie im Export).
+// Schlüssel: Benutzername bzw. Name der Leaderin in Kleinbuchstaben.
+const FLP_NAMES = {
+  laura: 'Laura Rissi',
+  sarah: 'Sarah Blenke',
+  kathrin: 'Kathrin Samonig',
+  alicia: 'Alicia Bretschneider',
+  sandra: 'Sandra Riedeser', // in FLP360 mit einem s
+  sandy: 'Sandra Özkaya',
+};
+
 // Leaderin im Export finden: zuerst über die FBO-ID, sonst über alle Namensteile
 function findLeader(partners, leader) {
   if (leader.flp_id) {
     const i = partners.findIndex((p) => p.id && String(p.id) === String(leader.flp_id));
     if (i >= 0) return { index: i };
   }
-  const words = norm(leader.name).split(' ').filter(Boolean);
+  const full = FLP_NAMES[norm(leader.username)] || FLP_NAMES[norm(leader.name)];
+  const words = norm(full || leader.name).split(' ').filter(Boolean);
   if (!words.length) return { error: 'kein Name' };
   const hits = partners
     .map((p, i) => ({ p, i }))
