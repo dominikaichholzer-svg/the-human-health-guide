@@ -116,6 +116,12 @@ function parseExport(buffer) {
   });
   if (!personalCols.length) throw new Error('Im Export fehlen die Spalten "PERSONAL CC - Monat".');
   personalCols.sort((a, b) => (a.key < b.key ? 1 : -1)); // neuester Monat zuerst
+  // "TOTAL CC - OCT - 2026" (Gesamt-CC mit Team), falls der Export sie hat
+  const totalCols = [];
+  header.forEach((h, i) => {
+    const m = h.match(/^TOTAL CCS? - ([A-Z]{3}) - (\d{4})$/);
+    if (m && MONTHS[m[1]]) totalCols.push({ i, key: `${m[2]}-${String(MONTHS[m[1]]).padStart(2, '0')}` });
+  });
   const ytd = {};
   header.forEach((h, i) => {
     const m = h.match(/^TOTAL ACTIVE CC YTD - (\d{4})$/);
@@ -133,6 +139,8 @@ function parseExport(buffer) {
     if (!name) continue;
     const cc = {};
     for (const { i, key } of personalCols) cc[key] = num(row[i]);
+    const total = {};
+    for (const { i, key } of totalCols) total[key] = num(row[i]);
     const ytdCc = {};
     for (const [year, i] of Object.entries(ytd)) ytdCc[year] = num(row[i]);
     partners.push({
@@ -143,6 +151,7 @@ function parseExport(buffer) {
       land: iCountry >= 0 ? String(row[iCountry] || '') : null,
       sponsor_datum: iSponsor >= 0 ? String(row[iSponsor] || '') : null,
       cc,
+      ...(totalCols.length ? { total } : {}),
       ytd: ytdCc,
     });
   }
