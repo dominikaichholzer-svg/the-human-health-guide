@@ -130,6 +130,8 @@
   .login{max-width:400px;margin:8vh auto 0}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--raised-2);border:1px solid var(--hair);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;z-index:60}
   .toast.show{opacity:1}
+  .toast:not(.show){pointer-events:none}
+  .toast .undo{margin-left:10px;background:var(--gold);color:var(--on-gold);border:0;border-radius:7px;padding:5px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
   .copybox{display:flex;gap:8px;margin-top:10px}
   .copybox input{flex:1;background:var(--raised-2);border:1px solid var(--hair);border-radius:8px;padding:8px;font-size:12px;font-family:var(--mono)}
 
@@ -170,7 +172,17 @@
   const fmtLong = (d) => d ? d.slice(8,10) + '.' + d.slice(5,7) + '.' + d.slice(0,4) : '';
   const dueClass = (it) => (!it.end_date || it.status === 'erledigt') ? '' : it.end_date < today ? 'over' : it.end_date <= addDays(today, 7) ? 'soon' : '';
 
-  function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+  // toast('Text') oder toast('Text', undoFn): mit undoFn erscheint 8 Sekunden lang ein Rückgängig-Knopf
+  function toast(msg, undo){
+    const t = $('toast');
+    t.innerHTML = esc(msg) + (undo ? ' <button class="undo" type="button">Rückgängig</button>' : '');
+    if (undo) t.querySelector('.undo').onclick = async () => {
+      t.classList.remove('show');
+      try { await undo(); toast('Rückgängig gemacht'); } catch(e){ toast(e.message); }
+    };
+    t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), undo ? 8000 : 2200);
+  }
 
   async function api(body){
     const res = await fetch(API, body ? { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify(body) } : { credentials:'same-origin', cache:'no-store' });
@@ -389,12 +401,16 @@
     $('fstatus').onchange = (e) => { S.f.status = e.target.value; render(); };
     $('farea').onchange = (e) => { S.f.area = e.target.value; render(); };
     $('app').querySelectorAll('[data-toggle]').forEach((el) => el.onclick = async () => {
-      const t = find(el.dataset.toggle);
-      try { await save({ ...t, status: t.status === 'erledigt' ? 'offen' : 'erledigt' }); } catch(e){ toast(e.message); }
+      const t = find(el.dataset.toggle), before = { ...t };
+      const nowDone = t.status !== 'erledigt';
+      try {
+        await save({ ...t, status: nowDone ? 'erledigt' : 'offen' }, true);
+        toast(nowDone ? '„' + t.title + '“ erledigt' : 'Wieder offen', () => save(before, true));
+      } catch(e){ toast(e.message); }
     });
     $('app').querySelectorAll('[data-row] select').forEach((el) => el.onchange = async () => {
-      const t = find(el.closest('[data-row]').dataset.row);
-      try { await save({ ...t, [el.dataset.field]: el.value || null }); } catch(e){ toast(e.message); }
+      const t = find(el.closest('[data-row]').dataset.row), before = { ...t };
+      try { await save({ ...t, [el.dataset.field]: el.value || null }, true); toast('Gespeichert', () => save(before, true)); } catch(e){ toast(e.message); }
     });
     const inv = $('invite');
     if (inv) inv.onclick = async () => {
