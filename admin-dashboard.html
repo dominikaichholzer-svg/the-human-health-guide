@@ -304,6 +304,16 @@
       <a href="/jahresplanung" class="chip chip-green" style="text-decoration:none;white-space:nowrap;">Öffnen →</a>
     </section>
 
+    <section class="card" id="flpCard">
+      <h2 class="card-title">FLP360-Zahlen aktualisieren</h2>
+      <p class="card-sub">Einmal am Tag: In FLP360 unter Downline die Excel-Datei herunterladen („0 CC ausblenden“ aus) und hier hochladen. Danach stehen bei allen Leaderinnen persönliche CC, Global gesamt CC und das ganze Team mit CC, Rang und Startdatum automatisch drin. Geht auch per Telegram an JARVIS.</p>
+      <p class="card-sub" id="flpLast" style="margin:6px 0;"></p>
+      <input type="file" id="flpFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <button type="button" class="btn" id="flpBtn" style="padding:10px; font-size:13.5px;">Export hochladen</button>
+      <p class="card-sub" id="flpStatus" style="margin-top:6px;"></p>
+      <div id="flpReport" style="font-size:12.5px; margin-top:6px;"></div>
+    </section>
+
     <section class="card" id="dryAlert" hidden style="border-color: var(--error);">
       <h2 class="card-title">⚠️ Brauchen deine Aufmerksamkeit</h2>
       <p class="card-sub" style="margin-bottom:8px;">Diese Leaderinnen haben 2 Wochen lang nichts eingetragen: keine Wochenzahlen, keinen Tagesabschluss und keine Monatsplanung. Ein kurzer, persönlicher Anruf oder eine Sprachnachricht hilft meistens mehr als eine Erinnerung.</p>
@@ -896,6 +906,47 @@
     if(await r2Post({ manual: { partner_slug: document.getElementById('r2MPartner').value, name } })){ document.getElementById('r2MName').value = ''; document.getElementById('r200LeadsBox').open = true; }
   });
 
+  // ---------- FLP360-Import ----------
+  function flpReportHtml(r){
+    if(!r || !r.leaders) return '';
+    const ok = r.leaders.filter(l => l.ok), bad = r.leaders.filter(l => !l.ok);
+    const fmt = (n) => Number(n || 0).toLocaleString('de-AT', { maximumFractionDigits: 3 });
+    let h = ok.map(l => `<div>✓ <b>${esc(l.name)}</b>: ${fmt(l.personal)} CC persönlich · ${fmt(l.global)} CC global · ${l.team} im Team${l.created ? ` (${l.created} neu)` : ''}</div>`).join('');
+    if(bad.length) h += `<div style="color:var(--error); margin-top:4px;">Nicht gefunden: ${bad.map(l => esc(l.name) + ' (' + esc(l.reason) + ')').join(', ')}</div>`;
+    return h;
+  }
+  async function loadFlp(){
+    try {
+      const res = await fetch('/.netlify/functions/admin-flp-import' + (adminKey ? '?key=' + encodeURIComponent(adminKey) : ''), { credentials: 'same-origin' });
+      const d = await res.json().catch(() => ({}));
+      const last = d.last;
+      document.getElementById('flpLast').textContent = last
+        ? 'Letzter Import: ' + new Date(last.created_at).toLocaleString('de-AT', { dateStyle:'medium', timeStyle:'short' })
+        : 'Noch kein Import.';
+      if(last && last.sync_report) document.getElementById('flpReport').innerHTML = flpReportHtml(last.sync_report);
+    } catch(e){}
+  }
+  document.getElementById('flpBtn').addEventListener('click', () => document.getElementById('flpFile').click());
+  document.getElementById('flpFile').addEventListener('change', async (ev) => {
+    const file = ev.target.files[0];
+    ev.target.value = '';
+    if(!file) return;
+    const st = document.getElementById('flpStatus');
+    st.style.color = '';
+    st.textContent = 'Wird eingelesen …';
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      let bin = '';
+      for(let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+      const res = await fetch('/.netlify/functions/admin-flp-import', { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ key: adminKey, file_name: file.name, file_base64: btoa(bin) }) });
+      const d = await res.json().catch(() => ({}));
+      if(!res.ok){ st.style.color = 'var(--error)'; st.textContent = d.error || 'Import fehlgeschlagen.'; return; }
+      st.textContent = `Fertig: ${d.partners} Partner eingelesen.`;
+      document.getElementById('flpReport').innerHTML = flpReportHtml(d.report);
+      loadFlp();
+    } catch(e){ st.style.color = 'var(--error)'; st.textContent = 'Import fehlgeschlagen.'; }
+  });
+
   async function loadIncAdmin(){
     try {
       const res = await fetch('/.netlify/functions/admin-incentives' + (adminKey ? '?key=' + encodeURIComponent(adminKey) : ''), { credentials: 'same-origin' });
@@ -1465,6 +1516,7 @@
       loadChallengeAdmin();
       loadPinsAdmin();
       loadIncAdmin();
+      loadFlp();
       loadR200();
       loadRankings();
       loadMsTest();
