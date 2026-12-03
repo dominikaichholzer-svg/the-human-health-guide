@@ -299,32 +299,6 @@
   </section>
 
   <div id="mainContent" hidden>
-    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-      <div><span class="mv-title">Jahresplanung 2027</span><p class="card-sub" style="margin:4px 0 0;">Mit Chris: was ansteht, was fehlt, Jahreskalender.</p></div>
-      <a href="/jahresplanung" class="chip chip-green" style="text-decoration:none;white-space:nowrap;">Öffnen →</a>
-    </section>
-
-    <section class="card" id="flpCard">
-      <h2 class="card-title">FLP360-Zahlen aktualisieren</h2>
-      <p class="card-sub">Einmal am Tag: In FLP360 unter Downline die Excel-Datei herunterladen („0 CC ausblenden“ aus) und hier hochladen. Danach stehen bei allen Leaderinnen persönliche CC, Global gesamt CC und das ganze Team mit CC, Rang und Startdatum automatisch drin. Geht auch per Telegram an JARVIS.</p>
-      <p class="card-sub" id="flpLast" style="margin:6px 0;"></p>
-      <input type="file" id="flpFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
-      <button type="button" class="btn" id="flpBtn" style="padding:10px; font-size:13.5px;">Export hochladen</button>
-      <div class="inc-form" style="margin-top:10px;">
-        <label for="flpUrl">Oder den Link aus der FLP360-Mail „Dein FLP360-Bericht ist bereit“ einfügen</label>
-        <input id="flpUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://clicks.foreverliving.com/…">
-        <button type="button" class="btn" id="flpUrlBtn" style="padding:10px; font-size:13.5px; margin-top:4px;">Link importieren</button>
-      </div>
-      <p class="card-sub" id="flpStatus" style="margin-top:6px;"></p>
-      <div id="flpReport" style="font-size:12.5px; margin-top:6px;"></div>
-    </section>
-
-    <section class="card" id="dryAlert" hidden style="border-color: var(--error);">
-      <h2 class="card-title">⚠️ Brauchen deine Aufmerksamkeit</h2>
-      <p class="card-sub" style="margin-bottom:8px;">Diese Leaderinnen haben 2 Wochen lang nichts eingetragen: keine Wochenzahlen, keinen Tagesabschluss und keine Monatsplanung. Ein kurzer, persönlicher Anruf oder eine Sprachnachricht hilft meistens mehr als eine Erinnerung.</p>
-      <div id="dryAlertList"></div>
-    </section>
-
     <section class="card" id="r200Card" hidden>
       <div class="mv-head" style="margin-bottom:6px;"><span class="mv-title">Road to 200</span><span class="chip chip-green">C9 · Start 30.01.</span></div>
       <div id="r200Top"></div>
@@ -384,6 +358,33 @@
       <div class="detail-bar"><button type="button" id="detailClose">← Alle Leaderinnen</button><span class="chip chip-green" id="detailName"></span></div>
       <div class="leader-grid single" id="leaderGrid"></div>
     </div>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div><span class="mv-title">Jahresplanung 2027</span><p class="card-sub" style="margin:4px 0 0;">Mit Chris: was ansteht, was fehlt, Jahreskalender.</p></div>
+      <a href="/jahresplanung" class="chip chip-green" style="text-decoration:none;white-space:nowrap;">Öffnen →</a>
+    </section>
+
+    <section class="card" id="flpCard">
+      <h2 class="card-title">FLP360-Zahlen aktualisieren</h2>
+      <p class="card-sub">Einmal am Tag: In FLP360 unter Downline die Excel-Datei herunterladen („0 CC ausblenden“ aus) und hier hochladen. Danach stehen bei allen Leaderinnen persönliche CC, Global gesamt CC und das ganze Team mit CC, Rang und Startdatum automatisch drin. Geht auch per Telegram an JARVIS.</p>
+      <p class="card-sub" id="flpLast" style="margin:6px 0;"></p>
+      <input type="file" id="flpFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <button type="button" class="btn" id="flpBtn" style="padding:10px; font-size:13.5px;">Export hochladen</button>
+      <div class="inc-form" style="margin-top:10px;">
+        <label for="flpUrl">Oder den Link aus der FLP360-Mail „Dein FLP360-Bericht ist bereit“ einfügen</label>
+        <input id="flpUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://clicks.foreverliving.com/…">
+        <button type="button" class="btn" id="flpUrlBtn" style="padding:10px; font-size:13.5px; margin-top:4px;">Link importieren</button>
+      </div>
+      <p class="card-sub" id="flpStatus" style="margin-top:6px;"></p>
+      <div id="flpReport" style="font-size:12.5px; margin-top:6px;"></div>
+    </section>
+
+    <section class="card" id="dryAlert" hidden style="border-color: var(--error);">
+      <h2 class="card-title">⚠️ Brauchen deine Aufmerksamkeit</h2>
+      <p class="card-sub" style="margin-bottom:8px;">Diese Leaderinnen haben 2 Wochen lang nichts eingetragen: keine Wochenzahlen, keinen Tagesabschluss und keine Monatsplanung. Ein kurzer, persönlicher Anruf oder eine Sprachnachricht hilft meistens mehr als eine Erinnerung.</p>
+      <div id="dryAlertList"></div>
+    </section>
+
 
     <section class="card" id="rankingsCard" hidden>
       <div class="mv-head" style="margin-bottom:6px;"><span class="mv-title">Master Leaderboard</span><span class="chip chip-red">Nur Admin</span></div>
