@@ -310,6 +310,11 @@
       <p class="card-sub" id="flpLast" style="margin:6px 0;"></p>
       <input type="file" id="flpFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
       <button type="button" class="btn" id="flpBtn" style="padding:10px; font-size:13.5px;">Export hochladen</button>
+      <div class="inc-form" style="margin-top:10px;">
+        <label for="flpUrl">Oder den Link aus der FLP360-Mail „Dein FLP360-Bericht ist bereit“ einfügen</label>
+        <input id="flpUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://clicks.foreverliving.com/…">
+        <button type="button" class="btn" id="flpUrlBtn" style="padding:10px; font-size:13.5px; margin-top:4px;">Link importieren</button>
+      </div>
       <p class="card-sub" id="flpStatus" style="margin-top:6px;"></p>
       <div id="flpReport" style="font-size:12.5px; margin-top:6px;"></div>
     </section>
@@ -927,6 +932,25 @@
     } catch(e){}
   }
   document.getElementById('flpBtn').addEventListener('click', () => document.getElementById('flpFile').click());
+  document.getElementById('flpUrlBtn').addEventListener('click', async () => {
+    const url = document.getElementById('flpUrl').value.trim();
+    const st = document.getElementById('flpStatus');
+    st.style.color = '';
+    if(!/^https:\/\//i.test(url)){ st.style.color = 'var(--error)'; st.textContent = 'Bitte den Link aus der FLP360-Mail einfügen.'; return; }
+    const btn = document.getElementById('flpUrlBtn');
+    btn.disabled = true;
+    st.textContent = 'Wird geladen und eingelesen …';
+    try {
+      const res = await fetch('/.netlify/functions/admin-flp-import', { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ key: adminKey, url }) });
+      const d = await res.json().catch(() => ({}));
+      if(!res.ok){ st.style.color = 'var(--error)'; st.textContent = d.error || 'Import fehlgeschlagen.'; return; }
+      document.getElementById('flpUrl').value = '';
+      st.textContent = `Fertig: ${d.partners} Partner eingelesen.`;
+      document.getElementById('flpReport').innerHTML = flpReportHtml(d.report);
+      loadFlp();
+    } catch(e){ st.style.color = 'var(--error)'; st.textContent = 'Import fehlgeschlagen.'; }
+    finally { btn.disabled = false; }
+  });
   document.getElementById('flpFile').addEventListener('change', async (ev) => {
     const file = ev.target.files[0];
     ev.target.value = '';
