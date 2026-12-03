@@ -299,32 +299,6 @@
   </section>
 
   <div id="mainContent" hidden>
-    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-      <div><span class="mv-title">Jahresplanung 2027</span><p class="card-sub" style="margin:4px 0 0;">Mit Chris: was ansteht, was fehlt, Jahreskalender.</p></div>
-      <a href="/jahresplanung" class="chip chip-green" style="text-decoration:none;white-space:nowrap;">Öffnen →</a>
-    </section>
-
-    <section class="card" id="flpCard">
-      <h2 class="card-title">FLP360-Zahlen aktualisieren</h2>
-      <p class="card-sub">Einmal am Tag: In FLP360 unter Downline die Excel-Datei herunterladen („0 CC ausblenden“ aus) und hier hochladen. Danach stehen bei allen Leaderinnen persönliche CC, Global gesamt CC und das ganze Team mit CC, Rang und Startdatum automatisch drin. Geht auch per Telegram an JARVIS.</p>
-      <p class="card-sub" id="flpLast" style="margin:6px 0;"></p>
-      <input type="file" id="flpFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
-      <button type="button" class="btn" id="flpBtn" style="padding:10px; font-size:13.5px;">Export hochladen</button>
-      <div class="inc-form" style="margin-top:10px;">
-        <label for="flpUrl">Oder den Link aus der FLP360-Mail „Dein FLP360-Bericht ist bereit“ einfügen</label>
-        <input id="flpUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://clicks.foreverliving.com/…">
-        <button type="button" class="btn" id="flpUrlBtn" style="padding:10px; font-size:13.5px; margin-top:4px;">Link importieren</button>
-      </div>
-      <p class="card-sub" id="flpStatus" style="margin-top:6px;"></p>
-      <div id="flpReport" style="font-size:12.5px; margin-top:6px;"></div>
-    </section>
-
-    <section class="card" id="dryAlert" hidden style="border-color: var(--error);">
-      <h2 class="card-title">⚠️ Brauchen deine Aufmerksamkeit</h2>
-      <p class="card-sub" style="margin-bottom:8px;">Diese Leaderinnen haben 2 Wochen lang nichts eingetragen: keine Wochenzahlen, keinen Tagesabschluss und keine Monatsplanung. Ein kurzer, persönlicher Anruf oder eine Sprachnachricht hilft meistens mehr als eine Erinnerung.</p>
-      <div id="dryAlertList"></div>
-    </section>
-
     <section class="card" id="r200Card" hidden>
       <div class="mv-head" style="margin-bottom:6px;"><span class="mv-title">Road to 200</span><span class="chip chip-green">C9 · Start 30.01.</span></div>
       <div id="r200Top"></div>
@@ -384,6 +358,33 @@
       <div class="detail-bar"><button type="button" id="detailClose">← Alle Leaderinnen</button><span class="chip chip-green" id="detailName"></span></div>
       <div class="leader-grid single" id="leaderGrid"></div>
     </div>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div><span class="mv-title">Jahresplanung 2027</span><p class="card-sub" style="margin:4px 0 0;">Mit Chris: was ansteht, was fehlt, Jahreskalender.</p></div>
+      <a href="/jahresplanung" class="chip chip-green" style="text-decoration:none;white-space:nowrap;">Öffnen →</a>
+    </section>
+
+    <section class="card" id="flpCard">
+      <h2 class="card-title">FLP360-Zahlen aktualisieren</h2>
+      <p class="card-sub">Einmal am Tag: In FLP360 unter Downline die Excel-Datei herunterladen („0 CC ausblenden“ aus) und hier hochladen. Danach stehen bei allen Leaderinnen persönliche CC, Global gesamt CC und das ganze Team mit CC, Rang und Startdatum automatisch drin. Geht auch per Telegram an JARVIS.</p>
+      <p class="card-sub" id="flpLast" style="margin:6px 0;"></p>
+      <input type="file" id="flpFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <button type="button" class="btn" id="flpBtn" style="padding:10px; font-size:13.5px;">Export hochladen</button>
+      <div class="inc-form" style="margin-top:10px;">
+        <label for="flpUrl">Oder den Link aus der FLP360-Mail „Dein FLP360-Bericht ist bereit“ einfügen</label>
+        <input id="flpUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://clicks.foreverliving.com/…">
+        <button type="button" class="btn" id="flpUrlBtn" style="padding:10px; font-size:13.5px; margin-top:4px;">Link importieren</button>
+      </div>
+      <p class="card-sub" id="flpStatus" style="margin-top:6px;"></p>
+      <div id="flpReport" style="font-size:12.5px; margin-top:6px;"></div>
+    </section>
+
+    <section class="card" id="dryAlert" hidden style="border-color: var(--error);">
+      <h2 class="card-title">⚠️ Brauchen deine Aufmerksamkeit</h2>
+      <p class="card-sub" style="margin-bottom:8px;">Diese Leaderinnen haben 2 Wochen lang nichts eingetragen: keine Wochenzahlen, keinen Tagesabschluss und keine Monatsplanung. Ein kurzer, persönlicher Anruf oder eine Sprachnachricht hilft meistens mehr als eine Erinnerung.</p>
+      <div id="dryAlertList"></div>
+    </section>
+
 
     <section class="card" id="rankingsCard" hidden>
       <div class="mv-head" style="margin-bottom:6px;"><span class="mv-title">Master Leaderboard</span><span class="chip chip-red">Nur Admin</span></div>
@@ -550,6 +551,12 @@
       .join('');
   }
 
+  function flpStandHtml(s){
+    if(!s) return '';
+    const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('de-AT', { maximumFractionDigits: 3 });
+    const when = s.at ? new Date(s.at).toLocaleString('de-AT', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+    return `<p class="lmeta">FLP360${s.monthLabel ? ' ' + esc(s.monthLabel) : ''}: <b>${fmt(s.personal)}</b> CC persönlich · <b>${fmt(s.global)}</b> CC global · <b>${s.team == null ? '–' : s.team}</b> im Team${when ? ` <span style="opacity:.7">(Stand ${when})</span>` : ''}</p>`;
+  }
   function leaderCardHtml(l){
     const p = l.progress;
     let barPct = 0, barLabel = '';
@@ -580,6 +587,7 @@
           <div class="pfoot"><span></span><button type="button" data-hold="${l.id}" data-on="${l.onHold ? '0' : '1'}">${l.onHold ? 'Pause beenden' : 'Pausieren'}</button></div></div>
         <div class="progress-track"><div class="progress-fill" style="width:${barPct}%"></div></div>
         <p class="lmeta">${barLabel}</p>
+        ${flpStandHtml(l.flpStand)}
         <p class="lmeta">Letzter Eintrag: ${l.lastSubmitted || '–'}</p>
         ${flagHtml}
         ${(l.signals || []).map(x => `<div class="sig">⚠️ ${esc(x.text)}</div>`).join('')}
@@ -1446,9 +1454,12 @@
     const plan = (l.monthlyPlans || []).find(p => String(p.target_month).slice(0, 7) === mk);
     const monthWeeks = (l.recentWeeks || []).filter(w => String(w.week_start).slice(0, 7) === mk && w.cc_stand != null);
     const ccVals = monthWeeks.map(w => Number(w.cc_stand));
-    const cc = ccVals.length ? Math.max(...ccVals) : 0;
+    let cc = ccVals.length ? Math.max(...ccVals) : 0;
     const lastWeek = monthWeeks.map(w => String(w.week_start)).sort().pop() || null;
-    const base = { cc, hasCc: ccVals.length > 0, lastWeek, monthKey: mk };
+    // Täglicher FLP360-Import zählt vor den Wocheneinträgen
+    const fs = l.flpStand && l.flpStand.month === mk && l.flpStand.personal != null ? l.flpStand : null;
+    if(fs) cc = Number(fs.personal);
+    const base = { cc, hasCc: ccVals.length > 0 || !!fs, lastWeek, monthKey: mk, flpAt: fs ? fs.at : null };
     if(!plan || !(Number(plan.plan_cc) > 0)) return { ...base, none: true };
     const planCc = Number(plan.plan_cc);
     const now = new Date();
@@ -1478,7 +1489,7 @@
     const MONTHS_DE = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
     const ccNow = `<div class="mv-cc"><div class="mv-cc-l">Aktueller CC-Stand · ${MONTHS_DE[Number(g.monthKey.slice(5, 7)) - 1]}</div>
       <div class="mv-cc-n">${g.hasCc ? n(g.cc) : '–'} <small>CC</small></div>
-      <div class="mv-cc-d">${g.hasCc ? 'laut Wocheneintrag, Woche ab ' + g.lastWeek.split('-').reverse().join('.') : 'diesen Monat noch kein Eintrag'}</div></div>`;
+      <div class="mv-cc-d">${g.flpAt ? 'laut FLP360, Stand ' + new Date(g.flpAt).toLocaleString('de-AT', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) + ' Uhr' : g.hasCc ? 'laut Wocheneintrag, Woche ab ' + g.lastWeek.split('-').reverse().join('.') : 'diesen Monat noch kein Eintrag'}</div></div>`;
     const goal = g.none
       ? `<div class="mv-goal"><div class="lbl"><span>Monatsziel</span><b style="color:var(--amber)">keine Planung</b></div></div>`
       : `<div class="mv-goal"><div class="lbl"><span>Monatsziel ${n(g.planCc)} CC</span><b>${g.pct} %</b></div><div class="mv-bar ${g.behind ? 'behind' : ''}"><span style="width:${Math.min(100, g.pct)}%"></span></div></div>`;

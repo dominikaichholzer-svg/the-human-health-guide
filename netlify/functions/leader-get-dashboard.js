@@ -17,6 +17,7 @@ const { leaderPlans } = require('./_lib/devplan');
 const { currentInsight } = require('./_lib/insights');
 const { leaderIncentives } = require('./_lib/incentive');
 const { ensureCoaching, listCoachings } = require('./_lib/weekly-coaching');
+const { latestStand } = require('./_lib/flp-sync');
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'GET') {
@@ -139,7 +140,10 @@ exports.handler = async function (event) {
       const mk = today.slice(0, 7);
       const monthWeeks = (weeklyEntries || []).filter((w) => String(w.week_start).slice(0, 7) === mk);
       const ccVals = monthWeeks.map((w) => w.cc_stand).filter((v) => v != null).map(Number);
-      const ccSoFar = ccVals.length ? Math.max(...ccVals) : null;
+      let ccSoFar = ccVals.length ? Math.max(...ccVals) : null;
+      // Täglicher FLP360-Import zählt vor den Wocheneinträgen (Monatsanfang ohne Wocheneintrag)
+      const flpRow = (rankActuals || []).find((r) => String(r.month).slice(0, 7) === mk && r.flp_synced_at && r.personal_cc != null);
+      if (flpRow) ccSoFar = Number(flpRow.personal_cc);
       let monthDays = [];
       try {
         monthDays = (await pgrest('daily_reflections', { query: `leader_id=eq.${leader.id}&entry_date=gte.${mk}-01&select=kontakte_heute` })) || [];
@@ -200,10 +204,14 @@ exports.handler = async function (event) {
       insight = i && i.status === 'neu' ? i : null;
     } catch (e) { insight = null; }
 
+    // FLP360-Stand aus dem letzten täglichen Import
+    const flpStand = await latestStand().then((f) => f(leader)).catch(() => null);
+
     return {
       statusCode: 200,
       body: JSON.stringify({
         name: leader.name,
+        flpStand,
         cockpit,
         medals,
         incentives,

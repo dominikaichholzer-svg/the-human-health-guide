@@ -262,7 +262,7 @@ async function syncAll(parsed, exportId) {
       const t = await writeTeam(leader.id, plan, now);
       const cur = parsed.months[0];
       report.leaders.push({
-        name: leader.name, ok: true, flpName: plan.flpName, team: plan.members.length, ...t,
+        id: leader.id, name: leader.name, ok: true, flpName: plan.flpName, team: plan.members.length, ...t,
         personal: plan.personal[cur], global: plan.global[cur],
       });
     } catch (e) {
@@ -276,6 +276,27 @@ async function syncAll(parsed, exportId) {
   return report;
 }
 
+// Letzter FLP360-Stand je Leaderin für die Dashboards (aus dem Bericht des
+// letzten Imports). Gibt eine Funktion zurück: stand(leader) -> {...} | null
+const MONTHS_DE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+async function latestStand() {
+  let row = null;
+  try {
+    const rows = await pgrest('flp_exports', { query: 'order=id.desc&limit=1&select=created_at,months,sync_report' });
+    row = rows && rows[0];
+  } catch (e) { row = null; }
+  const rep = row && row.sync_report;
+  if (!rep || !Array.isArray(rep.leaders)) return () => null;
+  const month = (rep.months && rep.months[0]) || (row.months && row.months[0]) || null;
+  const monthLabel = month ? MONTHS_DE[Number(month.slice(5, 7)) - 1] + ' ' + month.slice(0, 4) : null;
+  const at = rep.at || row.created_at;
+  return (leader) => {
+    const e = rep.leaders.find((l) => l.ok && (l.id === leader.id || (l.id == null && norm(l.name) === norm(leader.name))));
+    if (!e) return null;
+    return { at, month, monthLabel, personal: e.personal ?? null, global: e.global ?? null, team: e.team ?? null };
+  };
+}
+
 // Kurztext für Telegram und Admin
 function reportText(report) {
   const ok = report.leaders.filter((l) => l.ok);
@@ -286,4 +307,4 @@ function reportText(report) {
   return lines.join('\n');
 }
 
-module.exports = { rankFromTitle, parseDate, findLeader, downline, globalCc, planLeader, syncAll, reportText };
+module.exports = { rankFromTitle, parseDate, findLeader, downline, globalCc, planLeader, syncAll, reportText, latestStand };
