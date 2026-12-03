@@ -17,6 +17,7 @@ const { leaderPlans } = require('./_lib/devplan');
 const { currentInsight } = require('./_lib/insights');
 const { leaderIncentives } = require('./_lib/incentive');
 const { ensureCoaching, listCoachings } = require('./_lib/weekly-coaching');
+const { latestStand } = require('./_lib/flp-sync');
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'GET') {
@@ -200,10 +201,14 @@ exports.handler = async function (event) {
       insight = i && i.status === 'neu' ? i : null;
     } catch (e) { insight = null; }
 
+    // FLP360-Stand aus dem letzten täglichen Import
+    const flpStand = await latestStand().then((f) => f(leader)).catch(() => null);
+
     return {
       statusCode: 200,
       body: JSON.stringify({
         name: leader.name,
+        flpStand,
         cockpit,
         medals,
         incentives,

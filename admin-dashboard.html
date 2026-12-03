@@ -550,6 +550,12 @@
       .join('');
   }
 
+  function flpStandHtml(s){
+    if(!s) return '';
+    const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('de-AT', { maximumFractionDigits: 3 });
+    const when = s.at ? new Date(s.at).toLocaleString('de-AT', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+    return `<p class="lmeta">FLP360${s.monthLabel ? ' ' + esc(s.monthLabel) : ''}: <b>${fmt(s.personal)}</b> CC persönlich · <b>${fmt(s.global)}</b> CC global · <b>${s.team == null ? '–' : s.team}</b> im Team${when ? ` <span style="opacity:.7">(Stand ${when})</span>` : ''}</p>`;
+  }
   function leaderCardHtml(l){
     const p = l.progress;
     let barPct = 0, barLabel = '';
@@ -580,6 +586,7 @@
           <div class="pfoot"><span></span><button type="button" data-hold="${l.id}" data-on="${l.onHold ? '0' : '1'}">${l.onHold ? 'Pause beenden' : 'Pausieren'}</button></div></div>
         <div class="progress-track"><div class="progress-fill" style="width:${barPct}%"></div></div>
         <p class="lmeta">${barLabel}</p>
+        ${flpStandHtml(l.flpStand)}
         <p class="lmeta">Letzter Eintrag: ${l.lastSubmitted || '–'}</p>
         ${flagHtml}
         ${(l.signals || []).map(x => `<div class="sig">⚠️ ${esc(x.text)}</div>`).join('')}

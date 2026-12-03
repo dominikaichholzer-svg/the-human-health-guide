@@ -17,6 +17,7 @@ const { leaderPlans } = require('./_lib/devplan');
 const { latestInsights } = require('./_lib/insights');
 const { computeProgress, viennaTodayStr } = require('./_lib/ranks');
 const { planWindow } = require('./_lib/plan');
+const { latestStand } = require('./_lib/flp-sync');
 
 function nextMonthStart(todayStr) {
   const [y, m] = todayStr.split('-').map(Number);
@@ -103,6 +104,8 @@ exports.handler = async function (event) {
     const currentMonthStart = today.slice(0, 7) + '-01';
     const nextMonthStartStr = nextMonthStart(today);
 
+    const flpStandOf = await latestStand().catch(() => () => null);
+
     const leaderSummaries = [];
     for (const leader of leaders) {
       const weeklyEntries = await pgrest('weekly_entries', {
@@ -153,6 +156,7 @@ exports.handler = async function (event) {
         id: leader.id,
         name: leader.name,
         currentRank: leader.current_rank,
+        flpStand: flpStandOf(leader),
         specializedProducts: leader.specialized_products || '',
         intake,
         progress,
