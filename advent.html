@@ -118,6 +118,8 @@
   .hero{ position:relative; height:230px; overflow:hidden; border-radius:22px 22px 0 0; background:#0F3129; }
   .hero img{ width:100%; height:100%; object-fit:cover; display:block; }
   .hero.tall{ height:330px; }
+  .flyer{ display:block; margin:16px 0 0; border-radius:16px; overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,.3); }
+  .flyer img{ display:block; width:100%; height:auto; }
   .hero.full{ height:auto; } .hero.full img{ height:auto; }
   .pview{ margin:0 0 22px; } .pview .pimg{ border-radius:16px; overflow:hidden; background:#0F3129; } .pview .pimg img{ width:100%; height:auto; display:block; }
   .pview .pimg.contain img{ background:#fff; padding:14px; max-height:420px; object-fit:contain; }
@@ -429,8 +431,10 @@
     { t:'foto', title:'Dein gemütlichster Moment', body:`<p>Heute zeigst du {name} dein schönstes Winter-Ritual: die Tasse Tee am Fenster, die Kuscheldecke, der Spaziergang im Schnee.</p><div class="chance">🎟️ Foto an {name} schicken = <b>1 Los mehr</b><span>Das erhöht deine Gewinnchance auf Geschenkboxen und Städtetrip!</span></div>` },
     { t:'tipp', img:'set8', title:'Geschenke, die wirklich ankommen', body:`<p>Die schönsten Geschenke sind die, die man selbst benutzt: Lippenpflege, eine gute Handcreme, eine Seife, die nach Urlaub riecht.</p><ul><li>Für die Kollegin: Aloe Lips mit einer kleinen Karte</li><li>Für die Mama: ein Pflegeset für die Hände</li><li>Für den Partner: etwas für nach dem Rasieren</li></ul><p>{name} stellt dir gern ein Set zusammen.</p>` },
     { t:'geschenk', icon:'🏋️', title:'Dein erstes Training gratis', body:`<p>Bewegung, die Spaß macht und in der Gruppe einfach leichter fällt: <b>Nico</b> bietet Gruppen-Fitness an, und mit diesem Türchen ist <b>dein erstes Training gratis</b>.</p><p>Egal ob du lange keinen Sport gemacht hast oder schon fit bist: Nico holt dich da ab, wo du stehst.</p>`,
-      giftNote:'Schick {name} kurz eine Nachricht, dann bekommst du alle Infos zu Nicos Training und deinem Gratis-Termin.',
-      gratis:'Hallo {name}, ich hab Türchen 9 geöffnet und hätte gern mein Gratis-Training bei Nico!' },
+      giftNote:'Melde dich direkt bei Nico per WhatsApp oder Anruf, oder schick {name} kurz eine Nachricht. So bekommst du deinen Gratis-Termin.',
+      gratis:'Hallo {name}, ich hab Türchen 9 geöffnet und hätte gern mein Gratis-Training bei Nico!',
+      flyer:{ src:'/img/advent/nico-outdoor-training.jpg', alt:'Flyer Outdoor-Training Wolfurt: Dienstag und Donnerstag 18 Uhr, Freitag 13:30 Uhr, Kreuzstraße 4' },
+      contact:{ name:'Nico', phone:'+436766357957', wa:'Hallo Nico, ich hab dein Outdoor-Training im Adventskalender (Türchen 9) gesehen und möchte gern mein erstes Training gratis ausprobieren!' } },
     { t:'rabatt', prod:'lotion', title:'Dein Wohlfühl-Abend', body:`<p>Heute gönnst du dir zehn Minuten Wärme: ein Vollbad, eine lange warme Dusche oder ein Fußbad, ganz wie du magst.</p><p>Dann kommt der wichtigste Schritt: <b>eincremen, solange die Haut noch warm ist.</b> Dann zieht die Pflege am besten ein. Danach Kuschelsocken an und ab aufs Sofa.</p>`,
       tease:'<b>Übermorgen ist Halbzeit</b>, und da gibt es wieder ein Geschenk von {name} 🎁' },
     { t:'typ', title:'Dein Winter-Haut-Check',
@@ -655,6 +659,7 @@
       html += fill(d.body || '');
       if(d.gift === 'haut') html += `<div id="hautBox"></div>`;
       if(d.tool) html += `<div class="tool">${d.tool}</div>`;
+      if(d.flyer) html += `<a class="flyer" href="${d.flyer.src}" target="_blank" rel="noopener"><img src="${d.flyer.src}" alt="${esc(d.flyer.alt)}" loading="lazy"></a><p class="note" style="text-align:center; margin-top:6px;">🔍 Flyer antippen zum Vergrößern</p>`;
       if(d.gift === 'gutschein') html += voucherHtml() + fill(d.after || '');
       if(d.clip && d.clip.full) html += clipHtml(d.clip);
       if(d.c9) html += c9Html();
@@ -666,7 +671,12 @@
     if(d.gift === 'nikolaus'){
       acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich hätte gern die Nikolaus-Überraschung aus Türchen 6! Meine Adresse:\n`)}">🎅 Adresse an ${esc(partner.name)} schicken</a>`);
     }
-    if(d.gratis) acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(d.gratis.replace(/\{name\}/g, partner.name))}">🎁 Gratis-Training bei ${esc(partner.name)} anfragen</a>`);
+    if(d.contact){
+      const c = d.contact, num = c.phone.replace(/[^\d]/g, '');
+      acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(c.wa)}">💬 Direkt bei ${esc(c.name)} melden (WhatsApp)</a>`);
+      acts.push(`<a class="btn ghost" data-track="geschenk" data-day="${day}" href="tel:${esc(c.phone)}">📞 ${esc(c.name)} anrufen</a>`);
+    }
+    if(d.gratis) acts.push(`<a class="btn ghost" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(d.gratis.replace(/\{name\}/g, partner.name))}">🎁 Gratis-Training bei ${esc(partner.name)} anfragen</a>`);
     if(d.gift === 'halbzeit'){
       acts.push(shopBtn(day, true));
       acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich hab heute über deinen Shop bestellt und hätte gern meinen gratis Aloe Lips aus Türchen 12.`)}">💬 Bestellt? Kurz ${esc(partner.name)} Bescheid geben</a>`);
