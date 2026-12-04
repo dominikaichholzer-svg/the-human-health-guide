@@ -447,7 +447,7 @@
     { t:'special', gift:'haut', title:'Halbzeit-Geschenk: passend zu deiner Haut', body:`<p>Zwölf Türchen geschafft! Dein Geschenk zur Halbzeit kommt <b>per Post zu dir nach Hause</b>: eine kleine Pflege-Überraschung, ausgesucht passend zu deinem Haut-Check aus Türchen 11. Gratis, ohne Kauf.</p>`,
       giftNote:'Solange der Vorrat reicht. {name} nutzt deine Adresse nur für diese Überraschung.',
       tease:'Das größte Geschenk kommt zum Schluss: <b>Türchen 24</b> 🎁' },
-    { t:'foto', title:'Zeig {name} deinen Weihnachtsbaum', body:`<p>Ob prachtvoll geschmückt, minimalistisch oder noch im Netz vor der Tür: {name} will ihn sehen!</p><div class="chance">🎟️ Foto an {name} schicken = <b>1 Los mehr</b><span>Das erhöht deine Gewinnchance auf Geschenkboxen und Städtetrip!</span></div>` },
+    { t:'foto', title:'Zeig {name} deinen Weihnachtsbaum', body:`<p>Ob prachtvoll geschmückt, minimalistisch oder noch im Netz vor der Tür: {name} will ihn sehen!</p><div class="chance">🎄 Foto nur vom Christbaum = <b>1 Los</b><br>🤳 Selfie mit Christbaum und einem Forever-Produkt in der Hand = <b>2 Lose</b><span>Das erhöht deine Gewinnchance auf Geschenkboxen und Städtetrip!</span></div>`, foto2:true },
     { t:'rezept', prod:'ultra', title:'Protein-Kekse mit Zimt', body:`<p>Weihnachtskekse ohne Zucker und Butter, dafür mit Eiweiß. Saftig, schnell gemacht und mit etwa <b>90 kcal pro Keks</b>.</p>
       <div class="recipe"><h4>Zutaten für ca. 12 Kekse</h4><ul>
         <li>100 g zarte Haferflocken</li><li>50 g Forever Ultra Vanille</li><li>1 reife Banane</li><li>1 Ei</li><li>2 EL Mandelmus</li><li>1 TL Zimt und 1 Prise Lebkuchengewürz</li><li>1 TL Backpulver</li><li>30 g Zartbitterschokolade, gehackt (oder Cranberries)</li></ul>
@@ -466,9 +466,9 @@
       clip:{ n:2, src:'/img/advent/c9-teaser-2.mp4', poster:'/img/advent/c9-teaser-2.jpg', text:'Und danach? Müde auf der Couch. Und ein Gedanke, der bleibt … Weiter geht es in Türchen 19.' } },
     { t:'rabatt', prod:'fusion', title:'Bereite deinen Bauch auf die Feiertage vor', body:`<p>Kekse, Raclette, Festessen: An den Feiertagen hat dein Bauch viel zu tun. Und ausgerechnet dann kommen Gemüse und Vollkorn oft zu kurz.</p><p>Die Deutsche Gesellschaft für Ernährung empfiehlt <b>mindestens 30 g Ballaststoffe am Tag</b>. Die meisten schaffen das nicht. Forever Fiber Fusion ist eine einfache Ergänzung: ein Stick ins Glas, umrühren, fertig.</p>
       <ul class="kit"><li><b>Vor dem Festessen:</b> ein großes Glas Wasser mit Fiber Fusion</li><li><b>Beim Essen:</b> mit Gemüse oder Salat anfangen</li><li><b>Danach:</b> 10 Minuten an die frische Luft</li></ul>` },
-    { t:'raten', prod:'propolis', title:'Errate das Produkt', body:`<p>Drei Hinweise, ein Produkt. Wie schnell kommst du drauf?</p>`,
+    { t:'raten', prod:'propolis', title:'Errate das Produkt', body:`<p>Drei Hinweise, drei Antworten, ein Produkt. Wie schnell kommst du drauf?</p><p>Wählst du richtig, bekommst du das <b>Lösungswort</b>. Schick es an {name}, <b>das ist ein Los im Gewinnspiel</b>.</p>`,
       hints:['🐝 Ein Teil von mir stammt aus dem Bienenstock.','🧴 Ich wohne in einer Tube mit Waben-Muster.','🌼 Neben Aloe Vera steckt auch Kamille in mir.'],
-      opts:['Aloe Body Lotion','Aloe Propolis Creme','Aloe Liquid Soap'], right:1,
+      opts:['Aloe Body Lotion','Aloe Propolis Creme','Aloe Liquid Soap'], right:1, word:'HONIGBIENE',
       clip:{ n:3, src:'/img/advent/c9-teaser-3.mp4', poster:'/img/advent/c9-teaser-3.jpg', text:'Sie greift zum Handy. Was hat sie vor? Weiter geht es in Türchen 21.' } },
     { t:'rabatt', prod:'logic', title:'Deine 3-Schritte-Routine fürs Gesicht', body:`<p>Kälte draußen, Heizungsluft drinnen und dazu Weihnachtsstress: Die Gesichtshaut hat im Dezember einiges auszuhalten.</p><p>Das <b>Logic Set</b> macht Pflege ganz einfach: reinigen, ausgleichen, pflegen. Drei Schritte, zwei Minuten, morgens und abends. Für dich oder als Geschenk, das garantiert benutzt wird.</p>`,
       tease:'Noch <b>4 Mal schlafen</b> bis Türchen 24, dem größten Geschenk 🎁 Und denk an deine Lose: Einsendeschluss fürs Gewinnspiel ist der 24.12.' },
@@ -677,7 +677,8 @@
     if(d.hunt23) acts.push(`<a class="btn wa" data-track="quiz" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, die Uhrzeit auf dem Handy im Film ist: `)}">🔎 Uhrzeit an ${esc(partner.name)} schicken (1 Los)</a>`);
     const items = d.items || (d.img && PRODUCTS[d.img] && PRODUCTS[d.img].items);
     if(items) acts.push(`<button class="btn ghost" type="button" data-info="${items.join(',')}" data-back="${day}">ℹ️ Infos zu den Produkten ansehen</button>`);
-    if(d.t === 'foto') acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Foto zu Türchen ${day} für das Gewinnspiel:`)}">📸 Foto an ${esc(partner.name)} schicken</a>`);
+    if(d.t === 'foto' && d.foto2) acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Selfie mit Christbaum und Forever-Produkt zu Türchen ${day} für das Gewinnspiel (2 Lose):`)}">🤳 Selfie mit Produkt schicken (2 Lose)</a>`);
+    if(d.t === 'foto') acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Foto zu Türchen ${day} für das Gewinnspiel:`)}">${d.foto2 ? '🎄 Foto vom Christbaum schicken (1 Los)' : `📸 Foto an ${esc(partner.name)} schicken`}</a>`);
     if(d.t === 'wunsch') acts.push(`<a class="btn wa" data-track="wunsch" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, mein Wunsch für 2027 (Türchen ${day}): `)}">✨ Wunsch an ${esc(partner.name)} schicken</a>`);
     if(d.ask) acts.push(`<a class="btn wa" data-track="beratung" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ${d.ask}`)}">💬 Frage an ${esc(partner.name)} stellen</a>`);
     if(d.survey && slug && d.t !== 'quiz') acts.push(`<a class="btn${d.t === 'rabatt' ? ' ghost' : ''}" data-track="umfrage" data-day="${day}" href="/neujahr/${esc(slug)}" target="_blank" rel="noopener">✨ Zur Neujahrs-Umfrage</a>`);
@@ -822,13 +823,21 @@
     });
     $('ratOpts').addEventListener('click', e => {
       const b = e.target.closest('[data-opt]');
-      if(!b || $('ratOpts').dataset.done) return;
-      $('ratOpts').dataset.done = '1';
+      if(!b || $('ratOpts').dataset.done || b.classList.contains('wrong')) return;
       const pick = Number(b.dataset.opt);
+      if(pick !== d.right){
+        b.classList.add('wrong');
+        $('ratAfter').innerHTML = `<p style="margin-top:12px;"><b>Knapp daneben!</b> Lies dir die Hinweise noch einmal durch und versuch es nochmal.</p>`;
+        $('hints').querySelectorAll('li').forEach(li => li.hidden = false); $('nextHint').hidden = true;
+        return;
+      }
+      $('ratOpts').dataset.done = '1';
+      b.classList.add('right');
       $('hints').querySelectorAll('li').forEach(li => li.hidden = false); $('nextHint').hidden = true;
-      $('ratOpts').querySelectorAll('button').forEach((x, i) => { if(i === d.right) x.classList.add('right'); else if(i === pick) x.classList.add('wrong'); });
-      $('ratAfter').innerHTML = `<p style="margin-top:12px;">${pick === d.right ? '<b>Richtig!</b>' : '<b>Knapp daneben!</b>'} Gesucht war die <b>${esc(P.name)}</b>. Schick deine Antwort an ${esc(partner.name)}: <b>Das ist ein Los</b>, egal ob richtig oder falsch.</p>
-        <div class="actions"><a class="btn wa" data-track="quiz" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, meine Antwort beim Rätsel in Türchen 19: ${d.opts[pick]} 🎟️`)}">🎟️ Antwort an ${esc(partner.name)} schicken (1 Los)</a></div>
+      $('ratAfter').innerHTML = `<p style="margin-top:12px;"><b>Richtig!</b> Gesucht war die <b>${esc(P.name)}</b>.</p>
+        <div class="scratch" style="height:110px;"><div class="sw"><small>Dein Lösungswort</small><b>${esc(d.word)}</b></div></div>
+        <p style="margin-top:10px;">Schick das Lösungswort jetzt an ${esc(partner.name)}, dann bist du mit einem Los dabei.</p>
+        <div class="actions"><a class="btn wa" data-track="quiz" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, mein Lösungswort aus dem Rätsel (Türchen 19): ${d.word} 🎟️`)}">🎟️ Lösungswort an ${esc(partner.name)} schicken (1 Los)</a></div>
         <div class="hero full" style="border-radius:16px; margin-top:16px;"><img src="${P.img}" alt="${esc(P.name)}"></div>${prodHtml(P)}${dealHtml()}<div class="actions">${shopBtn(day, true)}</div>`;
     });
   }
@@ -897,16 +906,16 @@
     $('modal').classList.add('open'); document.body.style.overflow = 'hidden';
   }
   $('howBtn').addEventListener('click', () => showSheet(`<h2>So kommst du in den Lostopf</h2>
-    <ol class="how"><li><b>Rubbel-Los und Rätsel:</b> In Türchen 3 rubbelst du dein Glückswort frei, in Türchen 19 errätst du ein Produkt. Beides schickst du an ${esc(partner.name)}.</li>
-    <li><b>Fotos:</b> In den Türchen 7 und 13 schickst du ein Foto an ${esc(partner.name)}.</li>
+    <ol class="how"><li><b>Rubbel-Los und Rätsel:</b> In Türchen 3 rubbelst du dein Glückswort frei, in Türchen 19 errätst du aus 3 Antworten ein Produkt und bekommst dafür ein Lösungswort. Glückswort und Lösungswort schickst du an ${esc(partner.name)}.</li>
+    <li><b>Fotos:</b> In den Türchen 7 und 13 schickst du ein Foto an ${esc(partner.name)}. In Türchen 13 zählt ein Selfie mit Christbaum und einem Forever-Produkt in der Hand doppelt (2 Lose).</li>
     <li><b>Wunsch:</b> In Türchen 22 schickst du deinen Wunsch für 2027.</li>
     <li><b>Detektiv-Aufgabe:</b> Die Uhrzeit auf dem Handy im Film (Türchen 15 bis 23) schickst du an ${esc(partner.name)}.</li></ol>
-    <p>Jede Einsendung ist ein Los, also bis zu 6 Lose. Richtig oder falsch ist beim Rätsel egal. Mitmachen bis 24.12.</p>
+    <p>Jede Einsendung ist ein Los, das Christbaum-Selfie mit Produkt zählt doppelt. So kommst du auf bis zu 7 Lose. Beim Rätsel bekommst du das Lösungswort, sobald du richtig getippt hast. Mitmachen bis 24.12.</p>
     <p><b>Geschenkboxen:</b> Am 27.12. lost ${esc(partner.name)} mehrere Geschenkboxen unter allen Losen aus.</p>
     <p><b>Hauptpreis Städtetrip:</b> Wer bei ${esc(partner.name)} die meisten Lose hat, kommt ins Finale. Unter allen Finalistinnen und Finalisten aus allen Adventskalendern wird ein 2-tägiger Städtetrip für 2 Personen verlost. Teilnahme kostenlos und ohne Kauf.</p>`));
   $('termsBtn').addEventListener('click', () => showSheet(`<h2>Teilnahmebedingungen</h2>
     <p><b>Veranstaltet</b> wird die Verlosung der Geschenkboxen von der Person, die dir diesen Kalender geschickt hat (${esc(partner.name)}), der Hauptpreis vom Coach Oaki Team, jeweils als unabhängige Forever-Partnerinnen und -Partner. Das Gewinnspiel steht in keiner Verbindung zu Meta, WhatsApp oder Forever Living Products.</p>
-    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jede Rätsel-Antwort (Türchen 19), jedes eigene Foto (Türchen 7, 13), den Wunsch für 2027 (Türchen 22) und die Uhrzeit aus dem Film (Türchen 15 bis 23), höchstens 6 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr.</p>
+    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jedes Lösungswort aus dem Rätsel (Türchen 19), jedes eigene Foto (Türchen 7, 13; ein Selfie mit Christbaum und einem Forever-Produkt in der Hand in Türchen 13 zählt als 2 Lose), den Wunsch für 2027 (Türchen 22) und die Uhrzeit aus dem Film (Türchen 15 bis 23), höchstens 7 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr.</p>
     <p><b>Geschenkboxen:</b> Die Auslosung findet am 27.12.${YEAR} unter allen Losen bei ${esc(partner.name)} statt. Zu gewinnen sind ${esc(PRIZE)} von ${esc(partner.name)}.</p>
     <p><b>Hauptpreis:</b> Ein 2-tägiger Städtetrip für 2 Personen. Jede Partnerin, die einen Adventskalender verschickt hat, benennt die Person mit den meisten Losen bei ihr für das Finale (bei Gleichstand entscheidet das Los). Unter allen Finalistinnen und Finalisten lost das Coach Oaki Team bis 31.12.${YEAR} den Städtetrip aus. Reiseziel und Termin werden mit der Gewinnerin oder dem Gewinner abgestimmt.</p>
     <p><b>Benachrichtigung:</b> Gewinnerinnen und Gewinner werden per WhatsApp benachrichtigt. Eine Barauszahlung ist nicht möglich.</p>
