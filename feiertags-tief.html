@@ -94,9 +94,21 @@
   .vid{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
   .vid .frame{ position:relative; aspect-ratio:9/14; background:linear-gradient(165deg, var(--night2), var(--night)); display:flex; align-items:center; justify-content:center; }
   .vid video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
-  .vid .ph{ text-align:center; color:var(--snow); }
-  .vid .ph .ini{ width:64px; height:64px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font:700 26px var(--serif); color:var(--gold); }
-  .vid .ph small{ font-size:12px; color:rgba(247,242,231,.7); }
+  /* Deckblatt: für alle 4 Videos gleich, verschwindet beim Antippen */
+  .vid .cover{ position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:18px 12px; text-align:center; color:var(--snow); border:0; font:inherit; cursor:default;
+    background: radial-gradient(260px 200px at 80% -10%, rgba(217,174,92,.30), transparent 70%),
+                linear-gradient(165deg, var(--night2), var(--night) 80%); }
+  .vid button.cover{ cursor:pointer; }
+  .vid .cover::before, .vid .cover::after{ content:""; position:absolute; left:14px; right:14px; height:1px; background:rgba(217,174,92,.35); }
+  .vid .cover::before{ top:14px; } .vid .cover::after{ bottom:14px; }
+  .vid .cover .ey{ font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+  .vid .cover .ini{ width:64px; height:64px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font:500 28px var(--serif); color:var(--gold); }
+  .vid .cover .nm{ font:500 22px/1.15 var(--serif); }
+  .vid .cover .rl{ font-size:12.5px; line-height:1.35; color:rgba(247,242,231,.75); max-width:16ch; }
+  .vid .cover .play{ margin-top:14px; display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--night); background:var(--gold); border-radius:999px; padding:7px 14px 7px 11px; }
+  .vid .cover .play::before{ content:""; border-left:9px solid var(--night); border-top:6px solid transparent; border-bottom:6px solid transparent; }
+  .vid .cover .soon{ margin-top:14px; font-size:12px; color:rgba(247,242,231,.65); border:1px solid rgba(247,242,231,.25); border-radius:999px; padding:5px 12px; }
+  .vid.playing .cover{ display:none; }
   .vid .meta{ padding:12px 14px 14px; }
   .vid .meta b{ display:block; font-size:16px; }
   .vid .meta span{ font-size:13px; color:var(--muted); line-height:1.35; display:block; }
@@ -352,10 +364,16 @@
 
   if(WEBINAR_TIME){ $('dateTime').textContent = 'online · ' + WEBINAR_TIME; $('mTime').textContent = WEBINAR_TIME; }
 
+  const coverInner = (v) => `<span class="ey">Webinar 28.12.</span><span class="ini">${esc(v.name[0])}</span><span class="nm">${esc(v.name)}</span><span class="rl">${esc(v.role)}</span>`;
   $('videos').innerHTML = VIDEOS.map(v => `<div class="vid"><div class="frame">${v.src
-    ? `<video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.src)}"></video>`
-    : `<div class="ph"><div class="ini">${esc(v.name[0])}</div><small>Video folgt</small></div>`}</div>
+    ? `<video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.src)}"></video>
+       <button type="button" class="cover" aria-label="Video von ${esc(v.name)} abspielen">${coverInner(v)}<span class="play">Video ansehen</span></button>`
+    : `<div class="cover">${coverInner(v)}<span class="soon">Video folgt</span></div>`}</div>
     <div class="meta"><b>${esc(v.name)}</b><span>${esc(v.role)}</span></div></div>`).join('');
+  document.querySelectorAll('#videos button.cover').forEach(btn => btn.addEventListener('click', () => {
+    const box = btn.closest('.vid'); const video = box.querySelector('video');
+    box.classList.add('playing'); video.play().catch(() => {});
+  }));
 
   function waLink(text){
     const num = partner && partner.whatsapp ? String(partner.whatsapp).replace(/[^\d]/g, '') : '';
