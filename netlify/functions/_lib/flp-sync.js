@@ -45,7 +45,7 @@ function parseDate(raw) {
   if (!s) return null;
   let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (m) return iso(m[1], m[2], m[3]);
-  m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+  m = s.match(/^(\d{1,2})[.-](\d{1,2})[.-](\d{4})/); // 15.10.2026 oder 15-10-2026 (FLP360)
   if (m) return iso(m[3], m[2], m[1]);
   m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (m) return Number(m[1]) > 12 ? iso(m[3], m[2], m[1]) : iso(m[3], m[1], m[2]);
