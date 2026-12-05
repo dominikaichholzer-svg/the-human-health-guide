@@ -220,6 +220,7 @@
     </div>
     <div class="btns">
       <button class="btn" type="button" id="openInfo">Kostenlos zum Webinar</button>
+      <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener" hidden>Zum Webinar anmelden</a>
       <a class="btn ghost" href="#c9">Was ist das C9?</a>
       <a class="btn ghost" id="heroShop" href="#" target="_blank" rel="noopener" hidden>🛍️ Gleich bestellen (−15 %)</a>
     </div>
@@ -408,6 +409,7 @@
       }
     }
     if(webinarWa){
+      const hw = $('heroWa'); hw.href = webinarWa; hw.textContent = `Zum Webinar anmelden · WhatsApp an ${partner.name}`; hw.hidden = false; $('openInfo').hidden = true;
       const bw = $('bandWa'); bw.href = webinarWa; bw.textContent = `Zum Webinar anmelden · WhatsApp an ${partner.name}`; bw.hidden = false; $('openInfo2').hidden = true;
       $('mHow').innerHTML = `So bist du dabei: Tipp auf den Button und schick <b>„DABEI“</b> an ${esc(partner.name)}. Du bekommst dann den Zugangslink.`;
       $('mCta').innerHTML = `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Ich bin dabei · WhatsApp an ${esc(partner.name)}</a>`;
