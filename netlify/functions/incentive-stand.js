@@ -1,8 +1,8 @@
 // netlify/functions/incentive-stand.js
 //
-// GET ?p=<slug>  ->  Stand einer Partnerin für das Athen Incentive und das
+// POST { p: <slug>, code }  ->  Stand einer Partnerin für das Athen Incentive und das
 // Business Start Incentive, berechnet aus dem neuesten FLP360-Export.
-// Öffentlich (ohne Login), aber nur für die Slugs aus _lib/incentive-people.js.
+// Nur mit dem persönlichen Zugangscode (Hash in _lib/incentive-people.js).
 // Kontaktdaten stehen nie im Export (flp.js filtert sie).
 //
 // Gezählt wird wie bei den Leaderinnen (_lib/incentive.js), nur mit den Daten
@@ -14,6 +14,7 @@
 //   persönliche CC       = eigene + FPC-CC (wie "Total aktive CC" in FLP360), gilt
 //                          für sie selbst (aktiv, combo) und für jede Partnerin im Team
 
+const crypto = require('crypto');
 const { pgrest } = require('./_lib/supabase');
 const { json } = require('./_lib/auth');
 const { viennaTodayStr } = require('./_lib/ranks');
@@ -61,10 +62,22 @@ function personData(partners, index, monthList) {
   };
 }
 
+function codeOk(person, code) {
+  if (!person || !person.code_sha256 || !code) return false;
+  const norm = String(code).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-');
+  const a = Buffer.from(crypto.createHash('sha256').update(norm).digest('hex'));
+  const b = Buffer.from(String(person.code_sha256).toLowerCase());
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 exports.handler = async function (event) {
-  const slug = String((event.queryStringParameters || {}).p || '').toLowerCase().trim();
+  if (event.httpMethod !== 'POST') return json(405, { error: 'Method Not Allowed' });
+  let body;
+  try { body = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { error: 'Ungültige Anfrage' }); }
+  const slug = String(body.p || '').toLowerCase().trim();
   const person = Object.prototype.hasOwnProperty.call(PEOPLE, slug) ? PEOPLE[slug] : null;
   if (!person) return json(404, { error: 'Diese Seite gibt es nicht.' });
+  if (!codeOk(person, body.code)) return json(401, { error: 'Der Zugangscode stimmt nicht.' });
 
   try {
     const rows = (await pgrest('flp_exports', { query: 'order=id.desc&limit=1&select=created_at,months,partners' })) || [];
