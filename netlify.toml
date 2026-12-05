@@ -107,7 +107,12 @@
   to = "/advent.html"
   status = 200
 
-# Mini-Dashboard Incentive-Stand für Partnerinnen (/stand/<slug>, Liste in _lib/incentive-people.js)
+# Mini-Dashboard Incentive-Stand für Partnerinnen (/stand, Login mit Name + Passwort; Liste in _lib/incentive-people.js)
+[[redirects]]
+  from = "/stand"
+  to = "/incentive-stand.html"
+  status = 200
+
 [[redirects]]
   from = "/stand/*"
   to = "/incentive-stand.html"
