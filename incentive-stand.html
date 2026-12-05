@@ -66,6 +66,12 @@
   .inc-more{ margin-top:10px; font-size:12.5px; color:var(--ink-muted); }
   .inc-more summary{ cursor:pointer; color:var(--gold); }
   .inc-more p{ margin:8px 0 0; line-height:1.5; }
+  .sub-row{ font-size:12px; color:var(--ink-muted); margin-top:10px; }
+  .tm{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid var(--hairline); font-size:13.5px; line-height:1.4; }
+  .tm:first-of-type{ border-top:none; }
+  .tm small{ color:var(--ink-muted); font-size:12px; }
+  .tm-cc{ text-align:right; font-size:12px; color:var(--ink-muted); white-space:nowrap; }
+  .tm-cc b{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .foot{ text-align:center; font-size:12px; color:var(--ink-muted); line-height:1.6; margin-top:8px; }
   .msg{ text-align:center; color:var(--ink-muted); font-size:14px; padding:40px 0; }
 </style>
@@ -147,7 +153,7 @@
     h += `<div class="inc-missing ${ms.cls}">${ms.text}</div>`;
     h += `<details class="inc-more"><summary>Belohnung und so wird gezählt</summary>
       ${lv.reward ? `<p><b>Belohnung:</b> ${esc(lv.reward)}</p>` : ''}
-      <p><b>Neugeschäft-CC</b> sind die CC von Partnerinnen in deinem Team, die ab ${dLong(inc.start)} gestartet sind. <b>Aktiv</b> heißt: deine persönlichen CC im Monat. VIP-Kundinnen zählen nicht als Partnerinnen.</p>
+      <p><b>Neugeschäft-CC</b> sind die CC von Partnerinnen in deinem Team, die ab ${dLong(inc.start)} gestartet sind. <b>Aktiv</b> heißt: deine CC gesamt im Monat (du + Team ohne Manager-Teams), davon mindestens 1 CC persönlich. VIP-Kundinnen zählen nicht als Partnerinnen.</p>
       <p>Neu dabei in diesem Zeitraum: <b>${lv.newMembers}</b> ${lv.newMembers === 1 ? 'Partnerin' : 'Partnerinnen'}.</p></details>`;
     return h;
   }
@@ -157,13 +163,17 @@
     const asOf = new Date(d.asOf).toLocaleDateString('de-AT', { weekday:'long', day:'numeric', month:'long' });
     const months = d.ownCc.slice(0, 4).reverse();
     const cur = d.ownCc[0] ? d.ownCc[0].month : '';
+    const totals = (d.totalCc || d.ownCc).slice(0, 4).reverse();
     let h = `<h1>Hallo <em>${esc(d.firstName)}</em>,</h1>
       <p class="lede">hier siehst du jeden Tag, wo du bei deinen Incentives stehst. Stand: ${esc(asOf)}.</p>
-      <section class="card"><div class="label">Deine persönlichen CC</div><div class="cc-row">
-      ${months.map(m => `<div class="cc-m ${m.month === cur ? 'now' : ''} ${m.cc >= 4 ? 'ok' : ''}"><b>${cc(m.cc)}</b><span>${mName(m.month)}</span></div>`).join('')}
-      </div></section>`;
+      <section class="card"><div class="label">Deine CC gesamt (du + Team)</div><div class="cc-row">
+      ${totals.map(m => `<div class="cc-m ${m.month === cur ? 'now' : ''} ${m.cc >= 4 ? 'ok' : ''}"><b>${cc(m.cc)}</b><span>${mName(m.month)}</span></div>`).join('')}
+      </div><div class="sub-row">Davon persönlich: ${months.map(m => `${mName(m.month)} ${cc(m.cc)}`).join(' · ')}</div></section>`;
     if(!d.incentives.length) h += `<section class="card"><p class="lede" style="margin:0;">Gerade läuft kein Incentive.</p></section>`;
     h += d.incentives.map(inc => `<section class="card inc-card">${incHtml(inc)}</section>`).join('');
+    const team = d.team || [];
+    const RANK = { partner:'Partnerin', assistant_supervisor:'Assistant Supervisor', supervisor:'Supervisor', assistant_manager:'Assistant Manager', manager:'Manager', eagle_manager:'Eagle Manager' };
+    h += `<section class="card"><div class="label">Dein Team (${team.length})</div>${team.length ? team.map(t => `<div class="tm"><div><b>${esc(t.name)}</b>${t.direct ? '' : ' <small>(Downline)</small>'}<br><small>${esc(RANK[t.rank] || t.title)}${t.start ? ' · seit ' + new Date(t.start + 'T00:00:00').toLocaleDateString('de-AT') : ''}</small></div><div class="tm-cc">${t.cc.slice(0, 2).reverse().map(m => `${mName(m.month)} <b>${cc(m.cc)}</b>`).join('<br>')}</div></div>`).join('') : '<p class="lede" style="margin:0;">In FLP360 steht noch niemand unter dir.</p>'}</section>`;
     h += `<p class="foot">Die Zahlen kommen einmal am Tag aus FLP360. Was du heute bestellst oder sponserst, siehst du meist am nächsten Tag. Im Zweifel gilt FLP360.</p>`;
     root.innerHTML = h;
   }

@@ -11,12 +11,14 @@
 //   Team                 = alle Partnerinnen unter ihr im Export (ohne VIP-Kundinnen)
 //   neu gestartet        = SPONSOR DATE ab Start des Incentives
 //   persönlich gesponsert = direkt unter ihr (eine Generation tiefer)
+//   aktiv (4 CC)         = eigene CC + CC der Downline ohne Teams ab Manager
+//                          (Gesamt-CC wie in FLP360, mind. 1 CC persönlich)
 
 const { pgrest } = require('./_lib/supabase');
 const { json } = require('./_lib/auth');
 const { viennaTodayStr } = require('./_lib/ranks');
 const { evalIncentive, isVisible } = require('./_lib/incentive');
-const { findLeader, downline, rankFromTitle, parseDate } = require('./_lib/flp-sync');
+const { findLeader, downline, rankFromTitle, parseDate, globalCc } = require('./_lib/flp-sync');
 const { PEOPLE } = require('./_lib/incentive-people');
 
 const KINDS = {
@@ -38,10 +40,47 @@ function personData(partners, index) {
   const cc = [];
   team.forEach(({ p, key }) => Object.entries(p.cc || {}).forEach(([k, v]) => cc.push({ member_id: key, month: k + '-01', cc: v })));
   const ownCc = { ...(me.cc || {}) };
+  const months = Object.keys(me.cc || {});
+  const fullTeam = downline(partners, index);
+  const totalCc = globalCc(me, fullTeam, months);
+  const teamList = team.map(({ p, depth }) => ({
+    name: p.name,
+    rank: rankFromTitle(p.titel),
+    title: p.titel || '',
+    start: parseDate(p.sponsor_datum),
+    direct: depth === 1,
+    cc: months.map((k) => ({ month: k, cc: Number(p.cc[k]) || 0 })),
+  }));
   return {
     me,
+    totalCc,
+    teamList,
     data: { members, cc, ownCc, entries: {}, leader: { current_rank: rankFromTitle(me.titel) }, actNew: {}, actGlobal: {} },
   };
+}
+
+// "Aktiv" wie in FLP360: Gesamt-CC (eigene + Downline ohne Manager-Teams) >= Ziel,
+// davon mind. 1 CC persönlich. Ersetzt die Monate des Ziels "aktiv" und die Folgen daraus.
+function withActive(inc, me, totalCc, today) {
+  const cur = today.slice(0, 7);
+  inc.levels.forEach((lv) => {
+    const g = lv.goals.find((x) => x.key === 'active');
+    if (!g) return;
+    const target = Number((g.label.match(/(\d+(?:[.,]\d+)?) CC/) || [])[1] || 4);
+    g.months = g.months.map((m) => {
+      const k = m.month;
+      const has = Object.prototype.hasOwnProperty.call(totalCc, k);
+      const v = has ? Number(totalCc[k]) : null;
+      const ok = v != null && v >= target && (Number(me.cc[k]) || 0) >= 1;
+      const state = ok ? 'ok' : (k > cur ? 'future' : k === cur ? 'open' : v == null ? 'unknown' : 'missed');
+      return { month: k, cc: v, personal: has ? Number(me.cc[k]) || 0 : null, state };
+    });
+    g.value = g.months.filter((m) => m.state === 'ok').length;
+    g.ok = g.value >= g.target;
+    lv.missedActive = g.months.some((m) => m.state === 'missed');
+    lv.reached = lv.goals.length > 0 && lv.goals.every((x) => x.ok);
+  });
+  return inc;
 }
 
 exports.handler = async function (event) {
@@ -59,7 +98,7 @@ exports.handler = async function (event) {
       console.error('incentive-stand', slug, found.error);
       return json(409, { error: 'Dein Stand kann gerade nicht zugeordnet werden. Dominik kümmert sich darum.' });
     }
-    const { me, data } = personData(exp.partners, found.index);
+    const { me, data, totalCc, teamList } = personData(exp.partners, found.index);
 
     const today = viennaTodayStr();
     let incs = [];
@@ -76,7 +115,9 @@ exports.handler = async function (event) {
       asOf: exp.created_at,
       today,
       ownCc: months.map((k) => ({ month: k, cc: Number(me.cc[k]) || 0 })),
-      incentives: incs.map((inc) => evalIncentive(inc, data, today)),
+      totalCc: months.map((k) => ({ month: k, cc: Number(totalCc[k]) || 0 })),
+      team: teamList,
+      incentives: incs.map((inc) => withActive(evalIncentive(inc, data, today), me, totalCc, today)),
     }, { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
   } catch (e) {
     console.error('incentive-stand', e.message, e.data || '');
