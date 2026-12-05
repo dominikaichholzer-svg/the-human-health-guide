@@ -321,7 +321,7 @@
 </main>
 
 <footer>
-  <div class="in">#werbung · More Success, unabhängige Forever-Partnerinnen und -Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Das Webinar gibt allgemeine Informationen und ersetzt keine ärztliche Beratung.</div>
+  <div class="in">#werbung · More Success, unabhängige Forever-Partnerinnen und -Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Das Webinar gibt allgemeine Informationen und ersetzt keine ärztliche Beratung. Gezählt wird anonym, wie oft die Seite aufgerufen und die Umfrage geöffnet wird, ohne Name, Nummer oder Geräte-Kennung.</div>
 </footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -448,7 +448,9 @@
   const T = window.MS_TEST;
   const tOverlay = $('testOverlay');
   const ts = { i: 0, a: {} };
-  function tOpen(){ ts.i = 0; ts.a = {}; tRender(); tOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  const msCount = (event) => fetch('/.netlify/functions/ms-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event }), keepalive: true }).catch(() => {});
+  if(!slug){ try { if(!sessionStorage.getItem('msVisit')){ sessionStorage.setItem('msVisit', '1'); msCount('visit'); } } catch(e){ msCount('visit'); } }
+  function tOpen(){ msCount('test_open'); ts.i = 0; ts.a = {}; tRender(); tOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
   function tClose(){ tOverlay.classList.remove('open'); document.body.style.overflow = ''; }
   $('tClose').addEventListener('click', tClose);
   tOverlay.addEventListener('click', e => { if(e.target === tOverlay) tClose(); });
