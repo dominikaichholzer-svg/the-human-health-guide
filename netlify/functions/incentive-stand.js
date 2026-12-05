@@ -1,8 +1,11 @@
 // netlify/functions/incentive-stand.js
 //
-// POST { p: <slug>, code }  ->  Stand einer Partnerin für das Athen Incentive und das
+// POST, Seite /stand. Anmeldung mit Namen + selbst gewähltem Passwort:
+//   { action:'login', name, password }            -> { token } | 409 { setup:true }
+//   { action:'setup', name, code, password }      -> { token }  (erstes Mal, mit Zugangscode)
+//   { action:'data', token }                      -> Stand einer Partnerin für das Athen Incentive und das
 // Business Start Incentive, berechnet aus dem neuesten FLP360-Export.
-// Nur mit dem persönlichen Zugangscode (Hash in _lib/incentive-people.js).
+// Passwörter (scrypt) und Sitzungen in Supabase (supabase/stand-login.sql).
 // Kontaktdaten stehen nie im Export (flp.js filtert sie).
 //
 // Gezählt wird wie bei den Leaderinnen (_lib/incentive.js), nur mit den Daten
@@ -16,7 +19,7 @@
 
 const crypto = require('crypto');
 const { pgrest } = require('./_lib/supabase');
-const { json } = require('./_lib/auth');
+const { json, sha256, randomToken, hashPassword, verifyPassword, passwordProblem, isLocked, recordFail } = require('./_lib/auth');
 const { viennaTodayStr } = require('./_lib/ranks');
 const { evalIncentive, isVisible } = require('./_lib/incentive');
 const { findLeader, downline, rankFromTitle, parseDate, globalCc, activeCcMap } = require('./_lib/flp-sync');
@@ -70,14 +73,70 @@ function codeOk(person, code) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+const SESSION_DAYS = 180;
+const normName = (n) => String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function slugByName(name) {
+  const n = normName(name);
+  if (!n) return null;
+  return Object.keys(PEOPLE).find((k) => normName(PEOPLE[k].name) === n) || null;
+}
+
+async function newSession(slug) {
+  const raw = randomToken(32);
+  const expires = new Date(Date.now() + SESSION_DAYS * 86400000).toISOString();
+  await pgrest('stand_sessions', { method: 'POST', body: [{ token_hash: sha256(raw), slug, expires_at: expires }] });
+  return raw;
+}
+
+async function slugFromToken(token) {
+  if (!token || typeof token !== 'string' || token.length > 200) return null;
+  const rows = (await pgrest('stand_sessions', { query: `token_hash=eq.${sha256(token)}&select=slug,expires_at` })) || [];
+  const r = rows[0];
+  if (!r || new Date(r.expires_at) < new Date()) return null;
+  return Object.prototype.hasOwnProperty.call(PEOPLE, r.slug) ? r.slug : null;
+}
+
+const WRONG = 'Name oder Passwort stimmt nicht.';
+
+async function login(event, body) {
+  const slug = slugByName(body.name);
+  const lockKey = 'stand:' + (slug || normName(body.name).slice(0, 60));
+  if (await isLocked(event, lockKey)) return json(429, { error: 'Zu viele Versuche. Bitte in einer Viertelstunde nochmal.' });
+  if (!slug) { await recordFail(event, lockKey); return json(401, { error: WRONG }); }
+  const rows = (await pgrest('stand_logins', { query: `slug=eq.${encodeURIComponent(slug)}&select=password_hash` })) || [];
+  if (!rows[0]) return json(409, { setup: true, firstName: String(PEOPLE[slug].name).split(' ')[0] });
+  if (!(await verifyPassword(String(body.password || ''), rows[0].password_hash))) { await recordFail(event, lockKey); return json(401, { error: WRONG }); }
+  return json(200, { token: await newSession(slug) });
+}
+
+async function setup(event, body) {
+  const slug = slugByName(body.name);
+  const lockKey = 'stand:' + (slug || normName(body.name).slice(0, 60));
+  if (await isLocked(event, lockKey)) return json(429, { error: 'Zu viele Versuche. Bitte in einer Viertelstunde nochmal.' });
+  if (!slug || !codeOk(PEOPLE[slug], body.code)) { await recordFail(event, lockKey); return json(401, { error: 'Der Zugangscode stimmt nicht.' }); }
+  const existing = (await pgrest('stand_logins', { query: `slug=eq.${encodeURIComponent(slug)}&select=slug` })) || [];
+  if (existing[0]) return json(409, { error: 'Du hast schon ein Passwort. Melde dich damit an.' });
+  const problem = passwordProblem(body.password);
+  if (problem) return json(400, { error: problem });
+  await pgrest('stand_logins', { method: 'POST', body: [{ slug, password_hash: await hashPassword(body.password) }] });
+  return json(200, { token: await newSession(slug) });
+}
+
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method Not Allowed' });
   let body;
   try { body = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { error: 'Ungültige Anfrage' }); }
-  const slug = String(body.p || '').toLowerCase().trim();
-  const person = Object.prototype.hasOwnProperty.call(PEOPLE, slug) ? PEOPLE[slug] : null;
-  if (!person) return json(404, { error: 'Diese Seite gibt es nicht.' });
-  if (!codeOk(person, body.code)) return json(401, { error: 'Der Zugangscode stimmt nicht.' });
+  try {
+    if (body.action === 'login') return await login(event, body);
+    if (body.action === 'setup') return await setup(event, body);
+  } catch (e) {
+    console.error('incentive-stand login', e.message, e.data || '');
+    return json(500, { error: 'Anmelden geht gerade nicht. Bitte später nochmal.' });
+  }
+  let slug = null;
+  try { slug = await slugFromToken(body.token); } catch (e) { slug = null; }
+  if (!slug) return json(401, { error: 'Bitte melde dich an.' });
+  const person = PEOPLE[slug];
 
   try {
     const rows = (await pgrest('flp_exports', { query: 'order=id.desc&limit=1&select=created_at,months,partners' })) || [];

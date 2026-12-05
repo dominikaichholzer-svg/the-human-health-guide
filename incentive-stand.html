@@ -73,8 +73,11 @@
   .tm-cc{ text-align:right; font-size:12px; color:var(--ink-muted); white-space:nowrap; }
   .tm-cc b{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .foot{ text-align:center; font-size:12px; color:var(--ink-muted); line-height:1.6; margin-top:8px; }
-  #lf input{ width:100%; font:600 18px var(--mono); letter-spacing:0.08em; text-transform:uppercase; padding:12px 14px; border-radius:12px; border:1px solid var(--hairline); background:#0E0E10; color:var(--ink); margin-bottom:12px; }
-  #lf button{ width:100%; padding:13px; border:none; border-radius:12px; background:var(--gold); color:#1A1510; font:700 15px var(--sans); cursor:pointer; }
+  .lf input{ width:100%; font:500 16px var(--sans); padding:12px 14px; border-radius:12px; border:1px solid var(--hairline); background:#0E0E10; color:var(--ink); margin-bottom:12px; }
+  .lf button{ width:100%; padding:13px; border:none; border-radius:12px; background:var(--gold); color:#1A1510; font:700 15px var(--sans); cursor:pointer; }
+  .lf input.code{ font-family:var(--mono); letter-spacing:0.08em; text-transform:uppercase; }
+  .hint{ font-size:12.5px; color:var(--ink-muted); margin:12px 0 0; text-align:center; line-height:1.5; }
+  .hint a, .foot a{ color:var(--gold); }
   .err{ color:var(--error); font-size:13px; margin:10px 0 0; text-align:center; }
   .msg{ text-align:center; color:var(--ink-muted); font-size:14px; padding:40px 0; }
 </style>
@@ -94,9 +97,6 @@
   const root = document.getElementById('root');
   const sel = {};
   let data = null;
-
-  // /stand/<slug> oder ?p=<slug>
-  const slug = (location.pathname.match(/\/stand\/([^/?#]+)/) || [])[1] || new URLSearchParams(location.search).get('p') || '';
 
   function missing(lv){
     if(lv.locked) return { cls:'', text:'Wird freigeschaltet, sobald Level 1 oder Level 2 erreicht ist.' };
@@ -177,7 +177,7 @@
     const team = d.team || [];
     const RANK = { partner:'Partnerin', assistant_supervisor:'Assistant Supervisor', supervisor:'Supervisor', assistant_manager:'Assistant Manager', manager:'Manager', eagle_manager:'Eagle Manager' };
     h += `<section class="card"><div class="label">Dein Team (${team.length})</div>${team.length ? team.map(t => `<div class="tm"><div><b>${esc(t.name)}</b>${t.direct ? '' : ' <small>(Downline)</small>'}<br><small>${esc(RANK[t.rank] || t.title)}${t.start ? ' · seit ' + new Date(t.start + 'T00:00:00').toLocaleDateString('de-AT') : ''}</small></div><div class="tm-cc">${t.cc.slice(0, 2).reverse().map(m => `${mName(m.month)} <b>${cc(m.cc)}</b>`).join('<br>')}</div></div>`).join('') : '<p class="lede" style="margin:0;">In FLP360 steht noch niemand unter dir.</p>'}</section>`;
-    h += `<p class="foot">Die Zahlen kommen einmal am Tag aus FLP360. Was du heute bestellst oder sponserst, siehst du meist am nächsten Tag. Im Zweifel gilt FLP360.</p>`;
+    h += `<p class="foot">Die Zahlen kommen einmal am Tag aus FLP360. Was du heute bestellst oder sponserst, siehst du meist am nächsten Tag. Im Zweifel gilt FLP360.<br><a href="#" id="logout">Abmelden</a></p>`;
     root.innerHTML = h;
   }
 
@@ -188,34 +188,77 @@
     render();
   });
 
-  if(!slug){ root.innerHTML = '<p class="msg">Diese Seite gibt es nicht.</p>'; return; }
-  const KEY = 'stand-code-' + slug;
+  const KEY = 'stand-token';
+  const api = (body) => fetch('/.netlify/functions/incentive-stand', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.json().catch(() => ({})).then(j => ({ status: r.status, ok: r.ok, j })));
+  const setMsg = (t) => { const e = document.getElementById('err'); if(e) e.textContent = t || ''; };
 
   function loginForm(err){
     root.innerHTML = `<h1>Mein <em>Stand</em></h1>
-      <p class="lede">Gib deinen persönlichen Zugangscode ein. Du bekommst ihn von deiner Leaderin oder von Dominik. Dieses Gerät merkt ihn sich.</p>
-      <form class="card" id="lf"><label class="label" for="code">Zugangscode</label>
-      <input id="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
-      <button type="submit">Anzeigen</button>${err ? `<p class="err">${esc(err)}</p>` : ''}</form>`;
+      <p class="lede">Melde dich mit deinem Namen und deinem Passwort an. Dieses Gerät bleibt angemeldet.</p>
+      <form class="card lf" id="lf">
+      <label class="label" for="nm">Dein Name (Vor- und Nachname)</label>
+      <input id="nm" autocomplete="username" placeholder="z. B. Ramona Klotz">
+      <label class="label" for="pw">Passwort</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <button type="submit">Anmelden</button>
+      <p class="hint">Zum ersten Mal hier? Name eingeben, Passwort leer lassen und auf Anmelden tippen.</p>
+      <p class="err" id="err">${esc(err || '')}</p></form>`;
     document.getElementById('lf').addEventListener('submit', e => {
       e.preventDefault();
-      const c = document.getElementById('code').value.trim();
-      if(c) load(c);
+      const name = document.getElementById('nm').value.trim();
+      const password = document.getElementById('pw').value;
+      if(!name){ setMsg('Bitte gib deinen Namen ein.'); return; }
+      setMsg('');
+      api({ action:'login', name, password }).then(({ status, ok, j }) => {
+        if(status === 409 && j.setup){ setupForm(name, j.firstName); return; }
+        if(!ok){ setMsg(j.error || 'Das hat nicht geklappt.'); return; }
+        save(j.token); load(j.token);
+      }).catch(() => setMsg('Keine Verbindung. Bitte später nochmal.'));
     });
   }
 
-  function load(code){
-    root.innerHTML = '<p class="msg">Dein Stand wird geladen …</p>';
-    fetch('/.netlify/functions/incentive-stand', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ p: slug, code }) })
-      .then(r => r.json().then(j => ({ status: r.status, ok: r.ok, j })))
-      .then(({ status, ok, j }) => {
-        if(status === 401){ try { localStorage.removeItem(KEY); } catch(e){} loginForm(j.error); return; }
-        if(!ok){ root.innerHTML = `<p class="msg">${esc(j.error || 'Das hat nicht geklappt.')}</p>`; return; }
-        try { localStorage.setItem(KEY, code); } catch(e){}
-        data = j; render();
-      })
-      .catch(() => { root.innerHTML = '<p class="msg">Keine Verbindung. Bitte später nochmal probieren.</p>'; });
+  function setupForm(name, first){
+    root.innerHTML = `<h1>Willkommen, <em>${esc(first || '')}</em>!</h1>
+      <p class="lede">Beim ersten Mal brauchst du einmal deinen Zugangscode von deiner Leaderin oder von Dominik. Dann wählst du dein eigenes Passwort.</p>
+      <form class="card lf" id="sf">
+      <label class="label" for="cd">Zugangscode</label>
+      <input id="cd" class="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+      <label class="label" for="p1">Dein neues Passwort (mind. 8 Zeichen)</label>
+      <input id="p1" type="password" autocomplete="new-password">
+      <label class="label" for="p2">Passwort wiederholen</label>
+      <input id="p2" type="password" autocomplete="new-password">
+      <button type="submit">Passwort speichern</button>
+      <p class="hint"><a href="#" id="back">Zurück zur Anmeldung</a></p>
+      <p class="err" id="err"></p></form>`;
+    document.getElementById('back').addEventListener('click', e => { e.preventDefault(); loginForm(); });
+    document.getElementById('sf').addEventListener('submit', e => {
+      e.preventDefault();
+      const code = document.getElementById('cd').value.trim();
+      const p1 = document.getElementById('p1').value, p2 = document.getElementById('p2').value;
+      if(p1.length < 8){ setMsg('Das Passwort braucht mindestens 8 Zeichen.'); return; }
+      if(p1 !== p2){ setMsg('Die beiden Passwörter sind nicht gleich.'); return; }
+      setMsg('');
+      api({ action:'setup', name, code, password: p1 }).then(({ ok, j }) => {
+        if(!ok){ setMsg(j.error || 'Das hat nicht geklappt.'); return; }
+        save(j.token); load(j.token);
+      }).catch(() => setMsg('Keine Verbindung. Bitte später nochmal.'));
+    });
   }
+
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function logout(){ try { localStorage.removeItem(KEY); } catch(e){} loginForm(); }
+
+  function load(token){
+    root.innerHTML = '<p class="msg">Dein Stand wird geladen …</p>';
+    api({ action:'data', token }).then(({ status, ok, j }) => {
+      if(status === 401){ logout(); return; }
+      if(!ok){ root.innerHTML = `<p class="msg">${esc(j.error || 'Das hat nicht geklappt.')}</p>`; return; }
+      data = j; render();
+    }).catch(() => { root.innerHTML = '<p class="msg">Keine Verbindung. Bitte später nochmal probieren.</p>'; });
+  }
+
+  root.addEventListener('click', e => { if(e.target.id === 'logout'){ e.preventDefault(); logout(); } });
 
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch(e){}
