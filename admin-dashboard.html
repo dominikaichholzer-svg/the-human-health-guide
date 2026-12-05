@@ -394,8 +394,8 @@
     </section>
 
     <section class="card" id="msTestCard" hidden>
-      <h2 class="card-title">Mini-Test More Success · häufigste Antworten</h2>
-      <p class="card-sub" id="msTestSub">Anonyme Antworten von der Infoseite „Raus aus dem Feiertags-Tief“. Die Auswertung sehen nur die Teilnehmenden selbst, hier siehst du nur die Summen.</p>
+      <h2 class="card-title">More-Success-Seite · Besuche und Umfrage</h2>
+      <p class="card-sub" id="msTestSub">Anonyme Zahlen von der allgemeinen More-Success-Seite „Leicht ins neue Jahr“ (ohne Partner-Kürzel). Die Auswertung sehen nur die Teilnehmenden selbst, hier siehst du nur die Summen.</p>
       <div id="msTestBody"></div>
     </section>
 
@@ -1166,9 +1166,15 @@
       card.hidden = false;
       const body = document.getElementById('msTestBody');
       if(d.missing){ body.innerHTML = '<p class="card-sub">Noch nicht eingerichtet: supabase/ms-test.sql im Supabase SQL Editor ausführen.</p>'; return; }
-      if(!d.total){ body.innerHTML = '<p class="card-sub">Noch keine Antworten. Sobald jemand den Mini-Test macht, erscheinen hier die häufigsten Antworten.</p>'; return; }
+      const pctOf = (a, b) => b ? Math.round(a / b * 100) + ' %' : '–';
+      const funnel = `<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:6px 0 4px;">${[
+        ['Besuche', d.visits || 0, d.visits7 || 0, ''],
+        ['Umfrage geöffnet', d.opens || 0, d.opens7 || 0, pctOf(d.opens || 0, d.visits || 0) + ' der Besuche'],
+        ['Umfrage fertig', d.total || 0, d.last7 || 0, pctOf(d.total || 0, d.opens || 0) + ' der Geöffneten'],
+      ].map(([l, n, n7, sub]) => `<div class="rk-row" style="display:block; text-align:center;"><small style="color:var(--ink-muted);">${l}</small><div style="font-size:22px; font-weight:700;">${n}</div><small style="color:var(--ink-muted);">${n7} in 7 Tagen${sub ? '<br>' + sub : ''}</small></div>`).join('')}</div>`;
+      if(!d.total){ body.innerHTML = funnel + '<p class="card-sub">Noch keine fertigen Umfragen. Sobald jemand den Mini-Test macht, erscheinen hier die häufigsten Antworten.</p>'; return; }
       const Q = (window.MS_TEST && window.MS_TEST.questions) || [];
-      body.innerHTML = `<p class="lmeta"><b>${d.total}</b> Tests gesamt · <b>${d.last7}</b> in den letzten 7 Tagen</p>` + Q.map(q => {
+      body.innerHTML = funnel + `<h3 style="margin:14px 0 0; font-size:14px;">Was sie in der Umfrage antippen</h3>` + Q.map(q => {
         const c = d.counts[q.id] || {};
         const rows = q.options.map(o => ({ o, n: c[o.value] || 0 })).sort((a, b) => b.n - a.n);
         return `<div class="rk" style="margin-top:10px;"><h3 style="margin:0 0 6px; font-size:14px;">${esc(q.title)}</h3>${rows.map(r => {
