@@ -300,6 +300,7 @@
       </ul>
       <div class="q"><b>Deine Fragen:</b> Unsicher, ob das C9 zu dir passt? Stell deine Fragen live an Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer.</div>
       <button class="btn" type="button" id="openInfo2">Ich will beim Webinar dabei sein</button>
+      <a class="btn wa" id="bandWa" href="#" target="_blank" rel="noopener" hidden>Ich will beim Webinar dabei sein · WhatsApp</a>
     </div>
   </section>
 
@@ -406,6 +407,7 @@
       }
     }
     if(webinarWa){
+      const bw = $('bandWa'); bw.href = webinarWa; bw.textContent = `Zum Webinar anmelden · WhatsApp an ${partner.name}`; bw.hidden = false; $('openInfo2').hidden = true;
       $('mHow').innerHTML = `So bist du dabei: Tipp auf den Button und schick <b>„DABEI“</b> an ${esc(partner.name)}. Du bekommst dann den Zugangslink.`;
       $('mCta').innerHTML = `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Ich bin dabei · WhatsApp an ${esc(partner.name)}</a>`;
     } else {
