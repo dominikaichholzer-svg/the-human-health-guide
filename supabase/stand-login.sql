@@ -1,6 +1,6 @@
 -- Login für das Mini-Dashboard "Mein Stand" (/stand), Dez 2026.
 -- Partnerinnen melden sich mit ihrem Namen und einem selbst gewählten Passwort an.
--- Beim ersten Mal bestätigen sie sich einmalig mit ihrem Zugangscode von Dominik.
+-- Beim ersten Mal öffnen sie ihren persönlichen Link (/stand#k=<Zugangscode>) und wählen ihr Passwort.
 -- Nur Ergänzungen. Im Supabase SQL Editor einmal ausführen.
 
 create table if not exists stand_logins (

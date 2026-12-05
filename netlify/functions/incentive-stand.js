@@ -2,7 +2,8 @@
 //
 // POST, Seite /stand. Anmeldung mit Namen + selbst gewähltem Passwort:
 //   { action:'login', name, password }            -> { token } | 409 { setup:true }
-//   { action:'setup', name, code, password }      -> { token }  (erstes Mal, mit Zugangscode)
+//   { action:'setup', name, code, password }      -> { token }  (erstes Mal über den persönlichen
+//                                                    Link /stand#k=<Zugangscode>, wie der Einmal-Link der Leaderinnen)
 //   { action:'data', token }                      -> Stand einer Partnerin für das Athen Incentive und das
 // Business Start Incentive, berechnet aus dem neuesten FLP360-Export.
 // Passwörter (scrypt) und Sitzungen in Supabase (supabase/stand-login.sql).

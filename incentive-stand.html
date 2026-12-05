@@ -202,7 +202,7 @@
       <label class="label" for="pw">Passwort</label>
       <input id="pw" type="password" autocomplete="current-password">
       <button type="submit">Anmelden</button>
-      <p class="hint">Zum ersten Mal hier? Name eingeben, Passwort leer lassen und auf Anmelden tippen.</p>
+      <p class="hint">Zum ersten Mal hier? Öffne deinen persönlichen Link, dort wählst du dein Passwort.</p>
       <p class="err" id="err">${esc(err || '')}</p></form>`;
     document.getElementById('lf').addEventListener('submit', e => {
       e.preventDefault();
@@ -211,40 +211,43 @@
       if(!name){ setMsg('Bitte gib deinen Namen ein.'); return; }
       setMsg('');
       api({ action:'login', name, password }).then(({ status, ok, j }) => {
-        if(status === 409 && j.setup){ setupForm(name, j.firstName); return; }
+        if(status === 409 && j.setup){ setMsg('Du hast noch kein Passwort. Öffne einmal deinen persönlichen Link von deiner Leaderin oder von Dominik.'); return; }
         if(!ok){ setMsg(j.error || 'Das hat nicht geklappt.'); return; }
         save(j.token); load(j.token);
       }).catch(() => setMsg('Keine Verbindung. Bitte später nochmal.'));
     });
   }
 
-  function setupForm(name, first){
-    root.innerHTML = `<h1>Willkommen, <em>${esc(first || '')}</em>!</h1>
-      <p class="lede">Beim ersten Mal brauchst du einmal deinen Zugangscode von deiner Leaderin oder von Dominik. Dann wählst du dein eigenes Passwort.</p>
+  // Persönlicher Link zum ersten Anmelden: /stand#k=<Zugangscode> (wie der Einmal-Link der Leaderinnen)
+  function setupForm(code){
+    root.innerHTML = `<h1>Willkommen bei <em>Mein Stand</em></h1>
+      <p class="lede">Wähle hier dein eigenes Passwort. Danach meldest du dich mit deinem Namen und diesem Passwort an.</p>
       <form class="card lf" id="sf">
-      <label class="label" for="cd">Zugangscode</label>
-      <input id="cd" class="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
-      <label class="label" for="p1">Dein neues Passwort (mind. 8 Zeichen)</label>
+      <label class="label" for="nm">Dein Name (Vor- und Nachname)</label>
+      <input id="nm" autocomplete="username" placeholder="z. B. Ramona Klotz">
+      <label class="label" for="p1">Dein Passwort (mind. 8 Zeichen)</label>
       <input id="p1" type="password" autocomplete="new-password">
       <label class="label" for="p2">Passwort wiederholen</label>
       <input id="p2" type="password" autocomplete="new-password">
       <button type="submit">Passwort speichern</button>
-      <p class="hint"><a href="#" id="back">Zurück zur Anmeldung</a></p>
+      <p class="hint"><a href="#" id="back">Ich habe schon ein Passwort</a></p>
       <p class="err" id="err"></p></form>`;
-    document.getElementById('back').addEventListener('click', e => { e.preventDefault(); loginForm(); });
+    document.getElementById('back').addEventListener('click', e => { e.preventDefault(); clearHash(); loginForm(); });
     document.getElementById('sf').addEventListener('submit', e => {
       e.preventDefault();
-      const code = document.getElementById('cd').value.trim();
+      const name = document.getElementById('nm').value.trim();
       const p1 = document.getElementById('p1').value, p2 = document.getElementById('p2').value;
+      if(!name){ setMsg('Bitte gib deinen Namen ein.'); return; }
       if(p1.length < 8){ setMsg('Das Passwort braucht mindestens 8 Zeichen.'); return; }
       if(p1 !== p2){ setMsg('Die beiden Passwörter sind nicht gleich.'); return; }
       setMsg('');
       api({ action:'setup', name, code, password: p1 }).then(({ ok, j }) => {
-        if(!ok){ setMsg(j.error || 'Das hat nicht geklappt.'); return; }
-        save(j.token); load(j.token);
+        if(!ok){ setMsg(j.error === 'Der Zugangscode stimmt nicht.' ? 'Name und Link passen nicht zusammen. Bitte prüfe deinen Namen.' : (j.error || 'Das hat nicht geklappt.')); return; }
+        clearHash(); save(j.token); load(j.token);
       }).catch(() => setMsg('Keine Verbindung. Bitte später nochmal.'));
     });
   }
+  function clearHash(){ try { history.replaceState(null, '', location.pathname); } catch(e){} }
 
   function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
   function logout(){ try { localStorage.removeItem(KEY); } catch(e){} loginForm(); }
@@ -262,7 +265,9 @@
 
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch(e){}
-  if(saved) load(saved); else loginForm();
+  const linkCode = (location.hash.match(/[#&]k=([A-Za-z0-9-]+)/) || [])[1];
+  if(linkCode) setupForm(linkCode);
+  else if(saved) load(saved); else loginForm();
 })();
 </script>
 </body>
