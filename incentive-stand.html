@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Mein Incentive-Stand · Coach Oaki Team</title>
+<meta name="theme-color" content="#09090A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090A; --bg-raised:#141416; --ink:#F5F5F4; --ink-muted:#9B9BA1; --hairline:rgba(255,255,255,0.08);
+    --green:#22C55E; --green-light:#4ADE80; --green-dim:rgba(34,197,94,0.14); --amber:#F5A524;
+    --gold:#D4AF6A; --gold-light:#E8CB8F; --gold-dim:rgba(212,175,106,0.12); --error:#E2685A;
+    --serif:'Fraunces',serif; --sans:'Inter',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  body{ min-height:100vh; display:flex; justify-content:center; padding:28px 16px 56px;
+    background: radial-gradient(ellipse 700px 420px at 50% -10%, rgba(212,175,106,0.08) 0%, rgba(212,175,106,0) 60%), var(--bg); background-attachment:fixed; }
+  .app{ width:100%; max-width:480px; }
+  .brandbar{ display:flex; justify-content:space-between; padding-bottom:16px; border-bottom:1px solid var(--hairline); margin-bottom:24px; font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; }
+  .brandbar .tag{ color:var(--ink-muted); }
+  .dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--gold); margin-right:8px; box-shadow:0 0 0 3px var(--gold-dim); }
+  h1{ font-family:var(--serif); font-weight:400; font-size:32px; line-height:1.15; margin:0 0 6px; }
+  h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .lede{ color:var(--ink-muted); font-size:14px; line-height:1.55; margin:0 0 20px; }
+  .card{ background:var(--bg-raised); border:1px solid var(--hairline); border-radius:18px; padding:18px; margin-bottom:16px; }
+  .label{ font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:10px; }
+  .cc-row{ display:flex; gap:8px; }
+  .cc-m{ flex:1; text-align:center; border:1px solid var(--hairline); border-radius:12px; padding:10px 4px; }
+  .cc-m b{ display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+  .cc-m span{ font-size:11px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.06em; }
+  .cc-m.now{ border-color:rgba(212,175,106,0.45); background:var(--gold-dim); }
+  .cc-m.ok b{ color:var(--green-light); }
+  .inc-card{ border-color:rgba(212,175,106,0.35); background:linear-gradient(160deg, rgba(212,175,106,0.10) 0%, var(--bg-raised) 55%); }
+  .inc-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .inc-eyebrow{ font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); }
+  .inc-title{ font-size:20px; font-weight:700; margin:3px 0 2px; line-height:1.2; }
+  .inc-sub{ font-size:12.5px; color:var(--ink-muted); }
+  .inc-days{ flex:none; text-align:center; background:rgba(255,255,255,0.04); border:1px solid var(--hairline); border-radius:10px; padding:6px 10px; }
+  .inc-days b{ display:block; font-size:20px; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .inc-days span{ font-size:10.5px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.06em; }
+  .inc-tabs{ display:flex; gap:6px; margin:14px 0 12px; flex-wrap:wrap; }
+  .inc-tab{ border:1px solid var(--hairline); background:rgba(255,255,255,0.03); color:var(--ink-muted); border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:var(--sans); }
+  .inc-tab.active{ border-color:var(--gold); color:var(--ink); background:var(--gold-dim); }
+  .inc-tab.done{ color:var(--green-light); }
+  .inc-row{ margin:12px 0; }
+  .inc-row-top{ display:flex; justify-content:space-between; gap:8px; font-size:13.5px; margin-bottom:5px; }
+  .inc-row-top b{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .inc-row.ok .inc-row-top{ color:var(--green-light); }
+  .inc-bar{ height:7px; border-radius:4px; background:rgba(255,255,255,0.07); overflow:hidden; }
+  .inc-bar span{ display:block; height:100%; border-radius:4px; background:linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .inc-row.ok .inc-bar span{ background:linear-gradient(90deg, var(--green), var(--green-light)); }
+  .inc-names{ font-size:11.5px; color:var(--ink-muted); margin-top:4px; }
+  .inc-months{ display:flex; gap:6px; flex-wrap:wrap; }
+  .inc-m{ font-size:12px; border-radius:8px; padding:4px 9px; border:1px solid var(--hairline); color:var(--ink-muted); }
+  .inc-m.ok{ color:var(--green-light); border-color:rgba(34,197,94,0.35); background:var(--green-dim); }
+  .inc-m.open{ color:var(--amber); border-color:rgba(245,165,36,0.4); }
+  .inc-m.missed{ color:var(--error); border-color:rgba(226,104,90,0.4); }
+  .inc-missing{ margin-top:12px; padding:11px 13px; border-radius:10px; background:rgba(255,255,255,0.04); border-left:3px solid var(--gold); font-size:13.5px; line-height:1.5; }
+  .inc-missing.ok{ border-left-color:var(--green); color:var(--green-light); }
+  .inc-missing.lost{ border-left-color:var(--error); }
+  .inc-more{ margin-top:10px; font-size:12.5px; color:var(--ink-muted); }
+  .inc-more summary{ cursor:pointer; color:var(--gold); }
+  .inc-more p{ margin:8px 0 0; line-height:1.5; }
+  .foot{ text-align:center; font-size:12px; color:var(--ink-muted); line-height:1.6; margin-top:8px; }
+  .msg{ text-align:center; color:var(--ink-muted); font-size:14px; padding:40px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brandbar"><span><span class="dot"></span>Coach Oaki Team</span><span class="tag">Mein Stand</span></div>
+  <div id="root"><p class="msg">Dein Stand wird geladen …</p></div>
+</div>
+<script>
+(function(){
+  const MON = ['Jän','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'];
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cc = (v) => Number(v).toLocaleString('de-AT', { minimumFractionDigits:0, maximumFractionDigits:3 });
+  const dLong = (d) => new Date(d + 'T00:00:00').toLocaleDateString('de-AT', { day:'numeric', month:'long' });
+  const mName = (k) => MON[Number(k.slice(5)) - 1];
+  const root = document.getElementById('root');
+  const sel = {};
+  let data = null;
+
+  // /stand/<slug> oder ?p=<slug>
+  const slug = (location.pathname.match(/\/stand\/([^/?#]+)/) || [])[1] || new URLSearchParams(location.search).get('p') || '';
+
+  function missing(lv){
+    if(lv.locked) return { cls:'', text:'Wird freigeschaltet, sobald Level 1 oder Level 2 erreicht ist.' };
+    if(lv.reached) return { cls:'ok', text: lv.ended ? `✓ ${esc(lv.name)} erreicht!` : `✓ ${esc(lv.name)} ist geschafft. Bleib bis zum Schluss aktiv.` };
+    if(lv.missedActive) return { cls:'lost', text:'Ein Monat lag unter dem Aktiv-Ziel. Sprich mit deiner Leaderin, ob dieses Level noch geht.' };
+    if(lv.ended) return { cls:'lost', text:'Zeitraum vorbei. Nicht ganz erreicht, aber jeder Schritt zählt.' };
+    const parts = [];
+    lv.goals.forEach(g => {
+      if(g.ok) return;
+      if(g.key === 'new_cc') parts.push(`<b>${cc(Math.max(0, g.target - g.value))} Neugeschäft-CC</b>`);
+      else if(g.key === 'new_as') parts.push(`<b>${g.target - g.value} neue Assistant Supervisor</b>`);
+      else if(g.key === 'new_s') parts.push(`<b>${g.target - g.value} neue Supervisor</b>`);
+      else if(g.key === 'combo_cc' || g.key === 'own_cc_total') parts.push(`<b>${cc(Math.max(0, g.target - g.value))} CC</b> (eigene + Neugeschäft)`);
+      else if(g.key === 'manager') parts.push('<b>Manager werden</b>');
+      else if(g.key === 'active'){
+        const open = g.months.filter(m => m.state !== 'ok' && m.state !== 'missed');
+        if(open.length) parts.push(`<b>${esc(g.label.replace('Monate mit ', ''))}</b> im ${open.map(m => mName(m.month)).join(', ')}`);
+      }
+    });
+    return { cls:'', text: parts.length ? 'Es fehlt noch: ' + parts.join(' · ') : 'Fast geschafft!' };
+  }
+
+  function label(g){
+    if(g.key === 'combo_cc') return g.label.replace('eigene + Neugeschäft-CC', 'Eigene CC + Neugeschäft-CC');
+    if(g.key === 'new_as' && /business start/i.test(g._inc || '')) return 'neue Assistant Supervisor (persönlich gesponsert)';
+    return g.label;
+  }
+
+  function incHtml(inc){
+    const i = sel[inc.id] != null ? sel[inc.id] : inc.focus;
+    const lv = inc.levels[i];
+    const days = !inc.started ? inc.daysToStart : lv.daysLeft;
+    const daysLbl = !inc.started ? 'bis Start' : (lv.ended ? 'vorbei' : 'Tage übrig');
+    let h = `<div class="inc-head"><div><div class="inc-eyebrow">🏆 Incentive</div><div class="inc-title">${esc(inc.title.replace(/\s*·\s*Runde \d/, ''))}</div>
+      ${inc.subtitle ? `<div class="inc-sub">${esc(inc.subtitle)}</div>` : ''}</div>
+      <div class="inc-days"><b>${lv.ended && inc.started ? '–' : days}</b><span>${daysLbl}</span></div></div>`;
+    const tabs = inc.levels.filter(l => !l.na);
+    if(tabs.length > 1){
+      h += `<div class="inc-tabs">${inc.levels.map((l, k) => l.na ? '' : `<button type="button" class="inc-tab ${k === i ? 'active' : ''} ${l.reached ? 'done' : ''}" data-inc="${inc.id}" data-lv="${k}">${l.reached ? '✓ ' : l.locked ? '🔒 ' : ''}${esc(l.name)}</button>`).join('')}</div>`;
+    } else {
+      h += '<div style="height:12px"></div>';
+    }
+    h += `<div class="inc-sub" style="margin-bottom:4px;">Zeitraum: ${dLong(lv.from)} bis ${dLong(lv.to)}</div>`;
+    lv.goals.forEach(g => {
+      g._inc = inc.title;
+      if(g.key === 'active'){
+        h += `<div class="inc-row ${g.ok ? 'ok' : ''}"><div class="inc-row-top"><span>${g.ok ? '✓ ' : ''}${esc(g.label)}</span><b>${g.value}/${g.target}</b></div>
+          <div class="inc-months">${g.months.map(m => `<span class="inc-m ${m.state}">${m.state === 'ok' ? '✓ ' : m.state === 'missed' ? '✗ ' : ''}${mName(m.month)}${m.cc != null && m.state !== 'ok' ? ' · ' + cc(m.cc) : ''}</span>`).join('')}</div></div>`;
+        return;
+      }
+      const pct = g.target ? Math.min(100, Math.round(g.value / g.target * 100)) : 0;
+      h += `<div class="inc-row ${g.ok ? 'ok' : ''}"><div class="inc-row-top"><span>${g.ok ? '✓ ' : ''}${esc(label(g))}</span><b>${cc(g.value)}/${cc(g.target)}</b></div>
+        <div class="inc-bar"><span style="width:${pct}%"></span></div>
+        ${g.names && g.names.length ? `<div class="inc-names">${g.names.map(esc).join(', ')}</div>` : ''}</div>`;
+    });
+    const ms = missing(lv);
+    h += `<div class="inc-missing ${ms.cls}">${ms.text}</div>`;
+    h += `<details class="inc-more"><summary>Belohnung und so wird gezählt</summary>
+      ${lv.reward ? `<p><b>Belohnung:</b> ${esc(lv.reward)}</p>` : ''}
+      <p><b>Neugeschäft-CC</b> sind die CC von Partnerinnen in deinem Team, die ab ${dLong(inc.start)} gestartet sind. <b>Aktiv</b> heißt: deine persönlichen CC im Monat. VIP-Kundinnen zählen nicht als Partnerinnen.</p>
+      <p>Neu dabei in diesem Zeitraum: <b>${lv.newMembers}</b> ${lv.newMembers === 1 ? 'Partnerin' : 'Partnerinnen'}.</p></details>`;
+    return h;
+  }
+
+  function render(){
+    const d = data;
+    const asOf = new Date(d.asOf).toLocaleDateString('de-AT', { weekday:'long', day:'numeric', month:'long' });
+    const months = d.ownCc.slice(0, 4).reverse();
+    const cur = d.ownCc[0] ? d.ownCc[0].month : '';
+    let h = `<h1>Hallo <em>${esc(d.firstName)}</em>,</h1>
+      <p class="lede">hier siehst du jeden Tag, wo du bei deinen Incentives stehst. Stand: ${esc(asOf)}.</p>
+      <section class="card"><div class="label">Deine persönlichen CC</div><div class="cc-row">
+      ${months.map(m => `<div class="cc-m ${m.month === cur ? 'now' : ''} ${m.cc >= 4 ? 'ok' : ''}"><b>${cc(m.cc)}</b><span>${mName(m.month)}</span></div>`).join('')}
+      </div></section>`;
+    if(!d.incentives.length) h += `<section class="card"><p class="lede" style="margin:0;">Gerade läuft kein Incentive.</p></section>`;
+    h += d.incentives.map(inc => `<section class="card inc-card">${incHtml(inc)}</section>`).join('');
+    h += `<p class="foot">Die Zahlen kommen einmal am Tag aus FLP360. Was du heute bestellst oder sponserst, siehst du meist am nächsten Tag. Im Zweifel gilt FLP360.</p>`;
+    root.innerHTML = h;
+  }
+
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-inc]');
+    if(!b) return;
+    sel[b.dataset.inc] = Number(b.dataset.lv);
+    render();
+  });
+
+  if(!slug){ root.innerHTML = '<p class="msg">Diese Seite gibt es nicht.</p>'; return; }
+  fetch('/.netlify/functions/incentive-stand?p=' + encodeURIComponent(slug))
+    .then(r => r.json().then(j => ({ ok: r.ok, j })))
+    .then(({ ok, j }) => {
+      if(!ok){ root.innerHTML = `<p class="msg">${esc(j.error || 'Das hat nicht geklappt.')}</p>`; return; }
+      data = j; render();
+    })
+    .catch(() => { root.innerHTML = '<p class="msg">Keine Verbindung. Bitte später nochmal probieren.</p>'; });
+})();
+</script>
+</body>
+</html>

@@ -233,4 +233,4 @@ async function leaderIncentives(leaderId, today, incs) {
   return list.map((inc) => evalIncentive(inc, data, today));
 }
 
-module.exports = { leaderIncentives, visibleIncentives, evalIncentive, loadLeaderData };
+module.exports = { leaderIncentives, visibleIncentives, evalIncentive, loadLeaderData, isVisible };
