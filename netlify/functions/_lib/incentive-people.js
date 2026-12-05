@@ -11,7 +11,7 @@
 //   incentives : welche Incentives die Seite zeigt ('athen', 'business_start')
 
 const PEOPLE = {
-  'ramona-0e5651': { name: 'Ramona', flp_id: null, incentives: ['athen', 'business_start'] },
+  'ramona-0e5651': { name: 'Ramona Klotz', flp_id: null, incentives: ['athen', 'business_start'] },
 };
 
 module.exports = { PEOPLE };
