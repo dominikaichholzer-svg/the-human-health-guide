@@ -49,6 +49,14 @@ function parseDate(raw) {
   if (m) return iso(m[3], m[2], m[1]);
   m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (m) return Number(m[1]) > 12 ? iso(m[3], m[2], m[1]) : iso(m[3], m[1], m[2]);
+  m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2})\b/);
+  if (m) return iso('20' + m[3], m[2], m[1]);
+  // 15-Oct-2026, 15 Oct 2026, Oct 15, 2026
+  const MON = { jan: 1, feb: 2, mar: 3, mär: 3, apr: 4, may: 5, mai: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, okt: 10, nov: 11, dec: 12, dez: 12 };
+  m = s.toLowerCase().match(/^(\d{1,2})[-. ]+([a-zä]{3})[a-zä]*[-. ,]+(\d{4})/);
+  if (m && MON[m[2]]) return iso(m[3], MON[m[2]], m[1]);
+  m = s.toLowerCase().match(/^([a-zä]{3})[a-zä]*[ .]+(\d{1,2}),? +(\d{4})/);
+  if (m && MON[m[1]]) return iso(m[3], MON[m[1]], m[2]);
   if (/^\d{5}(\.\d+)?$/.test(s)) {
     const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000);
     return d.toISOString().slice(0, 10);

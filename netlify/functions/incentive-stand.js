@@ -26,9 +26,9 @@ const KINDS = {
   business_start: (t) => /business start/i.test(t),
 };
 
-function personData(partners, index) {
+function personData(partners, index, monthList) {
   const me = partners[index];
-  const months = Object.keys(me.cc || {});
+  const months = monthList || Object.keys(me.cc || {}).sort().reverse(); // neuester Monat zuerst
   const fullTeam = downline(partners, index);
   const active = activeCcMap(me, fullTeam, months);
   const team = fullTeam.filter(({ p }) => rankFromTitle(p.titel) !== 'fpc');
@@ -49,6 +49,7 @@ function personData(partners, index) {
     rank: rankFromTitle(p.titel),
     title: p.titel || '',
     start: parseDate(p.sponsor_datum),
+    startRaw: parseDate(p.sponsor_datum) ? undefined : String(p.sponsor_datum || ''),
     direct: depth === 1,
     cc: months.map((k) => ({ month: k, cc: Number(active.get(key)[k]) || 0 })),
   }));
@@ -75,7 +76,7 @@ exports.handler = async function (event) {
       console.error('incentive-stand', slug, found.error);
       return json(409, { error: 'Dein Stand kann gerade nicht zugeordnet werden. Dominik kümmert sich darum.' });
     }
-    const { me, data, totalCc, teamList } = personData(exp.partners, found.index);
+    const { me, data, totalCc, teamList } = personData(exp.partners, found.index, exp.months);
 
     const today = viennaTodayStr();
     let incs = [];
