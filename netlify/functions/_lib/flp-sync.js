@@ -5,7 +5,8 @@
 // mehr CC von Hand abtippt.
 //
 // Je Leaderin (gefunden über leaders.flp_id, sonst über den Namen):
-//   - persönliche CC je Monat   -> weekly_entries.cc_stand (Monatsstand) und monthly_actuals.personal_cc
+//   - persönliche CC je Monat (eigene + FPC, wie "Total aktive CC" in FLP360)
+//                               -> weekly_entries.cc_stand (Monatsstand) und monthly_actuals.personal_cc
 //   - Global gesamt CC je Monat -> monthly_actuals.global_cc
 //       aus der Spalte "TOTAL CC - Monat", wenn der Export sie hat, sonst berechnet:
 //       eigene CC + CC der Downline bis zur nächsten Managerin (deren Team zählt bei ihr)
@@ -121,19 +122,36 @@ function globalCc(leaderP, team, months) {
   return out;
 }
 
+// "Persönlich" wie in FLP360 = Total aktive CC (persönlich und FPC): eigene CC plus die
+// CC der VIP-Kundinnen (FPC), die direkt unter der Person stehen. Gilt für die Leaderin
+// (key null) und für jede Partnerin im Team (key = ihr Schlüssel).
+function activeCcMap(leaderP, team, months) {
+  const out = new Map();
+  const base = (key, p) => { if (!out.has(key)) out.set(key, Object.fromEntries(months.map((k) => [k, Number(p.cc[k]) || 0]))); return out.get(key); };
+  base(null, leaderP);
+  team.forEach(({ p, key }) => base(key, p));
+  for (const { p, sponsorKey } of team) {
+    if (rankFromTitle(p.titel) !== 'fpc' || !out.has(sponsorKey)) continue;
+    const t = out.get(sponsorKey);
+    months.forEach((k) => { t[k] = round3(t[k] + (Number(p.cc[k]) || 0)); });
+  }
+  return out;
+}
+
 // Alles, was für eine Leaderin geschrieben wird
 function planLeader(parsed, leader) {
   const found = findLeader(parsed.partners, leader);
   if (found.error) return { leaderId: leader.id, name: leader.name, error: found.error };
   const lp = parsed.partners[found.index];
   const team = downline(parsed.partners, found.index);
+  const active = activeCcMap(lp, team, parsed.months);
   return {
     leaderId: leader.id,
     name: leader.name,
     flpId: lp.id || null,
     flpName: lp.name,
     title: lp.titel,
-    personal: Object.fromEntries(parsed.months.map((k) => [k, Number(lp.cc[k]) || 0])),
+    personal: active.get(null),
     global: globalCc(lp, team, parsed.months),
     members: team.map(({ p, key, sponsorKey, depth }) => ({
       key,
@@ -144,7 +162,7 @@ function planLeader(parsed, leader) {
       title: p.titel,
       rank: rankFromTitle(p.titel),
       startDate: parseDate(p.sponsor_datum),
-      cc: Object.fromEntries(parsed.months.map((k) => [k, Number(p.cc[k]) || 0])),
+      cc: active.get(key),
     })),
   };
 }
@@ -286,4 +304,4 @@ function reportText(report) {
   return lines.join('\n');
 }
 
-module.exports = { rankFromTitle, parseDate, findLeader, downline, globalCc, planLeader, syncAll, reportText };
+module.exports = { rankFromTitle, parseDate, findLeader, downline, globalCc, activeCcMap, planLeader, syncAll, reportText };

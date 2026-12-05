@@ -153,7 +153,7 @@
     h += `<div class="inc-missing ${ms.cls}">${ms.text}</div>`;
     h += `<details class="inc-more"><summary>Belohnung und so wird gezählt</summary>
       ${lv.reward ? `<p><b>Belohnung:</b> ${esc(lv.reward)}</p>` : ''}
-      <p><b>Neugeschäft-CC</b> sind die CC von Partnerinnen in deinem Team, die ab ${dLong(inc.start)} gestartet sind. <b>Aktiv</b> heißt: deine CC gesamt im Monat (du + Team ohne Manager-Teams), davon mindestens 1 CC persönlich. VIP-Kundinnen zählen nicht als Partnerinnen.</p>
+      <p><b>Neugeschäft-CC</b> sind die CC von Partnerinnen in deinem Team, die ab ${dLong(inc.start)} gestartet sind. <b>Aktiv</b> heißt: deine persönlichen CC im Monat, inklusive der CC deiner VIP-Kundinnen (FPC), wie „Total aktive CC“ in FLP360. VIP-Kundinnen zählen nicht als Partnerinnen.</p>
       <p>Neu dabei in diesem Zeitraum: <b>${lv.newMembers}</b> ${lv.newMembers === 1 ? 'Partnerin' : 'Partnerinnen'}.</p></details>`;
     return h;
   }
@@ -166,9 +166,9 @@
     const totals = (d.totalCc || d.ownCc).slice(0, 4).reverse();
     let h = `<h1>Hallo <em>${esc(d.firstName)}</em>,</h1>
       <p class="lede">hier siehst du jeden Tag, wo du bei deinen Incentives stehst. Stand: ${esc(asOf)}.</p>
-      <section class="card"><div class="label">Deine CC gesamt (du + Team)</div><div class="cc-row">
-      ${totals.map(m => `<div class="cc-m ${m.month === cur ? 'now' : ''} ${m.cc >= 4 ? 'ok' : ''}"><b>${cc(m.cc)}</b><span>${mName(m.month)}</span></div>`).join('')}
-      </div><div class="sub-row">Davon persönlich: ${months.map(m => `${mName(m.month)} ${cc(m.cc)}`).join(' · ')}</div></section>`;
+      <section class="card"><div class="label">Deine persönlichen CC (inkl. FPC)</div><div class="cc-row">
+      ${months.map(m => `<div class="cc-m ${m.month === cur ? 'now' : ''} ${m.cc >= 4 ? 'ok' : ''}"><b>${cc(m.cc)}</b><span>${mName(m.month)}</span></div>`).join('')}
+      </div><div class="sub-row">Mit Team gesamt: ${totals.map(m => `${mName(m.month)} ${cc(m.cc)}`).join(' · ')}</div></section>`;
     if(!d.incentives.length) h += `<section class="card"><p class="lede" style="margin:0;">Gerade läuft kein Incentive.</p></section>`;
     h += d.incentives.map(inc => `<section class="card inc-card">${incHtml(inc)}</section>`).join('');
     const team = d.team || [];
