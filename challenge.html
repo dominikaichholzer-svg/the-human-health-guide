@@ -492,6 +492,7 @@
   .bar{ background:rgba(233,240,244,.92); border-top:0; }
 
   /* Rezepte von der Webseite */
+  .wcard{ text-decoration:none; color:var(--ink); }
   .wlist{ display:grid; gap:8px; }
   .wrec{ display:grid; grid-template-columns:44px 1fr 18px; gap:12px; align-items:center; padding:10px 14px 10px 10px; border-radius:18px; background:var(--card); box-shadow:var(--shadow); color:var(--ink); text-decoration:none; }
   .wrec .wi{ width:44px; height:44px; border-radius:50%; background:var(--stripes); }
@@ -815,41 +816,41 @@
   // Rezepte von tuedirwasgutes.com (nur Titel + Link, Rezept öffnet auf der Webseite)
   const WEB_RECIPES_BASE = 'https://www.tuedirwasgutes.com/rezept-';
   const WEB_RECIPES = [
-    { c:'shakes', t:'Blaubeer-Shake', s:'blaubeer-shake' },
-    { c:'shakes', t:'Erbsen-Protein-Shake', s:'erbsen-protein-shake' },
-    { c:'shakes', t:'Erdbeer-Shake', s:'erdbeer-shake' },
-    { c:'shakes', t:'Schoko-Himbeer-Shake', s:'schokolade-himbeer-shake' },
-    { c:'shakes', t:'Pfirsich-Shake', s:'pfirsich-shake' },
-    { c:'shakes', t:'Lean-Power-Shake', s:'lean-power-shake' },
-    { c:'veggie', t:'Kichererbsen-Salat', s:'kichererbsen-salat' },
-    { c:'veggie', t:'Großer grüner Salat', s:'großer-grüner-salat' },
-    { c:'veggie', t:'Chia-Pudding', s:'chia-pudding' },
-    { c:'veggie', t:'Hummus', s:'hummus' },
-    { c:'veggie', t:'Ofengemüse mit Wildreis', s:'ofengemüse-mit-wildreis' },
-    { c:'veggie', t:'Hirse-Salat', s:'hirse-salat' },
-    { c:'veggie', t:'Linsensalat mit Gemüse', s:'linsensalat-mit-gemüse' },
-    { c:'veggie', t:'Gemüsepfanne mit Tofu', s:'gemüsepfanne-mit-tofu' },
-    { c:'veggie', t:'Zoodles mit Gemüse', s:'zoodles-mit-gemüse' },
-    { c:'veggie', t:'Blumenkohlreis', s:'blumenkohlreis' },
-    { c:'veggie', t:'Gemüsebrühe', s:'gemüsebrühe' },
-    { c:'veggie', t:'Chinakohl mit Paprika und Tofu', s:'chinakohl-mit-paprika-und-tofu' },
-    { c:'veggie', t:'Kürbissuppe mit Shiitake', s:'kürbissuppe-mit-shiitake' },
-    { c:'veggie', t:'Minestrone', s:'minestrone' },
-    { c:'veggie', t:'Spinat-Omelett mit Gemüse', s:'spinat-omelett-mit-gemüse' },
-    { c:'veggie', t:'Gemüse-Frittata', s:'gemüse-frittata' },
-    { c:'veggie', t:'Quinoa-Gemüse-Bowl', s:'quinoa-gemüse-bowl' },
-    { c:'veggie', t:'Hirse-Gemüse-Pfanne', s:'hirse-gemüse-pfanne' },
-    { c:'veggie', t:'Chili sin Carne', s:'chilli-sin-carne' },
-    { c:'veggie', t:'Kokos-Suppe', s:'kokos-suppe' },
-    { c:'fisch', t:'Curry-Hühnchen', s:'curry-hühnchen' },
-    { c:'fisch', t:'Gegrillte Fischspieße', s:'gegrillte-fischspiesse' },
-    { c:'fisch', t:'Putenstreifen mit Gemüse', s:'putenstreifen-mit-gemüse' },
-    { c:'fisch', t:'Hähnchenbrust mit Zitronensauce', s:'hähnchenbrust-mit-zitronensauce' },
-    { c:'fisch', t:'Lachsfilet auf Spargelgemüse', s:'lachsfilet-auf-spargelgemüse' },
-    { c:'fisch', t:'Wildlachs mit Süßkartoffeln', s:'wildlachs-mit-süßkartoffeln' },
-    { c:'fisch', t:'Lamm-Gemüse-Curry', s:'lamm-gemüse-curry' },
-    { c:'fisch', t:'Japanische Yams-Suppe', s:'japanische-yams-suppe' },
-    { c:'fisch', t:'Linsensalat mit Lachs', s:'linsensalat-mit-lachs' },
+    { c:'shakes', t:'Blaubeer-Shake', s:'blaubeer-shake', i:'dc45c0_d27c00527f094c01adc5f447daad7a51~mv2.jpeg' },
+    { c:'shakes', t:'Erbsen-Protein-Shake', s:'erbsen-protein-shake', i:'dc45c0_68d0849b68804ef4a5186aeee58d0146~mv2.jpeg' },
+    { c:'shakes', t:'Erdbeer-Shake', s:'erdbeer-shake', i:'dc45c0_9752e14e7edd45dda4f109863b20cc89~mv2.jpeg' },
+    { c:'shakes', t:'Schoko-Himbeer-Shake', s:'schokolade-himbeer-shake', i:'dc45c0_3f0b32fd2fcc406488c764c90b4616cf~mv2.jpeg' },
+    { c:'shakes', t:'Pfirsich-Shake', s:'pfirsich-shake', i:'dc45c0_e75d3cde668649a3ab433a0bb4376bf5~mv2.jpeg' },
+    { c:'shakes', t:'Lean-Power-Shake', s:'lean-power-shake', i:'11062b_fca5efaaf72d4f6f9ea7d8d71c6eb85d~mv2_d_4664_3731_s_4_2.jpg' },
+    { c:'veggie', t:'Kichererbsen-Salat', s:'kichererbsen-salat', i:'dc45c0_319a83b49ebe46b892e4677d1c311e88~mv2.jpeg' },
+    { c:'veggie', t:'Großer grüner Salat', s:'großer-grüner-salat', i:'dc45c0_656b14a7840a48daa48007f5f0b0bb71~mv2.jpeg' },
+    { c:'veggie', t:'Chia-Pudding', s:'chia-pudding', i:'dc45c0_fe85462bccfb45e49d1c4b863c24bbcb~mv2.jpeg' },
+    { c:'veggie', t:'Hummus', s:'hummus', i:'4b2fd48cdf704f02865da82c1ce366dc.jpg' },
+    { c:'veggie', t:'Ofengemüse mit Wildreis', s:'ofengemüse-mit-wildreis', i:'11062b_50eee36b769b4275a4fb3e504b69604f~mv2.jpeg' },
+    { c:'veggie', t:'Hirse-Salat', s:'hirse-salat', i:'11062b_17e85f0fdc884df18ab7b59b87c87fa0~mv2.jpg' },
+    { c:'veggie', t:'Linsensalat mit Gemüse', s:'linsensalat-mit-gemüse', i:'dc45c0_0a97d934e3c5471e86089d77d187da45~mv2.jpeg' },
+    { c:'veggie', t:'Gemüsepfanne mit Tofu', s:'gemüsepfanne-mit-tofu', i:'dc45c0_1fe42abcb7c14c41b23ab5b6e87e6dc3~mv2.jpeg' },
+    { c:'veggie', t:'Zoodles mit Gemüse', s:'zoodles-mit-gemüse', i:'dc45c0_d8b322f05a6346ae8edfbeaa28de0485~mv2.jpeg' },
+    { c:'veggie', t:'Blumenkohlreis', s:'blumenkohlreis', i:'dc45c0_f2f6cf77496d4785b0cd2e2ca3291e93~mv2.jpeg' },
+    { c:'veggie', t:'Gemüsebrühe', s:'gemüsebrühe', i:'dc45c0_2744f749983646cf90a47bab530a0c1f~mv2.jpeg' },
+    { c:'veggie', t:'Chinakohl mit Paprika und Tofu', s:'chinakohl-mit-paprika-und-tofu', i:'dc45c0_55532f27b885441b8a2bf0affeaf4cec~mv2.jpeg' },
+    { c:'veggie', t:'Kürbissuppe mit Shiitake', s:'kürbissuppe-mit-shiitake', i:'196d5b65ce9e40bf8c4b1a8b4f24fb0c.jpg' },
+    { c:'veggie', t:'Minestrone', s:'minestrone', i:'dc45c0_81826c59fbbb4a8d83e133da513f76e5~mv2.jpeg' },
+    { c:'veggie', t:'Spinat-Omelett mit Gemüse', s:'spinat-omelett-mit-gemüse', i:'dc45c0_14f11ab0009c44fb92c56ff30bb09254~mv2.jpeg' },
+    { c:'veggie', t:'Gemüse-Frittata', s:'gemüse-frittata', i:'dc45c0_86583354f6c043bbbc0bf5c2a9354c0a~mv2.jpeg' },
+    { c:'veggie', t:'Quinoa-Gemüse-Bowl', s:'quinoa-gemüse-bowl', i:'dc45c0_fa6b937957fa48cab5fc74bfefc783a2~mv2.jpeg' },
+    { c:'veggie', t:'Hirse-Gemüse-Pfanne', s:'hirse-gemüse-pfanne', i:'dc45c0_fcace072f93e4eb0bc89624a4f5d517c~mv2.jpeg' },
+    { c:'veggie', t:'Chili sin Carne', s:'chilli-sin-carne', i:'dc45c0_31c5a6d2a76942f294a1b93ebcfce798~mv2.jpeg' },
+    { c:'veggie', t:'Kokos-Suppe', s:'kokos-suppe', i:'dc45c0_8eaa3b30fdf04748bbf7606a4af820db~mv2.jpeg' },
+    { c:'fisch', t:'Curry-Hühnchen', s:'curry-hühnchen', i:'11062b_74eb0dc05716475da1f6ac504cca2290~mv2.jpeg' },
+    { c:'fisch', t:'Gegrillte Fischspieße', s:'gegrillte-fischspiesse', i:'dc45c0_a816d7d7defc42a982d572d2f15ef448~mv2.jpeg' },
+    { c:'fisch', t:'Putenstreifen mit Gemüse', s:'putenstreifen-mit-gemüse', i:'dc45c0_0fecb17c0a564281bdee510a85e881b7~mv2.jpeg' },
+    { c:'fisch', t:'Hähnchenbrust mit Zitronensauce', s:'hähnchenbrust-mit-zitronensauce', i:'dc45c0_2161909216634b8dba79a9a37df28a0a~mv2.jpeg' },
+    { c:'fisch', t:'Lachsfilet auf Spargelgemüse', s:'lachsfilet-auf-spargelgemüse', i:'dc45c0_847cf02c5b5846178eae8467b35702de~mv2.jpeg' },
+    { c:'fisch', t:'Wildlachs mit Süßkartoffeln', s:'wildlachs-mit-süßkartoffeln', i:'dc45c0_13dedebb7153407ea7f0890015970caf~mv2.jpeg' },
+    { c:'fisch', t:'Lamm-Gemüse-Curry', s:'lamm-gemüse-curry', i:'dc45c0_5d4658aea0b44eab8b55521a6af63e72~mv2.jpeg' },
+    { c:'fisch', t:'Japanische Yams-Suppe', s:'japanische-yams-suppe', i:'dc45c0_e0703f0911724676ab19b31dee134e11~mv2.jpeg' },
+    { c:'fisch', t:'Linsensalat mit Lachs', s:'linsensalat-mit-lachs', i:'dc45c0_328c176b7e084755a75b4007aa6afc5e~mv2.jpeg' },
   ];
   const WEB_CATS = [ { k:'shakes', t:'Shakes' }, { k:'veggie', t:'Vegetarisch' }, { k:'fisch', t:'Fisch & Fleisch' } ];
   const RECIPE_CATS = [
@@ -1094,7 +1095,7 @@
     rezepte: () => `<p class="sub">Leichte Rezepte zum Nachkochen. Tipp für die C9-Tage: Ab Tag 3 passen vor allem Gerichte mit viel Gemüse und Eiweiß, Beilagen lässt du bis Tag 9 weg.</p>
       <div class="chips" id="wChips"><button type="button" class="chip on" data-wc="">Alle</button>${WEB_CATS.map(c => `<button type="button" class="chip" data-wc="${c.k}">${esc(c.t)}</button>`).join('')}</div>
       <div id="wList">${webList('')}</div>
-      <p class="mini" style="margin-top:10px">Die Rezepte öffnen sich auf tuedirwasgutes.com.</p>
+      <p class="mini" style="margin-top:10px">Rezepte und Fotos von tuedirwasgutes.com. Das Rezept öffnet sich auf der Webseite.</p>
       <h3 class="h4" id="buch">Dein Rezeptbuch zum Herunterladen</h3>
       ${RENDER.buch().replace(/<a class="morelink" href="#rezepte">[\s\S]*?<\/a>/, '')}`,
     buch: () => `<div class="bookhero">
@@ -1238,8 +1239,9 @@
   }
 
   // ---------- Rezepte von der Webseite ----------
+  const wixImg = (id) => `https://static.wixstatic.com/media/${id}/v1/fill/w_420,h_420,al_c,q_80/${id.split('~')[0]}.jpg`;
   function webList(cat){
-    return `<div class="wlist">${WEB_RECIPES.filter(r => !cat || r.c === cat).map(r => { const c = WEB_CATS.find(x => x.k === r.c) || {}; return `<a class="wrec" href="${esc(WEB_RECIPES_BASE + encodeURI(r.s))}" target="_blank" rel="noopener"><span class="wi" data-c="${r.c}"></span><span><b>${esc(r.t)}</b><small>${esc(c.t)}</small></span><i>${ico('weiter')}</i></a>`; }).join('')}</div>`;
+    return `<div class="prods">${WEB_RECIPES.filter(r => !cat || r.c === cat).map(r => { const c = WEB_CATS.find(x => x.k === r.c) || {}; return `<a class="prod wcard" href="${esc(WEB_RECIPES_BASE + encodeURI(r.s))}" target="_blank" rel="noopener"><div class="pic" style="background-image:url('${esc(wixImg(r.i))}')"></div><div class="txt"><span class="tg">${esc(c.t)}</span><h3>${esc(r.t)}</h3><span class="more">Zum Rezept →</span></div></a>`; }).join('')}</div>`;
   }
   document.addEventListener('click', (e) => {
     const ch = e.target.closest('#wChips .chip'); if(!ch) return;
