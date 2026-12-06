@@ -458,7 +458,9 @@
   .hello button{ color:var(--forest); }
   .hello input{ background:#fff; color:var(--ink); border-color:var(--line); }
   .hello .ok{ background:var(--forest); color:#fff; }
-  .hero h1{ color:var(--ink); font-size:clamp(32px, 9vw, 48px); line-height:1.08; }
+  .hero h1{ color:var(--ink); font-size:clamp(28px, 7.6vw, 44px); line-height:1.1; margin-bottom:8px; }
+  .hero{ padding-bottom:0; } .brand{ margin-bottom:10px; font-size:10.5px; } .lead{ font-size:15.5px; margin-bottom:16px; }
+  .hero .btn{ padding:13px 22px; font-size:15px; } .when{ margin-top:10px; font-size:13px; }
   .lead{ color:var(--muted); margin-bottom:20px; }
   .when{ color:var(--muted); }
   .btn.sand{ background:var(--forest); color:#fff; }
@@ -899,7 +901,7 @@
     const pct = Math.round(past / 9 * 100);
     const big = !preview && todayN < 1 ? `${1 - todayN}` : `${pct} %`;
     const small = !preview && todayN < 1 ? (todayN === 0 ? 'Tag bis zum Start' : 'Tage bis zum Start') : (pos >= 9 ? 'Alle 9 Tage geschafft' : `Tag ${now} von 9`);
-    $('progress').innerHTML = `<span class="eyebrow">Dein Weg</span><h3 style="margin:0 0 6px;font-size:20px">Deine 9 Tage im Überblick</h3>
+    $('progress').innerHTML = `<span class="eyebrow">Dein Weg durch die 9 Tage</span>
       <div class="gauge"><svg viewBox="0 0 320 178" role="img" aria-label="${esc(small)}">
         <defs><pattern id="gStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#EEF4F8"/><rect width="4" height="8" fill="#BCD3E3"/></pattern></defs>
         ${segs}
