@@ -598,12 +598,13 @@
   /* Partner: Platzhalter ohne Foto, Aktionsknöpfe */
   .pph{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; padding:14px; position:relative; overflow:hidden;
     background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(160deg, var(--forest2), var(--forest)); color:#fff; }
-  .pph-physio{ background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.4), transparent 70%), linear-gradient(160deg, #E9DFCD, var(--sand)); color:var(--forest); }
-  .pph-yoga{ background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.4), transparent 70%), linear-gradient(160deg, #CBD5C4, var(--sage)); color:var(--forest); }
+  .prod .pic.pph{ background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(160deg, var(--forest2), var(--forest)); }
+  .prod .pic.pph-physio, .pph-physio{ background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.4), transparent 70%), linear-gradient(160deg, #E9DFCD, var(--sand)); color:var(--forest); }
+  .prod .pic.pph-yoga, .pph-yoga{ background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.4), transparent 70%), linear-gradient(160deg, #CBD5C4, var(--sage)); color:var(--forest); }
   .pph .mono{ width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 24px var(--sans); border:1.5px solid currentColor; opacity:.9; margin-bottom:6px; }
   .pph b{ font:700 17px/1.2 var(--sans); color:inherit !important; }
   .pph small{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; opacity:.75; }
-  .pph.big{ min-height:190px; }
+  .pph.big{ min-height:170px; }
   .pph.big .mono{ width:70px; height:70px; font-size:30px; }
   .pph.big b{ font-size:22px; }
   .pbtns{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:16px 0 6px; }
@@ -612,8 +613,8 @@
   .pb.wa{ background:var(--wa, #25D366); color:#fff; }
   .pb:active{ transform:scale(.97); }
   .sheet ul.offer, .sheet ul.pinfo{ list-style:none; padding:0; margin:6px 0 10px; display:grid; gap:8px; }
-  .sheet ul.offer li{ position:relative; padding-left:18px; }
-  .sheet ul.offer li::before{ content:""; position:absolute; left:2px; top:.55em; width:7px; height:7px; border-radius:50%; background:var(--sage); }
+  .sheet ul.offer li{ display:block; position:relative; padding:11px 14px 11px 32px; }
+  .sheet ul.offer li::before{ content:""; position:absolute; left:14px; top:18px; width:8px; height:8px; border-radius:50%; background:var(--forest2); }
   .sheet ul.pinfo li{ display:flex; gap:10px; align-items:flex-start; }
   .sheet ul.pinfo .ico{ width:18px; height:18px; flex:0 0 auto; color:var(--forest2); margin-top:2px; }
   /* Erfolge: Umschalter + Galerien */
@@ -635,6 +636,7 @@
   .cv-d .dl svg{ width:100%; height:auto; display:block; }
   .cv-d .top{ display:flex; align-items:center; justify-content:space-between; position:relative; }
   .cv-d .no{ font:600 12px var(--sans); letter-spacing:.12em; opacity:.8; }
+  .cv-d .top{ gap:10px; justify-content:flex-start; } .cv-d .ln{ flex:1; height:1px; background:currentColor; opacity:.3; }
   .cv-d .ey{ margin:0 !important; font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:inherit !important; opacity:.75; }
   .cv-d .mid{ position:relative; display:flex; flex-direction:column; gap:5px; }
   .cv-d .nm{ font:700 30px/1.05 var(--sans) !important; letter-spacing:-.01em; color:inherit !important; }
@@ -1400,7 +1402,7 @@
     if(p.phone) rows.push(`<li>${ico('phone')}<span>${esc(p.phone)}</span></li>`);
     if(p.email) rows.push(`<li>${ico('mail')}<span>${esc(p.email)}</span></li>`);
     const head = p.img ? `<div class="img" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>`
-      : `<div class="pph pph-${esc(p.cat)} big"><span class="mono">${esc(p.name.replace(/[^A-Za-zÄÖÜ]/g, '').slice(0, 1))}</span><b>${esc(p.name.split(' · ')[0])}</b><small>${esc(p.sub || c.t || '')}</small></div>`;
+      : `<div class="pph pph-${esc(p.cat)} big"><span class="mono">${esc(p.name.replace(/[^A-Za-zÄÖÜ]/g, '').slice(0, 1))}</span><small>${esc(p.sub || c.t || '')}</small></div>`;
     $('sheetBody').innerHTML = `${head}
       <div class="bd"><span class="tag">${c.icon || ''} ${esc(c.t || 'Partner')}${p.place ? ` · ${esc(p.place)}` : ''}</span><h2>${esc(p.name)}</h2>${p.org ? `<p class="mini" style="margin-top:-4px">${esc(p.org)}</p>` : ''}<p>${esc(p.text)}</p>
       <div class="pbtns">${btns.join('')}</div>
@@ -1429,7 +1431,7 @@
   function expertCover(x){
     const attrs = `type="button" data-mp4="${esc(x.src)}" aria-label="Video von ${esc(x.name)} abspielen"`;
     if(COVER === 'd'){ const n = EXPERTS.indexOf(x);
-      return `<button ${attrs} class="cover cv-d cv-d${n % 4}"><span class="dl">${LEAF}</span><span class="top"><span class="no">${String(n + 1).padStart(2, '0')}</span><span class="ey">Experten-Talk</span></span><span class="mid"><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span>${x.topic ? `<span class="tp">${esc(x.topic)}</span>` : ''}</span><span class="bt"><span class="pl">${ico('play')}</span><span>Video ansehen</span></span></button>`; }
+      return `<button ${attrs} class="cover cv-d cv-d${n % 4}"><span class="dl">${LEAF}</span><span class="top"><span class="no">${String(n + 1).padStart(2, '0')}</span><span class="ln"></span></span><span class="mid"><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span>${x.topic ? `<span class="tp">${esc(x.topic)}</span>` : ''}</span><span class="bt"><span class="pl">${ico('play')}</span><span>Ansehen</span></span></button>`; }
     if(COVER === 'b') return `<button ${attrs} class="cover cv-b"><span class="ey">✦ Experten-Video ✦</span><span class="ph" style="background-image:url('${esc(x.photo)}')"></span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
     if(COVER === 'c') return `<button ${attrs} class="cover cv-c"><span class="wm">${esc(x.name[0])}</span><span class="ey">✦ Experten-Video ✦</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
     return `<button ${attrs} class="cover cv-a" style="background-image:url('${esc(x.photo)}')"><span class="tg">Experten-Video</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
