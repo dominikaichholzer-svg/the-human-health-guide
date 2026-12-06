@@ -158,6 +158,12 @@ exports.handler = async function (event) {
     } catch (e) { incs = []; }
     const wanted = person.incentives || Object.keys(KINDS);
     incs = incs.filter((i) => isVisible(i, today) && wanted.some((k) => KINDS[k] && KINDS[k](i.title)));
+    // Von Dominik bestätigte Werte (z. B. AS, die im Export fehlen) gehen vor der Automatik
+    const manual = person.manual || {};
+    incs.forEach((i) => {
+      const kind = Object.keys(KINDS).find((k) => KINDS[k](i.title));
+      if (kind && manual[kind]) data.entries[`${i.id}|main`] = { ...manual[kind], updated_at: today };
+    });
 
     const months = exp.months || [];
     return json(200, {
