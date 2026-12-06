@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Meine C9 Neujahrs-Challenge · Coach Oaki Team</title>
+<meta name="description" content="Dein Begleiter für die C9 Neujahrs-Challenge: jeden Tag dein Text und Video, dazu Rezepte, Workouts und Tipps.">
+<meta property="og:title" content="Meine C9 Neujahrs-Challenge">
+<meta property="og:description" content="Jeden Tag dein Begleittext mit Video, dazu Rezepte, Workouts und Tipps.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coach Oaki Team">
+<meta name="theme-color" content="#0D2A21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Getfit-Look (Tannengrün + Gold), neujahrlich: Goldfunken statt Lichterkette und Schnee */
+  :root{
+    --night:#0D2A21; --night2:#16443A; --snow:#F7F2E7; --gold:#D9AE5C; --gold-deep:#A87A2B; --berry:#B8443A;
+    --bg:#FBF8F2; --card:#FFFFFF; --ink:#15261E; --muted:#5D6B64; --line:#E8E1D3; --green:#1F5A43; --green-soft:#E6F0EA; --gold-soft:#F6ECD7; --wa:#25D366;
+    --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  html,body{ margin:0; }
+  body{ background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16.5px; line-height:1.6; -webkit-font-smoothing:antialiased; padding-bottom:84px; }
+  .in{ max-width:720px; margin:0 auto; padding-left:max(18px, env(safe-area-inset-left)); padding-right:max(18px, env(safe-area-inset-right)); }
+  a{ color:var(--green); }
+
+  /* Kopf */
+  .hero{ position:relative; overflow:hidden; color:var(--snow);
+    background: radial-gradient(620px 360px at 88% -80px, rgba(217,174,92,.32), transparent 70%),
+                radial-gradient(520px 340px at -10% 120%, rgba(217,174,92,.14), transparent 70%),
+                linear-gradient(170deg, var(--night2), var(--night) 78%);
+    padding-top:calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom:30px; }
+  #sparks{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .hero .in{ position:relative; }
+  .brand{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(247,242,231,.7); padding-bottom:12px; border-bottom:1px solid rgba(247,242,231,.16); }
+  .brand b{ color:var(--snow); }
+  .year{ font:500 13px var(--serif); letter-spacing:.3em; color:var(--gold); margin:22px 0 0; }
+  .hero h1{ font-family:var(--serif); font-weight:700; font-size:clamp(34px, 8vw, 54px); line-height:1.04; margin:6px 0 10px; text-wrap:balance; }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .who{ display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; border:1px solid rgba(217,174,92,.45); font-size:13.5px; }
+  .who b{ color:var(--gold); }
+  .status{ margin:16px 0 12px; font-size:17px; color:rgba(247,242,231,.9); }
+  .status b{ color:var(--gold); font-family:var(--serif); font-size:22px; font-weight:700; }
+  /* 9 Punkte */
+  .dots{ display:grid; grid-template-columns:repeat(9, minmax(0,1fr)); gap:6px; max-width:460px; }
+  .dot{ aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 14px var(--sans); border:1.5px solid rgba(217,174,92,.4); color:rgba(247,242,231,.55); background:rgba(255,255,255,.04); padding:0; cursor:default; }
+  .dot.done{ background:var(--gold); color:#21170A; border-color:var(--gold); cursor:pointer; }
+  .dot.today{ background:var(--snow); color:var(--night); border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,174,92,.45), 0 0 18px rgba(217,174,92,.55); cursor:pointer; }
+  .dot.sel{ outline:2px solid var(--snow); outline-offset:2px; }
+  .dot.lock{ font-size:11px; }
+
+  main{ padding-top:22px; }
+  h2{ font-family:var(--serif); font-weight:700; font-size:clamp(24px, 5vw, 30px); line-height:1.15; margin:0 0 6px; text-wrap:balance; }
+  h2 em{ font-style:italic; font-weight:500; color:var(--green); }
+  .sub{ color:var(--muted); margin:0 0 18px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 20px; box-shadow:0 6px 24px rgba(21,38,30,.05); }
+  .card + .card{ margin-top:14px; }
+
+  /* Tagestext */
+  .daycard{ border:1.5px solid var(--gold); }
+  .daytag{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .daycard h2{ margin-top:4px; }
+  .msg p{ margin:0 0 12px; }
+  .msg ul{ list-style:none; margin:0 0 14px; padding:0; display:grid; gap:8px; }
+  .msg li{ display:grid; grid-template-columns:28px 1fr; gap:6px; background:var(--bg); border-radius:12px; padding:10px 12px; }
+  .msg li i{ font-style:normal; font-size:18px; }
+  .msg .hint{ background:var(--gold-soft); border-radius:12px; padding:12px 14px; font-size:15px; }
+  .msg .end{ font-weight:600; color:var(--green); }
+
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 20px; border-radius:14px; border:0; background:var(--gold); color:#21170A; font:700 16px var(--sans); text-decoration:none; cursor:pointer; }
+  .btn.green{ background:var(--green); color:#fff; }
+  .btn.line{ background:transparent; color:var(--green); border:1.5px solid var(--green); }
+  .btn.wa{ background:var(--wa); color:#06200F; }
+  .btn.full{ width:100%; }
+  .btn:focus-visible, .tile:focus-visible, .dot:focus-visible, .back:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+
+  /* Videos (Vimeo, YouTube): erst beim Antippen laden */
+  .vframe{ position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:linear-gradient(165deg, var(--night2), var(--night)); margin-top:6px; }
+  .vframe iframe, .vframe video{ position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; }
+  .vframe .poster{ position:absolute; inset:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:0; color:var(--snow); font:600 15px var(--sans); cursor:pointer; background-size:cover; background-position:center;
+    background-color:transparent; }
+  .vframe .poster::before{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,42,33,.15), rgba(13,42,33,.65)); }
+  .vframe .poster span{ position:relative; }
+  .vframe .poster .pl{ width:62px; height:62px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; box-shadow:0 0 24px rgba(217,174,92,.5); }
+  .vframe .poster .pl::before{ content:""; border-left:18px solid var(--night); border-top:11px solid transparent; border-bottom:11px solid transparent; margin-left:5px; }
+
+  /* Kacheln */
+  .tiles-head{ margin:30px 0 12px; }
+  .tiles{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  .tile{ display:flex; align-items:center; gap:12px; text-align:left; padding:16px 14px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:600 15.5px var(--sans); text-decoration:none; cursor:pointer; min-height:68px; }
+  .tile i{ font-style:normal; font-size:26px; flex:0 0 auto; }
+  .tile small{ display:block; font-weight:400; font-size:12.5px; color:var(--muted); line-height:1.3; }
+  @media (min-width:640px){ .tiles{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+
+  /* Unterseiten */
+  .view{ padding-top:4px; }
+  .back{ display:inline-flex; align-items:center; gap:6px; margin:0 0 14px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); font:600 15px var(--sans); color:var(--ink); cursor:pointer; }
+  .list{ display:grid; gap:12px; }
+  .item{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .item h3{ margin:0 0 4px; font-size:17px; }
+  .item p{ margin:0 0 10px; color:var(--muted); font-size:15px; }
+  .item .btns{ display:flex; flex-wrap:wrap; gap:8px; }
+  .item .btn{ padding:11px 16px; font-size:15px; }
+  .soon{ border:1.5px dashed var(--gold); background:var(--gold-soft); border-radius:16px; padding:16px; color:var(--ink); font-size:15px; }
+  .soon b{ display:block; margin-bottom:2px; }
+  .book{ display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:center; }
+  .book img{ width:100%; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+  .prod{ display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:center; }
+  .prod .pic{ width:84px; height:84px; border-radius:14px; background:var(--bg) center/contain no-repeat; display:flex; align-items:center; justify-content:center; font-size:34px; }
+  .prod p{ margin:0; }
+  .exp{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  .exp .item{ padding:10px; }
+  .exp .vframe{ aspect-ratio:9/14; }
+  .exp h3{ font-size:16px; margin:10px 2px 0; }
+  .exp p{ font-size:13px; margin:0 2px 8px; }
+  .exp .btn{ width:100%; padding:10px; font-size:14px; }
+  .flyer{ width:100%; border-radius:12px; display:block; margin-bottom:10px; }
+  .mini{ font-size:13px; color:var(--muted); }
+
+  /* Feedback */
+  .q{ margin-bottom:18px; }
+  .q > b{ display:block; margin-bottom:8px; }
+  .scale{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; }
+  .opt{ padding:12px 6px; border-radius:12px; border:1.5px solid var(--line); background:var(--card); font:500 15px var(--sans); color:var(--ink); cursor:pointer; text-align:center; }
+  .opt.sel{ border-color:var(--green); background:var(--green-soft); }
+  .opts{ display:grid; gap:8px; }
+  .opts .opt{ text-align:left; padding:13px 14px; }
+  textarea, input[type=text]{ width:100%; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; font:400 16px var(--sans); color:var(--ink); background:var(--card); }
+  textarea{ min-height:90px; resize:vertical; }
+  .thanks{ text-align:center; padding:26px 10px; }
+  .thanks i{ font-style:normal; font-size:44px; }
+
+  /* Ansprechperson unten */
+  .bar{ position:fixed; left:0; right:0; bottom:0; z-index:20; padding:10px max(14px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left)); background:rgba(251,248,242,.94); backdrop-filter:blur(8px); border-top:1px solid var(--line); }
+  .bar .in{ display:flex; gap:8px; padding:0; }
+  .bar .btn{ flex:1; padding:12px 14px; font-size:15px; }
+
+  /* F15 Pop-up */
+  .overlay{ position:fixed; inset:0; background:rgba(8,22,17,.62); display:flex; align-items:center; justify-content:center; padding:18px; z-index:50; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .modal{ position:relative; width:100%; max-width:430px; max-height:calc(100vh - 36px); overflow:auto; border-radius:22px; color:var(--snow);
+    background: radial-gradient(400px 220px at 90% -40px, rgba(217,174,92,.32), transparent 70%), linear-gradient(170deg, var(--night2), var(--night));
+    border:1px solid rgba(217,174,92,.45); padding:26px 22px 18px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+  .modal .close{ position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:var(--snow); font-size:20px; cursor:pointer; }
+  .modal .tag{ display:inline-block; background:var(--gold); color:#21170A; font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:8px; }
+  .modal h2{ color:var(--snow); margin:12px 0 8px; }
+  .modal h2 em{ color:var(--gold); }
+  .modal p{ margin:0 0 12px; color:rgba(247,242,231,.88); font-size:15px; }
+  .modal ul{ list-style:none; margin:0 0 16px; padding:0; display:grid; gap:6px; font-size:15px; }
+  .modal .later{ display:block; width:100%; margin-top:8px; background:none; border:0; color:rgba(247,242,231,.7); font:500 14px var(--sans); padding:8px; cursor:pointer; }
+
+  .pv{ background:var(--berry); color:#fff; text-align:center; font-size:13px; padding:6px; }
+  footer{ padding:30px 0 20px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="pv" id="pvBar" hidden>Vorschau-Modus: alle Tage sind offen (nur für dich zum Korrekturlesen).</div>
+
+<header class="hero">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="brand"><b>Coach Oaki Team</b><span>C9 Neujahrs-Challenge</span></div>
+    <p class="year">✦ 2027 ✦</p>
+    <h1>Leicht ins <em>neue Jahr</em></h1>
+    <div class="who" id="who" hidden></div>
+    <p class="status" id="status"></p>
+    <div class="dots" id="dots" aria-label="Deine 9 Tage"></div>
+  </div>
+</header>
+
+<main class="in">
+  <!-- Startseite -->
+  <div id="home">
+    <div id="todayBox"></div>
+
+    <h2 class="tiles-head">Alles für dich</h2>
+    <div class="tiles" id="tiles"></div>
+  </div>
+
+  <!-- Unterseiten -->
+  <div id="view" class="view" hidden></div>
+
+  <footer>
+    Diese Seite begleitet dich durch dein C9-Programm. Sie ersetzt keine ärztliche Beratung. Wenn du schwanger bist, stillst, Medikamente nimmst oder gesundheitliche Beschwerden hast, sprich vorher mit deiner Ärztin oder deinem Arzt.
+  </footer>
+</main>
+
+<div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
+
+<div class="overlay" id="f15" role="dialog" aria-modal="true" aria-labelledby="f15Title">
+  <div class="modal">
+    <button class="close" type="button" data-close aria-label="Schließen">×</button>
+    <span class="tag">Dein nächster Schritt</span>
+    <h2 id="f15Title">Wie geht's nach dem <em>C9</em> weiter?</h2>
+    <p>Das C9 ist dein Start. Mit <b>F15</b> machst du einfach weiter, mit einem klaren Plan für Ernährung, Bewegung und Mindset.</p>
+    <ul>
+      <li>💚 Du nutzt den Schwung aus deinen C9-Tagen</li>
+      <li>💚 Du baust neue Gewohnheiten Schritt für Schritt auf</li>
+      <li>💚 Passt zu deinem Ziel: Wohlfühlen halten, Muskeln aufbauen oder Gewicht reduzieren</li>
+    </ul>
+    <div id="f15Cta"></div>
+    <button class="later" type="button" data-close>Später</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  // ================= EINSTELLUNGEN =================
+  // Starttag der Gruppe (Tag 1). Tag 2 öffnet am Tag danach usw. Gerechnet wird in Wiener Zeit.
+  const START = '2027-01-30';
+  // Ab diesem Tag kommt einmal am Tag das F15-Pop-up (bis Tag 9).
+  const F15_FROM = 4;
+
+  // ================= WILLKOMMENSTEXT (Entwurf, mit Coach Oaki abstimmen) =================
+  const WELCOME = {
+    title: 'Willkommen bei deiner <em>Challenge</em>! 🎉',
+    body: `<p>Schön, dass du dabei bist! Die nächsten 9 Tage gehen wir gemeinsam. Hier findest du jeden Tag deinen Begleittext mit einem kurzen Video, dazu Rezepte, Workouts und Tipps.</p>
+<ul>
+<li><i>1️⃣</i><span>Schau jeden Tag hier vorbei. Dein Text für heute steht immer ganz oben.</span></li>
+<li><i>2️⃣</i><span>Nimm dir ein paar Minuten für das Video des Tages.</span></li>
+<li><i>3️⃣</i><span>Fragen? Schreib deiner Ansprechperson, dafür ist sie da.</span></li>
+</ul>
+<p class="hint"><b>Vor dem Start:</b> Box auspacken und das Booklet anschauen, einkaufen gehen, eine Wasserflasche bereitstellen. Unten unter <b>Produkte</b> siehst du, was in deiner Box ist.</p>
+<p class="end">Wir freuen uns auf die 9 Tage mit dir! 💜</p>`,
+  };
+
+  // ================= DIE 9 TAGE =================
+  // video: Vimeo-Link wie aus der Nachricht
+  const DAYS = [
+    { title:'Let’s go! 💪', video:'https://vimeo.com/968613891/e6cc3b153a', body:`
+<p>Heute startest du. Ein paar schnelle Tipps für dich:</p>
+<ul>
+<li><i>💧</i><span><b>Viel Wasser trinken.</b> Gern mit Zitrone, Gurke oder Argi+. Ungesüßter Tee passt auch.</span></li>
+<li><i>🌾</i><span><b>Fiber-Stick nicht vergessen!</b> Er gehört fix zu deinem Tag.</span></li>
+<li><i>🚶</i><span><b>Jeden Tag bewegen.</b> Schon 30 Minuten spazieren reichen.</span></li>
+</ul>
+<p class="end">Let’s go, dein Start in mehr Wohlbefinden! 💜🔥</p>` },
+
+    { title:'Du tust dir gerade richtig gut 🫶', video:'https://vimeo.com/994370860/71b6c51257', body:`
+<p>Dein Verdauungssystem bekommt in diesen Tagen eine kleine Pause.</p>
+<ul>
+<li><i>💧</i><span><b>Trink heute wieder viel stilles Wasser.</b> Ein Glas warmes Wasser in der Früh ist ein guter Start in den Tag.</span></li>
+</ul>
+<p class="hint"><b>Gut zu wissen:</b> Manche spüren in den ersten Tagen leichte Kopfschmerzen oder sind etwas müder, weil sich das Essen umstellt. Trink genug und gönn dir Ruhe. Wenn es dir nicht gut geht, melde dich bei deiner Ansprechperson und hol dir im Zweifel ärztlichen Rat.</p>
+<p class="end">Du schaffst das! Denk daran, warum du gestartet bist 🔥</p>` },
+
+    { title:'Ab heute wieder feste Nahrung 🥗', video:'https://vimeo.com/963130208/6cf9d49c92', body:`
+<p>Stark! 🎉 Die ersten 2 Tage hast du geschafft.</p>
+<ul>
+<li><i>🍽️</i><span><b>Iss nur, wenn du wirklich Hunger hast,</b> und hör auf, wenn du satt bist.</span></li>
+<li><i>🕯️</i><span><b>Langsam essen und gut kauen</b> (20 bis 30 Mal). Leg das Besteck zwischendurch ab.</span></li>
+<li><i>📱</i><span><b>Ohne Ablenkung essen:</b> Handy und Fernseher bleiben aus.</span></li>
+<li><i>🥣</i><span><b>Tipp:</b> Starte mit einer Suppe oder einem Salat.</span></li>
+<li><i>🥚</i><span><b>Pro Mahlzeit 20 bis 25 g Eiweiß und viel Gemüse.</b> Beilagen wie Nudeln, Reis oder Brot lässt du weiter weg, dann brauchst du keine Kalorien zu zählen.</span></li>
+</ul>
+<p class="end">Genieß es 🥰</p>` },
+
+    { title:'Du bist mittendrin ☀️', video:'https://vimeo.com/968624358/e2fcfc4507', body:`
+<p>Guten Morgen! Vielleicht spürst du schon mehr Energie und Leichtigkeit ✨</p>
+<p>Das C9 ist dein Start, und so kann es weitergehen: <b>F15</b> 💚</p>
+<ul>
+<li><i>💚</i><span>Du baust neue Gewohnheiten auf: Ernährung, Bewegung und Mindset.</span></li>
+<li><i>💚</i><span>Du nutzt den Schwung aus deinen C9-Tagen.</span></li>
+<li><i>💚</i><span>Passt zu deinem Ziel: Wohlfühlen halten, Muskeln aufbauen oder Gewicht reduzieren.</span></li>
+<li><i>💚</i><span>F15 gibt dir einen klaren Plan für die nächsten Wochen.</span></li>
+</ul>
+<p class="end">Wir sind an deiner Seite 🤝 Frag deine Ansprechperson nach den nächsten Schritten.</p>` },
+
+    { title:'Heute geht’s ums Einkaufen 🛒', video:'https://vimeo.com/963085301/7680bef48b', body:`
+<p>Was du einkaufst, isst du auch. Darum lohnt sich ein bewusster Einkauf.</p>
+<ul>
+<li><i>🚫</i><span><b>Geh nie hungrig einkaufen.</b></span></li>
+<li><i>📋</i><span><b>Schreib dir eine Einkaufsliste</b> und halte dich daran.</span></li>
+<li><i>📢</i><span><b>Vorsicht bei stark beworbenen Produkten,</b> da steckt oft viel Zucker drin.</span></li>
+<li><i>🌰</i><span><b>Hol dir gesunde Alternativen,</b> zum Beispiel Nüsse statt Chips.</span></li>
+</ul>
+<p class="hint">Was zu Hause liegt, wird auch gegessen. Also lieber gleich im Geschäft bewusst auswählen. Eine Einkaufsliste findest du unten unter <b>Rezepte</b>.</p>` },
+
+    { title:'Wann kommt der Energiekick? 🚀', video:'https://vimeo.com/973031928/cad45670c9', body:`
+<p>Viele merken ihn ungefähr ab Tag 5 oder 6 🤩</p>
+<ul>
+<li><i>🍽️</i><span>Leichte Mahlzeiten liegen weniger schwer im Magen.</span></li>
+<li><i>💧</i><span>Du trinkst mehr und isst bewusster.</span></li>
+<li><i>🚶</i><span>Du bewegst dich jeden Tag ein bisschen.</span></li>
+</ul>
+<p class="hint">Jeder Körper ist anders, sei geduldig mit dir 🫶 Bei Fragen melde dich bei deiner Ansprechperson.</p>
+<p class="end">Weiter so, du machst das mega! 💜💪</p>` },
+
+    { title:'Wasser marsch! 🚰', video:'https://vimeo.com/963152091/f4f7863741', body:`
+<p>Dein Körper besteht zu einem großen Teil aus Wasser. Er braucht es für Verdauung, Kreislauf und den Transport von Nährstoffen.</p>
+<ul>
+<li><i>💧</i><span><b>Trink ungefähr 2 bis 3 Liter am Tag,</b> am besten stilles Wasser.</span></li>
+<li><i>😴</i><span>Wer zu wenig trinkt, wird oft schneller müde oder unkonzentriert.</span></li>
+<li><i>🚫</i><span><b>Lieber weglassen:</b> zuckerhaltige Getränke und zu viel Kaffee.</span></li>
+<li><i>🍋</i><span><b>Tipp:</b> Verfeinere dein Wasser mit Zitrone, Ingwer oder Minze.</span></li>
+</ul>
+<p class="hint">Mach es dir leicht: Stell dir das Wasser gut sichtbar hin 👀</p>
+<p class="end">Prost! 💧😍</p>` },
+
+    { title:'Heute im Fokus: deine Haut 🌿', video:'https://vimeo.com/972955734/b3e49e2ed7', body:`
+<p>Fast geschafft, sei stolz auf dich! 💪✨</p>
+<p>Deine Haut ist dein größtes Organ und zeigt oft, wie es dir gerade geht.</p>
+<ul>
+<li><i>💧</i><span>Genug trinken</span></li>
+<li><i>😴</i><span>Ausreichend schlafen</span></li>
+<li><i>🧴</i><span>Sanfte Pflege, morgens und abends</span></li>
+</ul>
+<p class="hint">Wenn sich deine Haut in diesen Tagen verändert, gib ihr Zeit und Pflege. Bei Fragen melde dich bei deiner Ansprechperson. Im Video bekommst du Tipps für deine Haut 👇</p>
+<p class="end">Einen wundervollen Tag! 💜</p>` },
+
+    { title:'Du hast es geschafft! 🥇', video:'https://vimeo.com/963143511/40e7974aef', body:`
+<p>Guten Morgen, Champion! Genieß diesen letzten Tag wie die letzten Meter eines Marathons 🏁</p>
+<p class="hint"><b>Spür mal rein:</b> Was hat sich verändert, körperlich und im Kopf? 😍 Nimm das Gefühl und die neuen Gewohnheiten mit in deinen Alltag.</p>
+<p><b>Wie geht’s weiter?</b></p>
+<ul>
+<li><i>👉</i><span><b>F15 oder Vital5</b> als nächster Schritt</span></li>
+<li><i>🌿</i><span><b>Aloe Vera Gel</b> weiter täglich</span></li>
+<li><i>🥤</i><span><b>Shakes und Nahrungsergänzungen</b> flexibel nutzen</span></li>
+</ul>
+<p>Sprich mit deiner Ansprechperson über deinen nächsten Schritt 📲 Und erzähl uns unter <b>Feedback</b>, wie es dir gegangen ist.</p>
+<p class="end">Sei stolz auf dich, mega Leistung! 🏆💜</p>` },
+  ];
+
+  // ================= MATERIAL DER REITER =================
+  const WORKOUTS = [
+    { id:'AUN4BjC4p_I', title:'Workout 1' },
+    { id:'P-42NotgvlE', title:'Workout 2' },
+    { id:'CM_yvPt4Czo', title:'Workout 3' },
+  ];
+  const PLANS = [
+    { title:'Ganzkörper-Plan', text:'8 Übungen für Ober- und Unterkörper, 2 bis 3 Einheiten pro Woche.', pdf:'/ganzkoerper-plan.pdf' },
+    { title:'Tai Chi Walking', text:'Ruhige Bewegung an der frischen Luft, ideal für die C9-Tage.', pdf:'/tai-chi-walking.pdf' },
+  ];
+  const EXPERTS = [
+    { name:'Rahel',   role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3' },
+    { name:'Maria',   role:'Darm-Expertin',             src:'/img/webinar/maria.mp4?v=3' },
+    { name:'Claudia', role:'Ernährungsberaterin',       src:'/img/webinar/claudia.mp4?v=3' },
+    { name:'Dominik', role:'Personal Trainer',          src:'/img/webinar/dominik.mp4?v=3' },
+  ];
+  const PRODUCTS = [
+    { name:'Aloe Vera Gel (2 Flaschen)', img:'/img/advent/aloe-gel.jpg', text:'Trinkgel aus dem Blattinneren der Aloe Vera. Du trinkst es jeden Tag, die Menge steht in deinem Booklet.' },
+    { name:'Forever Lite Ultra', img:'/img/advent/ultra.jpg', text:'Shake-Pulver mit Eiweiß. Einfach mit Milch oder Pflanzendrink mixen, ersetzt laut Plan eine Mahlzeit.' },
+    { name:'Forever Fiber', img:'/img/advent/fiber.jpg', text:'Ballaststoffe in praktischen Sticks. In Wasser einrühren und gleich trinken.' },
+    { name:'Forever Therm', icon:'🌿', text:'Tabletten mit Pflanzenextrakten wie grünem Tee und Vitaminen.' },
+    { name:'Forever Garcinia Plus', icon:'💊', text:'Kapseln mit Extrakt aus der Garcinia-Frucht.' },
+    { name:'Booklet', icon:'📖', text:'Dein Tag-für-Tag-Plan: wann du was nimmst und was du isst. Leg es dir gut sichtbar hin.' },
+  ];
+  const PARTNERS = [
+    { name:'Outdoor-Training mit Nico (Wolfurt)', text:'Gruppen-Training an der frischen Luft, egal ob Anfängerin oder schon fit.', flyer:'/img/advent/nico-outdoor-training.jpg',
+      wa:{ phone:'+436766357957', text:'Hallo Nico, ich mache gerade die C9 Neujahrs-Challenge und würde gern bei deinem Outdoor-Training mitmachen!' } },
+  ];
+
+  // ================= AB HIER TECHNIK =================
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const params = new URLSearchParams(location.search);
+  const preview = params.get('vorschau') === '1';
+  if(preview) $('pvBar').hidden = false;
+
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Vienna', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+  const dayMs = 86400000;
+  const isoOf = (n) => new Date(Date.parse(START + 'T12:00:00Z') + (n - 1) * dayMs).toISOString().slice(0, 10);
+  const diff = Math.round((Date.parse(today + 'T12:00:00Z') - Date.parse(START + 'T12:00:00Z')) / dayMs);
+  const todayN = diff + 1;                       // 1..9 während der Challenge
+  const isOpen = (n) => preview || today >= isoOf(n);
+  const fmt = (iso) => { const d = new Date(iso + 'T12:00:00Z'); const M = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']; const W = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag']; return `${W[d.getUTCDay()]}, ${d.getUTCDate()}. ${M[d.getUTCMonth()]}`; };
+
+  // Partnerin aus dem Link (/challenge/<kurzname> oder ?p=)
+  const pathSlug = (location.pathname.match(/\/challenge\/([^\/?#]+)/i) || [])[1] || '';
+  const slug = (pathSlug || params.get('p') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+  let partner = null;
+  const waNum = (p) => String(p || '').replace(/[^\d]/g, '').replace(/^00/, '').replace(/^0/, '43');
+  const waLink = (text) => partner && partner.whatsapp ? `https://wa.me/${waNum(partner.whatsapp)}?text=${encodeURIComponent(text)}` : '';
+  const contactName = () => partner ? partner.name : 'deiner Ansprechperson';
+
+  // ---------- Kopf ----------
+  let shown = preview ? Math.min(Math.max(todayN, 1), 9) : (todayN >= 1 && todayN <= 9 ? todayN : (todayN > 9 ? 9 : 0));
+  function renderHead(){
+    let s;
+    if(!preview && todayN < 1){
+      const left = 1 - todayN;
+      s = `Start am <b>${fmt(START)}</b><br>${left === 1 ? 'Morgen geht’s los!' : `Noch ${left} Tage, dann geht’s los.`}`;
+    } else if(!preview && todayN > 9){
+      s = `<b>Geschafft!</b> Alle 9 Tage zum Nachlesen.`;
+    } else {
+      s = `<b>Tag ${preview ? shown : todayN}</b> von 9`;
+    }
+    $('status').innerHTML = s;
+    $('dots').innerHTML = Array.from({ length:9 }, (_, i) => {
+      const n = i + 1; const open = isOpen(n);
+      const cls = ['dot'];
+      if(open) cls.push(!preview && n === todayN ? 'today' : 'done'); else cls.push('lock');
+      if(open && n === shown) cls.push('sel');
+      return `<button type="button" class="${cls.join(' ')}" ${open ? `data-day="${n}" aria-label="Tag ${n} lesen"` : `disabled aria-label="Tag ${n}, öffnet am ${fmt(isoOf(n))}"`}>${open ? n : '🔒'}</button>`;
+    }).join('');
+  }
+
+  // ---------- Videos ----------
+  function vimeoEmbed(url){
+    const m = String(url).match(/vimeo\.com\/(\d+)(?:\/([a-z0-9]+))?/i); if(!m) return '';
+    return `https://player.vimeo.com/video/${m[1]}?${m[2] ? 'h=' + m[2] + '&' : ''}autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+  }
+  function videoBox(kind, ref, label){
+    const bg = kind === 'yt' ? `style="background-image:url('https://i.ytimg.com/vi/${esc(ref)}/hqdefault.jpg')"` : '';
+    return `<div class="vframe"><button type="button" class="poster" data-${kind}="${esc(ref)}" ${bg}><span class="pl"></span><span>${esc(label)}</span></button></div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const p = e.target.closest('.poster'); if(!p) return;
+    const box = p.parentElement;
+    let src = '';
+    if(p.dataset.vimeo) src = vimeoEmbed(p.dataset.vimeo);
+    if(p.dataset.yt) src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.dataset.yt)}?autoplay=1&rel=0`;
+    if(p.dataset.mp4){ box.innerHTML = `<video src="${esc(p.dataset.mp4)}" controls autoplay playsinline></video>`; return; }
+    if(src) box.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`;
+  });
+
+  // ---------- Heute ----------
+  function renderToday(){
+    if(!shown){
+      $('todayBox').innerHTML = `<div class="card daycard msg"><span class="daytag">Bevor es losgeht</span><h2>${WELCOME.title}</h2>${WELCOME.body}</div>`;
+      return;
+    }
+    const d = DAYS[shown - 1];
+    const isToday = !preview && shown === todayN;
+    let html = `<div class="card daycard msg"><span class="daytag">Tag ${shown}${isToday ? ' · heute' : ' · ' + fmt(isoOf(shown))}</span><h2>${d.title}</h2>${d.body}`;
+    if(d.video) html += `<p style="margin:16px 0 6px;font-weight:600;">🎥 Dein Video für Tag ${shown}</p>${videoBox('vimeo', d.video, 'Video ansehen')}`;
+    html += `</div>`;
+    if(shown === 1 || (!preview && todayN >= 1)){
+      html += `<details class="card" style="padding:14px 18px;"><summary style="cursor:pointer;font-weight:600;">💜 Willkommenstext nochmal lesen</summary><div class="msg" style="margin-top:12px;">${WELCOME.body}</div></details>`;
+    }
+    $('todayBox').innerHTML = html;
+  }
+  $('dots').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-day]'); if(!b) return;
+    shown = +b.dataset.day; go(''); renderHead(); renderToday();
+    $('todayBox').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  // ---------- Reiter ----------
+  const VIEWS = [
+    { k:'rezepte',  icon:'🥗', t:'Rezepte',          s:'Einfach und lecker' },
+    { k:'buch',     icon:'📖', t:'Rezeptbuch',       s:'Zum Ansehen und Laden' },
+    { k:'workouts', icon:'🏃‍♀️', t:'Workout-Videos',   s:'Mitmachen zu Hause' },
+    { k:'plaene',   icon:'📋', t:'Trainingspläne',   s:'Zum Herunterladen' },
+    { k:'experten', icon:'🎓', t:'Experten-Videos',  s:'Die 4 Experten' },
+    { k:'produkte', icon:'🌿', t:'Produkte',         s:'Was in deiner Box ist' },
+    { k:'weiter',   icon:'➡️', t:'Wie geht’s weiter?', s:'F15 und Vital5' },
+    { k:'erfolge',  icon:'⭐', t:'Erfolge',          s:'Vorher und nachher' },
+    { k:'partner',  icon:'🤝', t:'Partner',          s:'Training, Yoga, Physio' },
+    { k:'feedback', icon:'💬', t:'Feedback',         s:'4 kurze Fragen' },
+  ];
+  $('tiles').innerHTML = VIEWS.map(v => `<a class="tile" href="#${v.k}"><i>${v.icon}</i><span>${esc(v.t)}<small>${esc(v.s)}</small></span></a>`).join('');
+
+  const soon = (what) => `<div class="soon"><b>Kommt bald ✨</b>${what}</div>`;
+  const RENDER = {
+    rezepte: () => `<div class="list">
+      ${soon('Hier findest du bald einfache Rezepte für deine C9-Tage und die Einkaufsliste zum Mitnehmen.')}
+      <div class="item"><h3>📖 20 Fitnessrezepte</h3><p>Das ganze Rezeptbuch mit Burger-Wrap, Bowls und Snacks findest du unter Rezeptbuch.</p><div class="btns"><a class="btn line" href="#buch">Zum Rezeptbuch</a></div></div></div>`,
+    buch: () => `<div class="item book"><img src="/img/challenge/rezeptbuch-cover.jpg" alt="Rezeptbuch: Die 20 leckersten Fitnessrezepte" loading="lazy">
+      <div><h3>Die 20 leckersten Fitnessrezepte</h3><p>Von Personal Trainer Dominik: Hauptgerichte, Vegetarisches, Dips, Snacks und Bowls, mit Nährwerten zu jedem Rezept.</p>
+      <div class="btns"><a class="btn green" href="/img/challenge/rezeptbuch-20-fitnessrezepte.pdf" target="_blank" rel="noopener">Ansehen</a><a class="btn line" href="/img/challenge/rezeptbuch-20-fitnessrezepte.pdf" download="Rezeptbuch-20-Fitnessrezepte.pdf">Herunterladen</a></div></div></div>
+      <p class="mini" style="margin-top:10px;">Tipp für die C9-Tage: Beilagen wie Nudeln, Reis oder Brot lässt du bis Tag 9 weg.</p>`,
+    workouts: () => `<div class="list">${WORKOUTS.map(w => `<div class="item"><h3>${esc(w.title)}</h3>${videoBox('yt', w.id, 'Workout starten')}</div>`).join('')}</div>`,
+    plaene: () => `<div class="list">${PLANS.map(p => `<div class="item"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="btns"><a class="btn green" href="${esc(p.pdf)}" target="_blank" rel="noopener">Ansehen</a><a class="btn line" href="${esc(p.pdf)}" download>Herunterladen</a></div></div>`).join('')}</div>`,
+    experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item">${`<div class="vframe"><button type="button" class="poster" data-mp4="${esc(x.src)}"><span class="pl"></span><span>${esc(x.name)}</span></button></div>`}<h3>${esc(x.name)}</h3><p>${esc(x.role)}</p><a class="btn line" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
+    produkte: () => `<p class="sub">Das ist in deiner C9-Box. Wann du was nimmst, steht in deinem Booklet.</p><div class="list">${PRODUCTS.map(p => `<div class="item prod"><div class="pic" ${p.img ? `style="background-image:url('${esc(p.img)}')"` : ''}>${p.img ? '' : p.icon}</div><div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join('')}</div>`,
+    weiter: () => `<div class="list">
+      <div class="item"><h3>💚 F15</h3><p>Dein Plan nach dem C9: Ernährung, Bewegung und Mindset in überschaubaren Etappen. Du nutzt den Schwung aus deinen C9-Tagen und baust neue Gewohnheiten weiter auf. Es gibt F15 für Einsteigerinnen, Fortgeschrittene und Profis.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über F15 wissen!`)}">💬 ${esc(partner.name)} nach F15 fragen</a></div>` : ''}</div>
+      <div class="item"><h3>🌿 Vital5</h3><p>Fünf Basisprodukte für jeden Tag, rund um das Aloe Vera Gel. Für alle, die nach dem C9 ihre neue Routine einfach beibehalten wollen.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über Vital5 wissen!`)}">💬 ${esc(partner.name)} nach Vital5 fragen</a></div>` : ''}</div>
+      <p class="mini">Welches Programm zu dir passt, besprichst du am besten mit ${esc(contactName())}.</p></div>`,
+    erfolge: () => soon('Hier zeigen wir dir bald Vorher-Nachher-Bilder und Erfahrungen von Teilnehmerinnen aus früheren Gruppen.'),
+    partner: () => `<p class="sub">Unsere Partner für Bewegung und Wohlbefinden.</p><div class="list">${PARTNERS.map(p => `<div class="item">${p.flyer ? `<img class="flyer" src="${esc(p.flyer)}" alt="${esc(p.name)}" loading="lazy">` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${p.wa ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${waNum(p.wa.phone)}?text=${encodeURIComponent(p.wa.text)}">💬 WhatsApp</a></div>` : ''}</div>`).join('')}
+      ${soon('Weitere Partner für Yoga, Physiotherapie und mehr folgen.')}</div>`,
+    feedback: renderFeedback,
+  };
+
+  function go(hash){ if(hash !== location.hash.slice(1)) location.hash = hash; else route(); }
+  function route(){
+    const k = location.hash.slice(1);
+    const v = VIEWS.find(x => x.k === k);
+    if(!v){ $('view').hidden = true; $('home').hidden = false; return; }
+    $('view').innerHTML = `<button type="button" class="back" data-home>← Zurück</button><h2>${v.icon} ${esc(v.t)}</h2>${RENDER[k]()}`;
+    if(k === 'feedback') bindFeedback();
+    $('home').hidden = true; $('view').hidden = false;
+    window.scrollTo({ top: document.querySelector('main').offsetTop - 10, behavior:'smooth' });
+  }
+  document.addEventListener('click', (e) => { if(e.target.closest('[data-home]')){ history.pushState('', '', location.pathname + location.search); route(); } });
+  window.addEventListener('hashchange', route);
+
+  // ---------- Feedback (Entwurf: 4 Fragen) ----------
+  const FB = { mood:null, weiter:null };
+  function renderFeedback(){
+    return `<p class="sub">Erzähl uns in einer Minute, wie es dir mit der Challenge geht. Danke! 💜</p>
+    <div class="card" id="fbCard">
+      <div class="q"><b>1. Wie geht’s dir mit der Challenge?</b><div class="scale" data-q="mood">${['😣','😕','🙂','😊','🤩'].map((e, i) => `<button type="button" class="opt" data-v="${i + 1}" aria-label="${i + 1} von 5">${e}</button>`).join('')}</div></div>
+      <div class="q"><b>2. Was hat dir am meisten geholfen?</b><textarea id="fbHelp" maxlength="800"></textarea></div>
+      <div class="q"><b>3. Was war für dich am schwierigsten?</b><textarea id="fbHard" maxlength="800"></textarea></div>
+      <div class="q"><b>4. Wie möchtest du weitermachen?</b><div class="opts" data-q="weiter">${['Mit F15','Mit Vital5','Ich mach erst mal selbst weiter','Weiß ich noch nicht'].map(t => `<button type="button" class="opt" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
+      <div class="q"><b>Dein Vorname</b> <span class="mini">(freiwillig)</span><input type="text" id="fbName" maxlength="60" autocomplete="given-name"></div>
+      <button type="button" class="btn green full" id="fbSend">Feedback abschicken</button>
+      <p class="mini" id="fbMsg" style="margin:8px 0 0;"></p>
+    </div>`;
+  }
+  function bindFeedback(){
+    $('fbCard').addEventListener('click', (e) => {
+      const o = e.target.closest('.opt'); if(!o) return;
+      const g = o.parentElement; g.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === o));
+      FB[g.dataset.q] = o.dataset.v;
+    });
+    $('fbSend').addEventListener('click', async () => {
+      const body = { p: slug, day: todayN, mood: FB.mood, help: $('fbHelp').value, hard: $('fbHard').value, weiter: FB.weiter, name: $('fbName').value };
+      if(!body.mood && !body.help.trim() && !body.hard.trim() && !body.weiter){ $('fbMsg').textContent = 'Beantworte bitte mindestens eine Frage.'; return; }
+      $('fbSend').disabled = true; $('fbMsg').textContent = 'Wird gesendet …';
+      try{
+        const r = await fetch('/.netlify/functions/challenge-feedback', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+        if(!r.ok) throw new Error();
+        $('fbCard').innerHTML = `<div class="thanks"><i>💜</i><h2>Danke dir!</h2><p class="sub" style="margin:0;">Dein Feedback ist angekommen.</p></div>`;
+      }catch(err){ $('fbSend').disabled = false; $('fbMsg').textContent = 'Das hat leider nicht geklappt. Versuch es bitte gleich nochmal.'; }
+    });
+  }
+
+  // ---------- Ansprechperson + F15-Pop-up ----------
+  function renderPartner(){
+    if(!partner) return;
+    $('who').innerHTML = `Deine Ansprechperson: <b>${esc(partner.name)}</b>`; $('who').hidden = false;
+    const wa = waLink(`Hallo ${partner.name}, ich hab eine Frage zu meiner C9-Challenge: `);
+    if(wa){ $('barIn').innerHTML = `<a class="btn wa" target="_blank" rel="noopener" href="${wa}">💬 Frage an ${esc(partner.name)}</a>`; $('bar').hidden = false; }
+    const f = waLink(`Hallo ${partner.name}, ich möchte nach dem C9 gern mit F15 weitermachen. Was ist der nächste Schritt?`);
+    if(f) $('f15Cta').innerHTML = `<a class="btn wa full" target="_blank" rel="noopener" href="${f}">💬 ${esc(partner.name)} nach F15 fragen</a>`;
+  }
+  $('f15Cta').innerHTML = `<a class="btn full" href="#weiter" data-close>Mehr zu F15</a>`;
+  const f15 = $('f15');
+  const closeF15 = () => f15.classList.remove('open');
+  f15.addEventListener('click', (e) => { if(e.target === f15 || e.target.closest('[data-close]')) closeF15(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeF15(); });
+  function maybeF15(){
+    const n = preview ? shown : todayN;
+    if(n < F15_FROM || n > 9) return;
+    const key = 'c9f15:' + today;
+    try{ if(!preview && localStorage.getItem(key)) return; localStorage.setItem(key, '1'); }catch(e){}
+    setTimeout(() => f15.classList.add('open'), 1600);
+  }
+
+  // ---------- Goldfunken ----------
+  (function sparks(){
+    const c = $('sparks'), x = c.getContext('2d'); if(!x) return;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, P = [];
+    const size = () => { const r = c.getBoundingClientRect(); W = c.width = r.width * devicePixelRatio; H = c.height = r.height * devicePixelRatio; };
+    size(); window.addEventListener('resize', size);
+    for(let i = 0; i < 46; i++) P.push({ x:Math.random(), y:Math.random(), r:Math.random() * 1.6 + .4, v:Math.random() * .00045 + .00015, a:Math.random() * Math.PI * 2, g:Math.random() < .7 });
+    function draw(){
+      x.clearRect(0, 0, W, H);
+      for(const p of P){
+        if(!reduce){ p.y -= p.v; p.a += .03; if(p.y < -.02){ p.y = 1.02; p.x = Math.random(); } }
+        const al = .35 + .45 * Math.abs(Math.sin(p.a));
+        x.beginPath(); x.arc(p.x * W, p.y * H, p.r * devicePixelRatio, 0, Math.PI * 2);
+        x.fillStyle = p.g ? `rgba(217,174,92,${al})` : `rgba(247,242,231,${al * .8})`; x.fill();
+      }
+      if(!reduce) requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  // ---------- Start ----------
+  renderHead(); renderToday(); route(); maybeF15();
+  if(slug){
+    fetch('/.netlify/functions/c9-neujahr?p=' + encodeURIComponent(slug))
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if(d && d.name){ partner = d; renderPartner(); if(location.hash === '#weiter') route(); } })
+      .catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
