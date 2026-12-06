@@ -148,7 +148,7 @@
         return;
       }
       const pct = g.target ? Math.min(100, Math.round(g.value / g.target * 100)) : 0;
-      h += `<div class="inc-row ${g.ok ? 'ok' : ''}"><div class="inc-row-top"><span>${g.ok ? '✓ ' : ''}${esc(label(g))}</span><b>${cc(g.value)}/${cc(g.target)}</b></div>
+      h += `<div class="inc-row ${g.ok ? 'ok' : ''}"><div class="inc-row-top"><span>${g.ok ? '✓ ' : ''}${esc(label(g))}${g.manual ? ' <small style="color:var(--ink-muted);">(bestätigt)</small>' : ''}</span><b>${cc(g.value)}/${cc(g.target)}</b></div>
         <div class="inc-bar"><span style="width:${pct}%"></span></div>
         ${g.names && g.names.length ? `<div class="inc-names">${g.names.map(esc).join(', ')}</div>` : ''}</div>`;
     });
