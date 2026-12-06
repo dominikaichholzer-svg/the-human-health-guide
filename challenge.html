@@ -502,7 +502,8 @@
   const soon = (what) => `<div class="soon"><b>Kommt bald ✨</b>${what}</div>`;
   const RENDER = {
     rezepte: () => `<div class="list">
-      ${soon('Hier findest du bald einfache Rezepte für deine C9-Tage und die Einkaufsliste zum Mitnehmen.')}
+      <div class="item"><h3>🥗 Rezepte für jeden Tag</h3><p>Viele einfache Rezepte zum Nachkochen, nach Kategorien sortiert.</p><div class="btns"><a class="btn green" href="http://www.tuedirwasgutes.com/de-de/ernaehrung/rezepte.html" target="_blank" rel="noopener">Zur Rezepte-Seite</a></div></div>
+      ${soon('Die Einkaufsliste zum Mitnehmen kommt hier bald dazu.')}
       <div class="item"><h3>📖 20 Fitnessrezepte</h3><p>Das ganze Rezeptbuch mit Burger-Wrap, Bowls und Snacks findest du unter Rezeptbuch.</p><div class="btns"><a class="btn line" href="#buch">Zum Rezeptbuch</a></div></div></div>`,
     buch: () => `<div class="item book"><img src="/img/challenge/rezeptbuch-cover.jpg" alt="Rezeptbuch: Die 20 leckersten Fitnessrezepte" loading="lazy">
       <div><h3>Die 20 leckersten Fitnessrezepte</h3><p>Von Personal Trainer Dominik: Hauptgerichte, Vegetarisches, Dips, Snacks und Bowls, mit Nährwerten zu jedem Rezept.</p>
