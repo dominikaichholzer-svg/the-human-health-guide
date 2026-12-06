@@ -655,7 +655,7 @@
   .yts{ display:grid; gap:10px; }
   @media (min-width:640px){ .yts{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
   .yt{ display:flex; align-items:center; gap:12px; padding:8px; border-radius:18px; background:var(--card, #fff); text-decoration:none; color:var(--forest); box-shadow:0 1px 2px rgba(36,70,56,.06), 0 8px 20px rgba(36,70,56,.06); }
-  .yt .th{ flex:0 0 112px; height:64px; border-radius:12px; background-size:cover; background-position:center; position:relative; }
+  .yt .th{ flex:0 0 70px; height:88px; border-radius:12px; background-size:auto 100%; background-position:center; background-color:#1B3A2D; position:relative; }
   .yt .th i{ position:absolute; inset:0; margin:auto; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--forest); display:flex; align-items:center; justify-content:center; }
   .yt .th .ico{ width:13px; height:13px; fill:currentColor; stroke:none; margin-left:2px; }
   .yt .tx{ display:flex; flex-direction:column; gap:3px; min-width:0; }
@@ -984,7 +984,7 @@
   // Erfolge: Bilder aus Boards (Seite "Vorher&Nachher"), Text = optionale Bildunterschrift
   // kind: 'bild' = Vorher/Nachher-Foto oder Messbogen, 'text' = Feedback-Nachricht (Screenshot)
   const SUCCESS = [
-    { kind:'bild', src:'https://i.brd.so/ttI2Huh4iC42RQqagEZlCZ5utOCv.png', text:'30 Tage mit C9 + F15' },
+    { kind:'bild', src:'https://i.brd.so/ttI2Huh4iC42RQqagEZlCZ5utOCv.png', text:'' },
     { kind:'bild', src:'https://i.brd.so/8WWRII0RfsaiLM5QiQTJ7KXA8Sym.png', text:'30 Tage mit C9 + F15' },
     { kind:'bild', src:'https://i.brd.so/nXJHF0RQtt2T4ekXCXvujSJsvveT.JPG', text:'18 Tage, 2x C9' },
     { kind:'bild', src:'https://i.brd.so/STlQP4XCkWgRnRVIBXLSoP0V2VMP.PNG', text:'40 Tage, 3x C9' },
