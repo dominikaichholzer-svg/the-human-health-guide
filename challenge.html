@@ -142,6 +142,20 @@
   .prod .pic.ph i{ font-style:normal; font-size:34px; }
   .prod .pic.ph b{ font:500 18px/1.2 var(--serif); color:var(--gold); }
   .prod .txt{ padding:12px 14px 14px; }
+  .prod{ cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; }
+  .prod:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(21,38,30,.08); }
+  .prod .more{ display:block; margin-top:8px; font-size:13px; font-weight:700; color:var(--green); }
+  .sheet{ max-width:480px; background:var(--bg) !important; color:var(--ink) !important; border-color:var(--line) !important; padding:0 !important; overflow:hidden auto; }
+  .sheet .close{ background:rgba(255,255,255,.85) !important; color:var(--ink) !important; z-index:2; }
+  .sheet .img{ aspect-ratio:16/10; background:#F4EFE4 center/cover no-repeat; }
+  .sheet .bd{ padding:18px 20px 20px; }
+  .sheet .tag{ background:var(--gold-soft) !important; color:var(--gold-deep) !important; }
+  .sheet h2{ color:var(--night) !important; margin:10px 0 6px; }
+  .sheet p{ color:var(--muted) !important; }
+  .sheet h4{ margin:14px 0 8px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-deep); }
+  .sheet ul{ list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px; }
+  .sheet li{ display:grid; grid-template-columns:24px 1fr; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:15px; }
+  .sheet .src{ font-size:12px; color:var(--muted); margin-top:10px; }
   .prod h3{ font-size:15.5px; margin:0 0 4px; }
   .prod p{ margin:0; font-size:13.5px; color:var(--muted); line-height:1.45; }
   @media (min-width:640px){ .prods{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
@@ -303,6 +317,10 @@
     <div id="f15Cta"></div>
     <button class="later" type="button" data-close>Später</button>
   </div>
+</div>
+
+<div class="overlay" id="sheet" role="dialog" aria-modal="true" aria-label="Infoblatt">
+  <div class="modal sheet"><button class="close" type="button" data-sclose aria-label="Schließen">×</button><div id="sheetBody"></div></div>
 </div>
 
 <script>
@@ -587,7 +605,7 @@
     plaene: () => `<div class="list">${PLANS.map(p => `<div class="item"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="btns"><a class="btn green" href="${esc(p.pdf)}" target="_blank" rel="noopener">Ansehen</a><a class="btn line" href="${esc(p.pdf)}" download>Herunterladen</a></div></div>`).join('')}</div>`,
     experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item"><div class="vframe">${expertCover(x)}</div><a class="btn line" style="margin-top:10px" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
     produkte: () => `<div class="boxhero"><img src="/produkt-c9-box.png" alt="C9-Box" loading="lazy"><div><b>Deine C9-Box</b><span>Das ist drin. Wann du was nimmst, steht in deinem Booklet.</span></div></div>
-      <div class="prods">${PRODUCTS.map(p => `<div class="prod">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join('')}</div>`,
+      <div class="prods">${PRODUCTS.map((p, i) => `<div class="prod" role="button" tabindex="0" data-prod="${i}">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="more">Infoblatt öffnen →</span></div></div>`).join('')}</div>`,
     weiter: () => `<div class="list">
       <div class="item"><h3>💚 F15</h3><p>Dein Plan nach dem C9: Ernährung, Bewegung und Mindset in überschaubaren Etappen. Du nutzt den Schwung aus deinen C9-Tagen und baust neue Gewohnheiten weiter auf. Es gibt F15 für Einsteigerinnen, Fortgeschrittene und Profis.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über F15 wissen!`)}">💬 ${esc(partner.name)} nach F15 fragen</a></div>` : ''}</div>
       <div class="item"><h3>🌿 Vital5</h3><p>Fünf Basisprodukte für jeden Tag, rund um das Aloe Vera Gel. Für alle, die nach dem C9 ihre neue Routine einfach beibehalten wollen.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über Vital5 wissen!`)}">💬 ${esc(partner.name)} nach Vital5 fragen</a></div>` : ''}</div>
@@ -665,6 +683,24 @@
       }catch(err){ $('fbSend').disabled = false; $('fbMsg').textContent = 'Das hat leider nicht geklappt. Versuch es bitte gleich nochmal.'; }
     });
   }
+
+  // ---------- Produkt-Infoblatt ----------
+  function openSheet(i){
+    const p = PRODUCTS[i]; if(!p) return;
+    const info = p.info || {};
+    const how = info.how || 'Wann und wie viel du nimmst, steht in deinem C9-Booklet.';
+    $('sheetBody').innerHTML = `${p.img ? `<div class="img" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : ''}
+      <div class="bd"><span class="tag">Infoblatt</span><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p>
+      ${info.points && info.points.length ? `<h4>Das Wichtigste</h4><ul>${info.points.map(t => `<li><i>💚</i><span>${esc(t)}</span></li>`).join('')}</ul>` : `<div class="soon"><b>Infoblatt kommt bald ✨</b>Hier stehen bald die wichtigsten Punkte zu diesem Produkt.</div>`}
+      <h4>So nimmst du es</h4><p>${esc(how)}</p>
+      <p class="src">Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung und gesunde Lebensweise. Bei Fragen sprich mit ${esc(contactName())}${info.points ? '' : ''}.</p></div>`;
+    $('sheet').classList.add('open');
+  }
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-prod]'); if(c){ openSheet(+c.dataset.prod); return; }
+    if(e.target.id === 'sheet' || e.target.closest('[data-sclose]')) $('sheet').classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => { const c = e.target.closest && e.target.closest('[data-prod]'); if(c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openSheet(+c.dataset.prod); } if(e.key === 'Escape') $('sheet').classList.remove('open'); });
 
   // ---------- Ansprechperson + F15-Pop-up ----------
   function renderPartner(){
