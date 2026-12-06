@@ -163,6 +163,31 @@
   .daycover .big em{ font-style:italic; font-weight:500; color:var(--gold); }
   .daycover .kw{ font:500 italic clamp(16px, 4vw, 20px)/1.2 var(--serif); color:var(--gold); margin-top:6px; }
   .daycover .go{ margin-top:12px; }
+  /* Variante A: Foto aus dem Video */
+  .cv-a{ background-size:cover !important; background-position:center 20% !important; justify-content:flex-end; padding-bottom:22px; }
+  .cv-a::before{ display:none; }
+  .cv-a::after{ content:""; position:absolute; inset:0; height:auto; left:0; right:0; background:linear-gradient(180deg, rgba(13,42,33,0) 35%, rgba(13,42,33,.55) 60%, rgba(13,42,33,.95) 100%); }
+  .cv-a > *{ position:relative; z-index:1; }
+  .cv-a .tg{ position:absolute; top:12px; left:12px; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:#21170A; background:var(--gold); border-radius:999px; padding:4px 9px; }
+  .cv-a .nm{ font-size:24px; }
+  /* Variante B: hell und elegant mit rundem Foto */
+  .cv-b{ background:#FBF6EA !important; color:var(--ink); }
+  .cv-b::before, .cv-b::after{ background:var(--gold); left:10px; right:10px; }
+  .cv-b .ey{ color:var(--gold-deep); }
+  .cv-b .ph{ width:96px; height:96px; border-radius:50%; background-size:cover; background-position:center 20%; border:3px solid var(--gold); box-shadow:0 8px 20px rgba(168,122,43,.25); margin-bottom:10px; }
+  .cv-b .nm{ color:var(--night); }
+  .cv-b .rl{ color:var(--muted); }
+  .cv-b .go{ background:var(--night); color:var(--gold); }
+  .cv-b .go::before{ border-left-color:var(--gold) !important; }
+  /* Variante C: Gold, nur Schrift */
+  .cv-c{ background: radial-gradient(220px 200px at 85% 0%, rgba(255,255,255,.35), transparent 70%), linear-gradient(160deg, #E6C27A, #C9973F) !important; color:var(--night); overflow:hidden; }
+  .cv-c::before, .cv-c::after{ background:rgba(13,42,33,.35); }
+  .cv-c .wm{ position:absolute; right:-8px; bottom:-30px; font:700 170px/1 var(--serif); color:rgba(13,42,33,.12); pointer-events:none; }
+  .cv-c .ey{ color:var(--night); opacity:.75; }
+  .cv-c .nm{ font-size:30px; font-weight:700; color:var(--night); }
+  .cv-c .rl{ color:rgba(13,42,33,.8); }
+  .cv-c .go{ background:var(--night); color:var(--gold); }
+  .cv-c .go::before{ border-left-color:var(--gold) !important; }
   .cover .go::before{ content:""; border-left:8px solid var(--night); border-top:5px solid transparent; border-bottom:5px solid transparent; }
   .exp h3{ font-size:16px; margin:10px 2px 0; }
   .exp p{ font-size:13px; margin:0 2px 8px; }
@@ -410,14 +435,14 @@
     { title:'Tai Chi Walking', text:'Ruhige Bewegung an der frischen Luft, ideal für die C9-Tage.', pdf:'/tai-chi-walking.pdf' },
   ];
   const EXPERTS = [
-    { name:'Rahel',   role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3' },
-    { name:'Maria',   role:'Darm-Expertin',             src:'/img/webinar/maria.mp4?v=3' },
-    { name:'Claudia', role:'Ernährungsberaterin',       src:'/img/webinar/claudia.mp4?v=3' },
-    { name:'Dominik', role:'Personal Trainer',          src:'/img/webinar/dominik.mp4?v=3' },
+    { name:'Rahel',   role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', photo:'/img/challenge/experten/rahel.jpg' },
+    { name:'Maria',   role:'Darm-Expertin',             src:'/img/webinar/maria.mp4?v=3', photo:'/img/challenge/experten/maria.jpg' },
+    { name:'Claudia', role:'Ernährungsberaterin',       src:'/img/webinar/claudia.mp4?v=3', photo:'/img/challenge/experten/claudia.jpg' },
+    { name:'Dominik', role:'Personal Trainer',          src:'/img/webinar/dominik.mp4?v=3', photo:'/img/challenge/experten/dominik.jpg' },
   ];
   const PRODUCTS = [
     { name:'Aloe Vera Gel (2 Flaschen)', img:'/img/advent/aloe-gel.jpg', text:'Trinkgel aus dem Blattinneren der Aloe Vera. Du trinkst es jeden Tag, die Menge steht in deinem Booklet.' },
-    { name:'Forever Lite Ultra', icon:'🥤', text:'Shake-Pulver mit Eiweiß. Einfach mit Milch oder Pflanzendrink mixen, ersetzt laut Plan eine Mahlzeit.' },
+    { name:'Forever Lite Ultra', img:'/img/challenge/ultra.jpg', text:'Shake-Pulver mit Eiweiß. Einfach mit Milch oder Pflanzendrink mixen, ersetzt laut Plan eine Mahlzeit.' },
     { name:'Forever Fiber', img:'/produkt-forever-fiber-v3.png', text:'Ballaststoffe in praktischen Sticks. In Wasser einrühren und gleich trinken.' },
     { name:'Forever Therm', icon:'🌿', text:'Tabletten mit Pflanzenextrakten wie grünem Tee und Vitaminen.' },
     { name:'Forever Garcinia Plus', icon:'💊', text:'Kapseln mit Extrakt aus der Garcinia-Frucht.' },
@@ -560,7 +585,7 @@
       <p class="mini" style="margin-top:10px;">Tipp für die C9-Tage: Beilagen wie Nudeln, Reis oder Brot lässt du bis Tag 9 weg.</p>`,
     workouts: () => `<div class="list">${WORKOUTS.map(w => `<div class="item"><h3>${esc(w.title)}</h3>${videoBox('yt', w.id, 'Workout starten')}</div>`).join('')}</div>`,
     plaene: () => `<div class="list">${PLANS.map(p => `<div class="item"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="btns"><a class="btn green" href="${esc(p.pdf)}" target="_blank" rel="noopener">Ansehen</a><a class="btn line" href="${esc(p.pdf)}" download>Herunterladen</a></div></div>`).join('')}</div>`,
-    experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item"><div class="vframe"><button type="button" class="cover" data-mp4="${esc(x.src)}" aria-label="Video von ${esc(x.name)} abspielen"><span class="ey">✦ Experten-Video ✦</span><span class="ini">${esc(x.name[0])}</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button></div><a class="btn line" style="margin-top:10px" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
+    experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item"><div class="vframe">${expertCover(x)}</div><a class="btn line" style="margin-top:10px" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
     produkte: () => `<div class="boxhero"><img src="/produkt-c9-box.png" alt="C9-Box" loading="lazy"><div><b>Deine C9-Box</b><span>Das ist drin. Wann du was nimmst, steht in deinem Booklet.</span></div></div>
       <div class="prods">${PRODUCTS.map(p => `<div class="prod">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join('')}</div>`,
     weiter: () => `<div class="list">
@@ -585,6 +610,15 @@
     document.querySelectorAll('#pChips .chip').forEach(x => x.classList.toggle('on', x === c));
     $('pList').innerHTML = partnerList(c.dataset.c);
   });
+
+  // Deckblatt der Experten-Videos: Variante zum Ausprobieren mit ?deckblatt=a|b|c
+  const COVER = (params.get('deckblatt') || 'a').toLowerCase();
+  function expertCover(x){
+    const attrs = `type="button" data-mp4="${esc(x.src)}" aria-label="Video von ${esc(x.name)} abspielen"`;
+    if(COVER === 'b') return `<button ${attrs} class="cover cv-b"><span class="ey">✦ Experten-Video ✦</span><span class="ph" style="background-image:url('${esc(x.photo)}')"></span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
+    if(COVER === 'c') return `<button ${attrs} class="cover cv-c"><span class="wm">${esc(x.name[0])}</span><span class="ey">✦ Experten-Video ✦</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
+    return `<button ${attrs} class="cover cv-a" style="background-image:url('${esc(x.photo)}')"><span class="tg">Experten-Video</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
+  }
 
   function go(hash){ if(hash !== location.hash.slice(1)) location.hash = hash; else route(); }
   function route(){
