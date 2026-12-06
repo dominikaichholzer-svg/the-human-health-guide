@@ -56,7 +56,13 @@ exports.handler = async function (event) {
       // Adventskalender: anonyme Zahlen je Partnerin und Türchen
       let advent = null;
       try {
-        const ev = (await pgrest('advent_events', { query: 'select=partner_slug,event,day&limit=50000' })) || [];
+        // Supabase liefert pro Abfrage höchstens 1000 Zeilen (max-rows), darum seitenweise laden
+        const ev = [];
+        for (let from = 0; from < 200000; from += 1000) {
+          const page = (await pgrest('advent_events', { query: `select=partner_slug,event,day&order=id.asc&limit=1000&offset=${from}` })) || [];
+          ev.push(...page);
+          if (page.length < 1000) break;
+        }
         const by = {};
         const doors = Array.from({ length: 24 }, () => 0);
         for (const e of ev) {
