@@ -158,6 +158,11 @@
   .cover .nm{ font:500 22px/1.15 var(--serif); }
   .cover .rl{ font-size:12px; line-height:1.35; color:rgba(247,242,231,.78); max-width:15ch; }
   .cover .go{ margin-top:14px; display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--night); background:var(--gold); border-radius:999px; padding:7px 13px 7px 10px; }
+  .daycover .ey{ margin-bottom:4px; }
+  .daycover .big{ font:700 clamp(40px, 11vw, 64px)/1 var(--serif); color:var(--snow); }
+  .daycover .big em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .daycover .kw{ font:500 italic clamp(16px, 4vw, 20px)/1.2 var(--serif); color:var(--gold); margin-top:6px; }
+  .daycover .go{ margin-top:12px; }
   .cover .go::before{ content:""; border-left:8px solid var(--night); border-top:5px solid transparent; border-bottom:5px solid transparent; }
   .exp h3{ font-size:16px; margin:10px 2px 0; }
   .exp p{ font-size:13px; margin:0 2px 8px; }
@@ -300,7 +305,7 @@
   // ================= DIE 9 TAGE =================
   // video: Vimeo-Link wie aus der Nachricht
   const DAYS = [
-    { title:'Let’s go! 💪', video:'https://vimeo.com/968613891/e6cc3b153a', body:`
+    { title:'Let’s go! 💪', tag:'Los geht\u2019s!', video:'https://vimeo.com/968613891/e6cc3b153a', body:`
 <p>Heute startest du. Ein paar schnelle Tipps für dich:</p>
 <ul>
 <li><i>💧</i><span><b>Viel Wasser trinken.</b> Gern mit Zitrone, Gurke oder Argi+. Ungesüßter Tee passt auch.</span></li>
@@ -309,7 +314,7 @@
 </ul>
 <p class="end">Let’s go, dein Start in mehr Wohlbefinden! 💜🔥</p>` },
 
-    { title:'Du tust dir gerade richtig gut 🫶', video:'https://vimeo.com/994370860/71b6c51257', body:`
+    { title:'Du tust dir gerade richtig gut 🫶', tag:'Ruhe & Wasser', video:'https://vimeo.com/994370860/71b6c51257', body:`
 <p>Dein Verdauungssystem bekommt in diesen Tagen eine kleine Pause.</p>
 <ul>
 <li><i>💧</i><span><b>Trink heute wieder viel stilles Wasser.</b> Ein Glas warmes Wasser in der Früh ist ein guter Start in den Tag.</span></li>
@@ -317,7 +322,7 @@
 <p class="hint"><b>Gut zu wissen:</b> Manche spüren in den ersten Tagen leichte Kopfschmerzen oder sind etwas müder, weil sich das Essen umstellt. Trink genug und gönn dir Ruhe. Wenn es dir nicht gut geht, melde dich bei deiner Ansprechperson und hol dir im Zweifel ärztlichen Rat.</p>
 <p class="end">Du schaffst das! Denk daran, warum du gestartet bist 🔥</p>` },
 
-    { title:'Ab heute wieder feste Nahrung 🥗', video:'https://vimeo.com/963130208/6cf9d49c92', body:`
+    { title:'Ab heute wieder feste Nahrung 🥗', tag:'Bewusst essen', video:'https://vimeo.com/963130208/6cf9d49c92', body:`
 <p>Stark! 🎉 Die ersten 2 Tage hast du geschafft.</p>
 <ul>
 <li><i>🍽️</i><span><b>Iss nur, wenn du wirklich Hunger hast,</b> und hör auf, wenn du satt bist.</span></li>
@@ -328,7 +333,7 @@
 </ul>
 <p class="end">Genieß es 🥰</p>` },
 
-    { title:'Du bist mittendrin ☀️', video:'https://vimeo.com/968624358/e2fcfc4507', body:`
+    { title:'Du bist mittendrin ☀️', tag:'Wie geht\u2019s weiter?', video:'https://vimeo.com/968624358/e2fcfc4507', body:`
 <p>Guten Morgen! Vielleicht spürst du schon mehr Energie und Leichtigkeit ✨</p>
 <p>Das C9 ist dein Start, und so kann es weitergehen: <b>F15</b> 💚</p>
 <ul>
@@ -339,7 +344,7 @@
 </ul>
 <p class="end">Wir sind an deiner Seite 🤝 Frag deine Ansprechperson nach den nächsten Schritten.</p>` },
 
-    { title:'Heute geht’s ums Einkaufen 🛒', video:'https://vimeo.com/963085301/7680bef48b', body:`
+    { title:'Heute geht’s ums Einkaufen 🛒', tag:'Clever einkaufen', video:'https://vimeo.com/963085301/7680bef48b', body:`
 <p>Was du einkaufst, isst du auch. Darum lohnt sich ein bewusster Einkauf.</p>
 <ul>
 <li><i>🚫</i><span><b>Geh nie hungrig einkaufen.</b></span></li>
@@ -349,7 +354,7 @@
 </ul>
 <p class="hint">Was zu Hause liegt, wird auch gegessen. Also lieber gleich im Geschäft bewusst auswählen. Eine Einkaufsliste findest du unten unter <b>Rezepte</b>.</p>` },
 
-    { title:'Wann kommt der Energiekick? 🚀', video:'https://vimeo.com/973031928/cad45670c9', body:`
+    { title:'Wann kommt der Energiekick? 🚀', tag:'Dein Energiekick', video:'https://vimeo.com/973031928/cad45670c9', body:`
 <p>Viele merken ihn ungefähr ab Tag 5 oder 6 🤩</p>
 <ul>
 <li><i>🍽️</i><span>Leichte Mahlzeiten liegen weniger schwer im Magen.</span></li>
@@ -359,7 +364,7 @@
 <p class="hint">Jeder Körper ist anders, sei geduldig mit dir 🫶 Bei Fragen melde dich bei deiner Ansprechperson.</p>
 <p class="end">Weiter so, du machst das mega! 💜💪</p>` },
 
-    { title:'Wasser marsch! 🚰', video:'https://vimeo.com/963152091/f4f7863741', body:`
+    { title:'Wasser marsch! 🚰', tag:'Wasser marsch', video:'https://vimeo.com/963152091/f4f7863741', body:`
 <p>Dein Körper besteht zu einem großen Teil aus Wasser. Er braucht es für Verdauung, Kreislauf und den Transport von Nährstoffen.</p>
 <ul>
 <li><i>💧</i><span><b>Trink ungefähr 2 bis 3 Liter am Tag,</b> am besten stilles Wasser.</span></li>
@@ -370,7 +375,7 @@
 <p class="hint">Mach es dir leicht: Stell dir das Wasser gut sichtbar hin 👀</p>
 <p class="end">Prost! 💧😍</p>` },
 
-    { title:'Heute im Fokus: deine Haut 🌿', video:'https://vimeo.com/972955734/b3e49e2ed7', body:`
+    { title:'Heute im Fokus: deine Haut 🌿', tag:'Deine Haut', video:'https://vimeo.com/972955734/b3e49e2ed7', body:`
 <p>Fast geschafft, sei stolz auf dich! 💪✨</p>
 <p>Deine Haut ist dein größtes Organ und zeigt oft, wie es dir gerade geht.</p>
 <ul>
@@ -381,7 +386,7 @@
 <p class="hint">Wenn sich deine Haut in diesen Tagen verändert, gib ihr Zeit und Pflege. Bei Fragen melde dich bei deiner Ansprechperson. Im Video bekommst du Tipps für deine Haut 👇</p>
 <p class="end">Einen wundervollen Tag! 💜</p>` },
 
-    { title:'Du hast es geschafft! 🥇', video:'https://vimeo.com/963143511/40e7974aef', body:`
+    { title:'Du hast es geschafft! 🥇', tag:'Geschafft!', video:'https://vimeo.com/963143511/40e7974aef', body:`
 <p>Guten Morgen, Champion! Genieß diesen letzten Tag wie die letzten Meter eines Marathons 🏁</p>
 <p class="hint"><b>Spür mal rein:</b> Was hat sich verändert, körperlich und im Kopf? 😍 Nimm das Gefühl und die neuen Gewohnheiten mit in deinen Alltag.</p>
 <p><b>Wie geht’s weiter?</b></p>
@@ -503,7 +508,7 @@
     const d = DAYS[shown - 1];
     const isToday = !preview && shown === todayN;
     let html = `<div class="card daycard msg"><span class="daytag">Tag ${shown}${isToday ? ' · heute' : ' · ' + fmt(isoOf(shown))}</span><h2>${d.title}</h2>${d.body}`;
-    if(d.video) html += `<p style="margin:16px 0 6px;font-weight:600;">🎥 Dein Video für Tag ${shown}</p>${videoBox('vimeo', d.video, 'Video ansehen')}`;
+    if(d.video) html += `<p style="margin:16px 0 6px;font-weight:600;">🎥 Dein Video für Tag ${shown}</p><div class="vframe"><button type="button" class="cover daycover" data-vimeo="${esc(d.video)}" aria-label="Video für Tag ${shown} abspielen"><span class="ey">✦ C9 Neujahrs-Challenge ✦</span><span class="big">Tag <em>${shown}</em></span><span class="kw">${d.tag || ''}</span><span class="go">Video ansehen</span></button></div>`;
     html += `</div>`;
     if(shown === 1 || (!preview && todayN >= 1)){
       html += `<details class="card" style="padding:14px 18px;"><summary style="cursor:pointer;font-weight:600;">💜 Willkommenstext nochmal lesen</summary><div class="msg" style="margin-top:12px;">${WELCOME.body}</div></details>`;
