@@ -130,16 +130,53 @@
   .soon b{ display:block; margin-bottom:2px; }
   .book{ display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:center; }
   .book img{ width:100%; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.18); }
-  .prod{ display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:center; }
-  .prod .pic{ width:84px; height:84px; border-radius:14px; background:var(--bg) center/contain no-repeat; display:flex; align-items:center; justify-content:center; font-size:34px; }
-  .prod p{ margin:0; }
+  .boxhero{ display:grid; grid-template-columns:140px 1fr; gap:16px; align-items:center; background:linear-gradient(160deg, var(--night2), var(--night)); color:var(--snow); border-radius:18px; padding:16px 18px; margin-bottom:14px; }
+  .boxhero img{ width:100%; display:block; filter:drop-shadow(0 10px 20px rgba(0,0,0,.35)); }
+  .boxhero b{ font:700 20px/1.2 var(--serif); display:block; margin-bottom:4px; }
+  .boxhero span{ font-size:14.5px; color:rgba(247,242,231,.82); }
+  .prods{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  .prod{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+  .prod .pic{ aspect-ratio:1; background:#F4EFE4 center/cover no-repeat; position:relative; }
+  .prod .pic.ph{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:14px; color:var(--snow);
+    background: radial-gradient(200px 160px at 80% -10%, rgba(217,174,92,.35), transparent 70%), linear-gradient(165deg, var(--night2), var(--night)); }
+  .prod .pic.ph i{ font-style:normal; font-size:34px; }
+  .prod .pic.ph b{ font:500 18px/1.2 var(--serif); color:var(--gold); }
+  .prod .txt{ padding:12px 14px 14px; }
+  .prod h3{ font-size:15.5px; margin:0 0 4px; }
+  .prod p{ margin:0; font-size:13.5px; color:var(--muted); line-height:1.45; }
+  @media (min-width:640px){ .prods{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
   .exp{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
   .exp .item{ padding:10px; }
   .exp .vframe{ aspect-ratio:9/14; }
+  /* Deckblatt Experten-Videos (wie Getfit-Deckblatt) */
+  .cover{ position:absolute; inset:0; z-index:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:18px 10px; text-align:center; color:var(--snow); border:0; font:inherit; cursor:pointer;
+    background: radial-gradient(240px 200px at 80% -10%, rgba(217,174,92,.34), transparent 70%), radial-gradient(200px 160px at 0% 110%, rgba(217,174,92,.12), transparent 70%), linear-gradient(165deg, var(--night2), var(--night) 80%); }
+  .cover::before, .cover::after{ content:""; position:absolute; left:12px; right:12px; height:1px; background:rgba(217,174,92,.4); }
+  .cover::before{ top:12px; } .cover::after{ bottom:12px; }
+  .cover .ey{ font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+  .cover .ini{ width:60px; height:60px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font:500 27px var(--serif); color:var(--gold); box-shadow:0 0 22px rgba(217,174,92,.25); }
+  .cover .nm{ font:500 22px/1.15 var(--serif); }
+  .cover .rl{ font-size:12px; line-height:1.35; color:rgba(247,242,231,.78); max-width:15ch; }
+  .cover .go{ margin-top:14px; display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--night); background:var(--gold); border-radius:999px; padding:7px 13px 7px 10px; }
+  .cover .go::before{ content:""; border-left:8px solid var(--night); border-top:5px solid transparent; border-bottom:5px solid transparent; }
   .exp h3{ font-size:16px; margin:10px 2px 0; }
   .exp p{ font-size:13px; margin:0 2px 8px; }
   .exp .btn{ width:100%; padding:10px; font-size:14px; }
   .flyer{ width:100%; border-radius:12px; display:block; margin-bottom:10px; }
+  .chips{ display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{ flex:0 0 auto; padding:10px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); font:600 14.5px var(--sans); color:var(--ink); cursor:pointer; white-space:nowrap; }
+  .chip.on{ background:var(--green); border-color:var(--green); color:#fff; }
+  .pcard{ background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .pcard .ph{ display:block; width:100%; height:auto; }
+  .pcard .bd{ padding:14px 16px 16px; }
+  .pcard .tg{ display:inline-flex; gap:6px; align-items:center; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-deep); background:var(--gold-soft); border-radius:999px; padding:4px 10px; }
+  .pcard h3{ font:700 20px/1.2 var(--serif); margin:8px 0 4px; }
+  .pcard .loc{ font-size:13.5px; color:var(--muted); margin:0 0 6px; }
+  .pcard p{ margin:0 0 12px; color:var(--muted); font-size:15px; }
+  .pempty{ text-align:center; border:1.5px dashed var(--gold); background:var(--gold-soft); border-radius:18px; padding:24px 16px; }
+  .pempty i{ font-style:normal; font-size:36px; display:block; }
+  .pempty b{ display:block; margin:6px 0 2px; }
   .mini{ font-size:13px; color:var(--muted); }
 
   /* Feedback */
@@ -375,14 +412,21 @@
   ];
   const PRODUCTS = [
     { name:'Aloe Vera Gel (2 Flaschen)', img:'/img/advent/aloe-gel.jpg', text:'Trinkgel aus dem Blattinneren der Aloe Vera. Du trinkst es jeden Tag, die Menge steht in deinem Booklet.' },
-    { name:'Forever Lite Ultra', img:'/img/advent/ultra.jpg', text:'Shake-Pulver mit Eiweiß. Einfach mit Milch oder Pflanzendrink mixen, ersetzt laut Plan eine Mahlzeit.' },
-    { name:'Forever Fiber', img:'/img/advent/fiber.jpg', text:'Ballaststoffe in praktischen Sticks. In Wasser einrühren und gleich trinken.' },
+    { name:'Forever Lite Ultra', icon:'🥤', text:'Shake-Pulver mit Eiweiß. Einfach mit Milch oder Pflanzendrink mixen, ersetzt laut Plan eine Mahlzeit.' },
+    { name:'Forever Fiber', img:'/produkt-forever-fiber-v3.png', text:'Ballaststoffe in praktischen Sticks. In Wasser einrühren und gleich trinken.' },
     { name:'Forever Therm', icon:'🌿', text:'Tabletten mit Pflanzenextrakten wie grünem Tee und Vitaminen.' },
     { name:'Forever Garcinia Plus', icon:'💊', text:'Kapseln mit Extrakt aus der Garcinia-Frucht.' },
     { name:'Booklet', icon:'📖', text:'Dein Tag-für-Tag-Plan: wann du was nimmst und was du isst. Leg es dir gut sichtbar hin.' },
   ];
+  // Kategorien der Kooperationspartner (Reihenfolge = Reihenfolge der Auswahl-Knöpfe)
+  const PARTNER_CATS = [
+    { k:'gruppe', icon:'🏋️', t:'Gruppenfitness' },
+    { k:'yoga',   icon:'🧘', t:'Yoga' },
+    { k:'physio', icon:'💆', t:'Physio & Massage' },
+    { k:'pt',     icon:'💪', t:'Personal Training' },
+  ];
   const PARTNERS = [
-    { name:'Outdoor-Training mit Nico (Wolfurt)', text:'Gruppen-Training an der frischen Luft, egal ob Anfängerin oder schon fit.', flyer:'/img/advent/nico-outdoor-training.jpg',
+    { cat:'gruppe', place:'Wolfurt', name:'Outdoor-Training mit Nico', text:'Gruppen-Training an der frischen Luft, egal ob Anfängerin oder schon fit.', flyer:'/img/advent/nico-outdoor-training.jpg',
       wa:{ phone:'+436766357957', text:'Hallo Nico, ich mache gerade die C9 Neujahrs-Challenge und würde gern bei deinem Outdoor-Training mitmachen!' } },
   ];
 
@@ -441,7 +485,7 @@
     return `<div class="vframe"><button type="button" class="poster" data-${kind}="${esc(ref)}" ${bg}><span class="pl"></span><span>${esc(label)}</span></button></div>`;
   }
   document.addEventListener('click', (e) => {
-    const p = e.target.closest('.poster'); if(!p) return;
+    const p = e.target.closest('.poster, .cover'); if(!p) return;
     const box = p.parentElement;
     let src = '';
     if(p.dataset.vimeo) src = vimeoEmbed(p.dataset.vimeo);
@@ -511,17 +555,31 @@
       <p class="mini" style="margin-top:10px;">Tipp für die C9-Tage: Beilagen wie Nudeln, Reis oder Brot lässt du bis Tag 9 weg.</p>`,
     workouts: () => `<div class="list">${WORKOUTS.map(w => `<div class="item"><h3>${esc(w.title)}</h3>${videoBox('yt', w.id, 'Workout starten')}</div>`).join('')}</div>`,
     plaene: () => `<div class="list">${PLANS.map(p => `<div class="item"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="btns"><a class="btn green" href="${esc(p.pdf)}" target="_blank" rel="noopener">Ansehen</a><a class="btn line" href="${esc(p.pdf)}" download>Herunterladen</a></div></div>`).join('')}</div>`,
-    experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item">${`<div class="vframe"><button type="button" class="poster" data-mp4="${esc(x.src)}"><span class="pl"></span><span>${esc(x.name)}</span></button></div>`}<h3>${esc(x.name)}</h3><p>${esc(x.role)}</p><a class="btn line" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
-    produkte: () => `<p class="sub">Das ist in deiner C9-Box. Wann du was nimmst, steht in deinem Booklet.</p><div class="list">${PRODUCTS.map(p => `<div class="item prod"><div class="pic" ${p.img ? `style="background-image:url('${esc(p.img)}')"` : ''}>${p.img ? '' : p.icon}</div><div><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join('')}</div>`,
+    experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item"><div class="vframe"><button type="button" class="cover" data-mp4="${esc(x.src)}" aria-label="Video von ${esc(x.name)} abspielen"><span class="ey">✦ Experten-Video ✦</span><span class="ini">${esc(x.name[0])}</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button></div><a class="btn line" style="margin-top:10px" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
+    produkte: () => `<div class="boxhero"><img src="/produkt-c9-box.png" alt="C9-Box" loading="lazy"><div><b>Deine C9-Box</b><span>Das ist drin. Wann du was nimmst, steht in deinem Booklet.</span></div></div>
+      <div class="prods">${PRODUCTS.map(p => `<div class="prod">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p></div></div>`).join('')}</div>`,
     weiter: () => `<div class="list">
       <div class="item"><h3>💚 F15</h3><p>Dein Plan nach dem C9: Ernährung, Bewegung und Mindset in überschaubaren Etappen. Du nutzt den Schwung aus deinen C9-Tagen und baust neue Gewohnheiten weiter auf. Es gibt F15 für Einsteigerinnen, Fortgeschrittene und Profis.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über F15 wissen!`)}">💬 ${esc(partner.name)} nach F15 fragen</a></div>` : ''}</div>
       <div class="item"><h3>🌿 Vital5</h3><p>Fünf Basisprodukte für jeden Tag, rund um das Aloe Vera Gel. Für alle, die nach dem C9 ihre neue Routine einfach beibehalten wollen.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über Vital5 wissen!`)}">💬 ${esc(partner.name)} nach Vital5 fragen</a></div>` : ''}</div>
       <p class="mini">Welches Programm zu dir passt, besprichst du am besten mit ${esc(contactName())}.</p></div>`,
     erfolge: () => soon('Hier zeigen wir dir bald Vorher-Nachher-Bilder und Erfahrungen von Teilnehmerinnen aus früheren Gruppen.'),
-    partner: () => `<p class="sub">Unsere Partner für Bewegung und Wohlbefinden.</p><div class="list">${PARTNERS.map(p => `<div class="item">${p.flyer ? `<img class="flyer" src="${esc(p.flyer)}" alt="${esc(p.name)}" loading="lazy">` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${p.wa ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${waNum(p.wa.phone)}?text=${encodeURIComponent(p.wa.text)}">💬 WhatsApp</a></div>` : ''}</div>`).join('')}
-      ${soon('Weitere Partner für Yoga, Physiotherapie und mehr folgen.')}</div>`,
+    partner: () => `<p class="sub">Unsere Partner für Bewegung und Wohlbefinden. Wähl aus, was dich interessiert.</p>
+      <div class="chips" id="pChips"><button type="button" class="chip on" data-c="">Alle</button>${PARTNER_CATS.map(c => `<button type="button" class="chip" data-c="${c.k}">${c.icon} ${esc(c.t)}</button>`).join('')}</div>
+      <div class="list" id="pList">${partnerList('')}</div>`,
     feedback: renderFeedback,
   };
+
+  function partnerList(cat){
+    const cats = cat ? PARTNER_CATS.filter(c => c.k === cat) : PARTNER_CATS;
+    const card = (p) => { const c = PARTNER_CATS.find(x => x.k === p.cat) || {}; return `<div class="pcard">${p.flyer ? `<img class="ph" src="${esc(p.flyer)}" alt="${esc(p.name)}" loading="lazy">` : ''}<div class="bd"><span class="tg">${c.icon || ''} ${esc(c.t || '')}</span><h3>${esc(p.name)}</h3>${p.place ? `<p class="loc">📍 ${esc(p.place)}</p>` : ''}<p>${esc(p.text)}</p>${p.wa ? `<a class="btn wa full" target="_blank" rel="noopener" href="https://wa.me/${waNum(p.wa.phone)}?text=${encodeURIComponent(p.wa.text)}">💬 WhatsApp an ${esc(p.name.split(' ').pop())}</a>` : ''}</div></div>`; };
+    return cats.map(c => { const ps = PARTNERS.filter(p => p.cat === c.k); return ps.length ? ps.map(card).join('') : (cat ? `<div class="pempty"><i>${c.icon}</i><b>${esc(c.t)}</b><span class="mini">Hier kommen bald Partner dazu.</span></div>` : ''); }).join('')
+      + (cat ? '' : `<div class="pempty"><i>✨</i><b>Bald mehr</b><span class="mini">Weitere Partner für Yoga, Physio und mehr folgen.</span></div>`);
+  }
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('#pChips .chip'); if(!c) return;
+    document.querySelectorAll('#pChips .chip').forEach(x => x.classList.toggle('on', x === c));
+    $('pList').innerHTML = partnerList(c.dataset.c);
+  });
 
   function go(hash){ if(hash !== location.hash.slice(1)) location.hash = hash; else route(); }
   function route(){
