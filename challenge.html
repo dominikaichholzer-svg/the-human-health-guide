@@ -438,6 +438,7 @@
   $('dots').addEventListener('click', (e) => {
     const b = e.target.closest('[data-day]'); if(!b) return;
     shown = +b.dataset.day; go(''); renderHead(); renderToday();
+    if(preview) maybeF15();
     $('todayBox').scrollIntoView({ behavior:'smooth', block:'start' });
   });
 
