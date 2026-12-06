@@ -350,7 +350,7 @@
 <li><i>2️⃣</i><span>Nimm dir ein paar Minuten für das Video des Tages.</span></li>
 <li><i>3️⃣</i><span>Fragen? Schreib deiner Ansprechperson, dafür ist sie da.</span></li>
 </ul>
-<p class="hint"><b>Vor dem Start:</b> Box auspacken und das Booklet anschauen, einkaufen gehen, eine Wasserflasche bereitstellen. Unten unter <b>Produkte</b> siehst du, was in deiner Box ist.</p>
+<p class="hint"><b>Vor dem Start:</b> Box auspacken und das Booklet anschauen, einkaufen gehen, eine Wasserflasche bereitstellen. Tipp von Maria: Hör schon 2 Tage vorher mit Kaffee auf, dann fällt der Einstieg leichter. Unten unter <b>Produkte</b> siehst du, was in deiner Box ist.</p>
 <p class="end">Wir freuen uns auf die 9 Tage mit dir! 💜</p>`,
   };
 
@@ -468,11 +468,40 @@
     { name:'Dominik', role:'Personal Trainer',          src:'/img/webinar/dominik.mp4?v=3', photo:'/img/challenge/experten/dominik.jpg' },
   ];
   const PRODUCTS = [
-    { name:'Aloe Vera Gel (2 Flaschen)', img:'/img/advent/aloe-gel.jpg', text:'Trinkgel aus dem Blattinneren der Aloe Vera. Du trinkst es jeden Tag, die Menge steht in deinem Booklet.' },
-    { name:'Forever Lite Ultra', img:'/img/challenge/ultra.jpg', text:'Shake-Pulver mit Eiweiß. Einfach mit Milch oder Pflanzendrink mixen, ersetzt laut Plan eine Mahlzeit.' },
-    { name:'Forever Fiber', img:'/produkt-forever-fiber-v3.png', text:'Ballaststoffe in praktischen Sticks. In Wasser einrühren und gleich trinken.' },
-    { name:'Forever Therm', img:'/img/challenge/therm.jpg', pos:'45% 45%', text:'Tabletten mit Pflanzenextrakten wie grünem Tee und Vitaminen.' },
-    { name:'Forever Garcinia Plus', img:'/img/challenge/garcinia.jpg', pos:'50% 50%', text:'Kapseln mit Extrakt aus der Garcinia-Frucht.' },
+    { name:'Aloe Vera Gel (2 Flaschen)', img:'/img/advent/aloe-gel.jpg', text:'Trinkgel aus dem Blattinneren der Aloe Vera. Du trinkst es jeden Tag, die Menge steht in deinem Booklet.',
+      info:{ points:[
+        'Forever erntet die Blätter von Hand und filetiert das Gel heraus. Die Schale kommt zurück aufs Feld.',
+        'Das Gel wird weder schockgefroren noch hoch erhitzt. Darauf legt Forever besonderen Wert.',
+        'Die Natur-Variante besteht zu 99,7 % aus Aloe-Vera-Gel. Sie ist die Wahl, wenn du Fruchtzucker schlecht verträgst.',
+        'Berry (mit Preiselbeere), Peaches und Mango schmecken fruchtiger. Dafür ist etwas weniger Aloe drin.',
+        'Laut Maria ist das Aloe Vera Gel die Basis, zu der alles andere dazukommt. Viele trinken es auch nach dem C9 weiter.',
+      ] } },
+    { name:'Forever Lite Ultra', img:'/img/challenge/ultra.jpg', text:'Shake-Pulver mit Eiweiß. Einfach mit Milch oder Pflanzendrink mixen, ersetzt laut Plan eine Mahlzeit.',
+      info:{ points:[
+        'Pflanzliches Eiweiß aus Soja-Isolat, in Vanille oder Schoko.',
+        'Für Maria gehören beim C9 zwei Dinge immer dazu: Aloe Vera und Eiweiß.',
+        'Marias Tipp für kalte Tage: den Shake mit warmem Herbal-Blossom-Tee anrühren. Das schmeckt leicht nach Zimt.',
+        'Du bist sehr aktiv oder arbeitest körperlich schwer? Frag deine Ansprechperson, ob ein zusätzlicher Shake für dich passt.',
+      ], how:'Wann du den Shake trinkst, steht in deinem Booklet. Mix ihn mit Milch, Pflanzendrink oder Wasser.' } },
+    { name:'Forever Fiber', img:'/produkt-forever-fiber-v3.png', text:'Ballaststoffe in praktischen Sticks. In Wasser einrühren und gleich trinken.',
+      info:{ points:[
+        'Ballaststoffe aus Akazien- und Maisfasern in praktischen Sticks.',
+        'Ballaststoffe quellen auf und gehören zu einer ausgewogenen Ernährung dazu.',
+        'Marias Tipp: Du kannst Fiber auch direkt ins Aloe Vera Gel einrühren.',
+        'Maria selbst greift gern abends zu Fiber, wenn der kleine Hunger kommt.',
+      ], how:'Einen Stick in ein Glas Wasser (oder ins Aloe Vera Gel) einrühren und gleich trinken. Wann, steht in deinem Booklet.' } },
+    { name:'Forever Therm', img:'/img/challenge/therm.jpg', pos:'45% 45%', text:'Tabletten mit Pflanzenextrakten wie grünem Tee und Vitaminen.',
+      info:{ points:[
+        'Tabletten mit B-Vitaminen und pflanzlichen Extrakten wie grünem Tee und Guarana.',
+        'Enthält Koffein. Darum nimmst du Therm am besten tagsüber und nicht am Abend.',
+        'Maria nimmt Therm auch nach dem C9 gern, als Alternative zum Kaffee.',
+        'Marias Tipp: Hör schon 2 Tage vor dem Start mit Kaffee auf. Dann fällt der Einstieg leichter.',
+      ], how:'Laut deinem Booklet. Nicht geeignet für Schwangere, Stillende und Kinder.' } },
+    { name:'Forever Garcinia Plus', img:'/img/challenge/garcinia.jpg', pos:'50% 50%', text:'Kapseln mit Extrakt aus der Garcinia-Frucht.',
+      info:{ points:[
+        'Weiche Kapseln mit Extrakt aus der Garcinia-Frucht (Garcinia cambogia), einer Frucht aus Südostasien.',
+        'Gehört fix zum C9-Plan und wird zu bestimmten Zeiten genommen.',
+      ], how:'Wann und wie viele Kapseln, steht in deinem Booklet. Mit einem Glas Wasser einnehmen.' } },
     { name:'Booklet', icon:'📖', text:'Dein Tag-für-Tag-Plan: wann du was nimmst und was du isst. Leg es dir gut sichtbar hin.' },
   ];
   // Kategorien der Kooperationspartner (Reihenfolge = Reihenfolge der Auswahl-Knöpfe)
@@ -751,7 +780,7 @@
       <div class="bd"><span class="tag">Infoblatt</span><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p>
       ${info.points && info.points.length ? `<h4>Das Wichtigste</h4><ul>${info.points.map(t => `<li><i>💚</i><span>${esc(t)}</span></li>`).join('')}</ul>` : `<div class="soon"><b>Infoblatt kommt bald ✨</b>Hier stehen bald die wichtigsten Punkte zu diesem Produkt.</div>`}
       <h4>So nimmst du es</h4><p>${esc(how)}</p>
-      <p class="src">Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung und gesunde Lebensweise. Bei Fragen sprich mit ${esc(contactName())}${info.points ? '' : ''}.</p></div>`;
+      <p class="src">${info.points ? 'Zusammengefasst aus den Videos von Maria, Darm-Expertin. ' : ''}Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Bei Fragen sprich mit ${esc(contactName())}.</p></div>`;
     $('sheet').classList.add('open'); $('sheet').querySelector('.modal').scrollTop = 0;
   }
   document.addEventListener('click', (e) => {
