@@ -612,7 +612,7 @@
   });
 
   // Deckblatt der Experten-Videos: Variante zum Ausprobieren mit ?deckblatt=a|b|c
-  const COVER = (params.get('deckblatt') || 'a').toLowerCase();
+  const COVER = (params.get('deckblatt') || 'b').toLowerCase();
   function expertCover(x){
     const attrs = `type="button" data-mp4="${esc(x.src)}" aria-label="Video von ${esc(x.name)} abspielen"`;
     if(COVER === 'b') return `<button ${attrs} class="cover cv-b"><span class="ey">✦ Experten-Video ✦</span><span class="ph" style="background-image:url('${esc(x.photo)}')"></span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
