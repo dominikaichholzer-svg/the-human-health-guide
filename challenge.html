@@ -1033,6 +1033,16 @@
       const cls = !open ? 'lock' : isDone(n) ? 'done' : n === c ? 'now' : n < c ? 'past' : '';
       return open ? `<a class="${cls}" href="#tag-${n}" aria-label="Tag ${n}"><small>Tag</small>${n}</a>` : `<span class="lock" aria-label="Tag ${n}, öffnet am ${fmt(isoOf(n))}"><small>Tag</small>${n}</span>`; }).join('');
   }
+  // Halbkreis: abgelaufene Tage dunkel, heute hell, kommende gestreift. Das Männchen geht zum nächsten Tag.
+  const G = { cx:160, cy:160, r:122, w:30 };
+  const gPt = (k, r) => { const a = Math.PI * (1 - k / 9); return [G.cx + (r || G.r) * Math.cos(a), G.cy - (r || G.r) * Math.sin(a)]; };
+  const gArc = (k0, k1) => { const [x0, y0] = gPt(k0), [x1, y1] = gPt(k1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${G.r} ${G.r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  function gaugePos(){
+    if(preview) return curDay() - .5;
+    if(todayN < 1) return 0;
+    if(todayN > 9) return 9;
+    return todayN - .5;
+  }
   function renderProgress(animate){
     const done = doneCount();
     const pos = gaugePos();
@@ -1108,7 +1118,7 @@
       </div><button type="button" class="redo" data-onb>Antworten ändern</button>`;
   }
   function renderTopbar(home){
-    if(home){ const n = myName(); $('tbLeft').innerHTML = `<span class="tb-av">${esc((n || CONFIG.challenge)[0])}</span><span class="tb-hi"><small>${n ? 'Hallo' : 'Willkommen'}</small><b>${esc(n || 'bei deiner Challenge')}</b></span>`; }
+    if(home){ const n = myName(); $('tbLeft').innerHTML = `<span class="tb-av">${esc((n || CONFIG.challenge)[0])}</span><span class="tb-hi"><small>${n ? 'Hallo' : 'Willkommen'}</small><b>${esc(n || 'C9-Challenge')}</b></span>`; }
     else $('tbLeft').innerHTML = `<a class="tb-back" href="#" data-home aria-label="Zur Übersicht">${ico('weiter')}</a>`;
     document.body.classList.toggle('home', home);
   }
