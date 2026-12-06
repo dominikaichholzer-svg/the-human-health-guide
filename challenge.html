@@ -10,21 +10,20 @@
 <meta property="og:description" content="Jeden Tag dein Begleittext mit Video, dazu Rezepte, Workouts und Tipps.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coach Oaki Team">
-<meta name="theme-color" content="#DCE8EF">
+<meta name="theme-color" content="#F3F1EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Look: Himmelblau, Dunkelblau, weiße Karten, Streifen. Farben zentral hier ändern (z. B. für andere Challenges oder Coaches). */
+  /* Look: Waldgrün, Salbei, Sand auf Creme. Farben zentral hier ändern (z. B. für andere Challenges oder Coaches). */
   :root{
-    --bg:#DCE8EF; --card:#FFFFFF; --ink:#1D2A36; --muted:#6B7B89; --line:#E4ECF1;
-    --forest:#2B5A85; --forest2:#3C6F9E; --sage:#9FC0D6; --sage-soft:#EAF2F7; --sand:#A9C8DC; --sand-soft:#EEF4F8;
-    --stripes:repeating-linear-gradient(-45deg, #BCD3E3 0 6px, #EEF4F8 6px 12px);
-    /* Kurznamen, die der restliche Code verwendet */
-    --night:var(--forest); --night2:var(--forest2); --snow:#F5F9FC; --gold:var(--sand); --gold-deep:#5B7F9E; --gold-soft:var(--sand-soft);
-    --green:var(--forest); --green-soft:var(--sage-soft); --berry:#2B5A85; --wa:var(--forest);
+    --bg:#F3F1EA; --card:#FFFFFF; --ink:#292D29; --muted:#6C726B; --line:#E7E3D9;
+    --forest:#244638; --forest2:#2F5A48; --sage:#A8B5A0; --sage-soft:#EDF0E9; --sand:#D8C8AE; --sand-soft:#F4EEE3;
+    --stripes:repeating-linear-gradient(-45deg, #D5DCCF 0 6px, #F2F4EE 6px 12px);
+    --night:var(--forest); --night2:var(--forest2); --snow:#F7F5EF; --gold:var(--sand); --gold-deep:#6F7E68; --gold-soft:var(--sand-soft);
+    --green:var(--forest); --green-soft:var(--sage-soft); --berry:var(--forest); --wa:var(--forest);
     --serif:'Inter', system-ui, sans-serif; --sans:'Inter', system-ui, sans-serif;
-    --r:24px; --shadow:0 1px 2px rgba(29,42,54,.04), 0 10px 30px rgba(43,90,133,.08);
+    --r:24px; --shadow:0 1px 2px rgba(41,45,41,.04), 0 10px 30px rgba(36,70,56,.08);
   }
   *{ box-sizing:border-box; }
   [hidden]{ display:none !important; }
@@ -444,10 +443,10 @@
   .steps small, .levels small{ font-size:13.5px; }
   @media (min-width:720px){ .hero{ padding:56px 0 54px; } .days{ grid-template-columns:1fr 1fr; } }
   /* ===== Himmelblau-Look ===== */
-  body{ background:linear-gradient(180deg, #C9DCE7 0, #DCE8EF 340px, #E9F0F4 100%) fixed; }
+  body{ background:linear-gradient(180deg, #E6EBE1 0, #F3F1EA 320px, #F3F1EA 100%) fixed; }
   h1, h2, h3, .h4{ font-weight:700; letter-spacing:-.02em; }
   h2 em, h1 em{ font-style:normal; }
-  .topbar{ background:rgba(220,232,239,.82); border-bottom:0; }
+  .topbar{ background:rgba(243,241,234,.86); border-bottom:0; }
   .menu-btn{ border:0; border-radius:50%; background:var(--card); box-shadow:var(--shadow); }
   .cur{ justify-content:center; font-weight:700; font-size:17px; color:var(--ink); }
   .cur small{ display:none; }
@@ -483,13 +482,13 @@
   .coach .avatar{ box-shadow:0 0 0 3px var(--card), 0 0 0 4px var(--sage); font-weight:700; }
   .cv-b{ background:var(--sand-soft) !important; }
   .cv-b::before, .cv-b::after{ background:var(--sage); }
-  .cv-b .ph{ box-shadow:0 0 0 1px var(--sage), 0 10px 24px rgba(43,90,133,.15); }
+  .cv-b .ph{ box-shadow:0 0 0 1px var(--sage), 0 10px 24px rgba(36,70,56,.15); }
   .cover .go, .vframe .poster .pl{ background:#fff; color:var(--forest); }
   .cover .go::before{ border-left-color:var(--forest) !important; }
-  .daycover .big em, .daycover .kw, .cover .ey{ color:#CFE0EC; }
+  .daycover .big em, .daycover .kw, .cover .ey{ color:#E3D8C3; }
   .soon, .pempty{ background:var(--sand-soft); border-color:var(--sage); }
   .pv{ background:var(--forest); }
-  .bar{ background:rgba(233,240,244,.92); border-top:0; }
+  .bar{ background:rgba(243,241,234,.94); border-top:0; }
 
   /* Rezepte von der Webseite */
   .wcard{ text-decoration:none; color:var(--ink); }
@@ -501,11 +500,85 @@
   .wrec i{ font-style:normal; color:var(--forest); display:flex; } .wrec i .ico{ width:18px; height:18px; }
   @media (min-width:640px){ .wlist{ grid-template-columns:1fr 1fr; } }
   /* Wie geht's weiter auf der Übersicht */
-  .nextcard{ display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:center; padding:20px; border-radius:var(--r); text-decoration:none; color:#fff; background:radial-gradient(300px 200px at 100% 0%, rgba(169,200,220,.35), transparent 70%), linear-gradient(160deg, var(--forest2), var(--forest)); box-shadow:var(--shadow); }
-  .nextcard .eyebrow{ color:#CFE0EC; margin:0; }
+  .nextcard{ display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:center; padding:20px; border-radius:var(--r); text-decoration:none; color:#fff; background:radial-gradient(300px 200px at 100% 0%, rgba(216,200,174,.35), transparent 70%), linear-gradient(160deg, var(--forest2), var(--forest)); box-shadow:var(--shadow); }
+  .nextcard .eyebrow{ color:#E3D8C3; margin:0; }
   .nextcard b{ font-size:21px; font-weight:700; letter-spacing:-.02em; }
   .nextcard small{ grid-column:1; color:rgba(255,255,255,.82); font-size:14.5px; line-height:1.45; }
   .nextcard .arr{ grid-row:1 / span 3; grid-column:2; width:44px; height:44px; border-radius:50%; background:#fff; color:var(--forest); display:flex; align-items:center; justify-content:center; }
+  /* App-Kopf */
+  .topbar .in{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; }
+  .tb-left{ display:flex; align-items:center; gap:10px; min-width:0; }
+  .tb-title{ font-weight:700; font-size:16.5px; color:var(--ink); text-align:center; white-space:nowrap; }
+  .topbar .menu-btn{ justify-self:end; }
+  .tb-av{ width:42px; height:42px; border-radius:50%; background:var(--forest); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; flex:0 0 auto; }
+  .tb-hi{ line-height:1.2; min-width:0; } .tb-hi small{ display:block; font-size:12px; color:var(--muted); } .tb-hi b{ font-size:15.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
+  .tb-back{ width:44px; height:44px; border-radius:50%; border:0; background:var(--card); box-shadow:var(--shadow); color:var(--forest); display:flex; align-items:center; justify-content:center; cursor:pointer; text-decoration:none; }
+  .tb-back .ico{ transform:scaleX(-1); }
+  .home .tb-title{ visibility:hidden; }
+  .back{ display:none !important; }
+  /* Hero-Knöpfe + Tagesleiste */
+  .hero-btns{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .hero-btns .btn{ padding:13px 10px; font-size:14.5px; text-align:center; line-height:1.2; }
+  .hero-btns .btn.line{ background:var(--card); border:0; box-shadow:var(--shadow); }
+  .hero-btns #heroCta{ grid-column:1 / -1; padding:15px; font-size:15.5px; }
+  .hero-btns:has(#heroWa[hidden]) .btn.line{ grid-column:1 / -1; }
+  .guide{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .gpage{ padding:0; border:0; background:var(--card); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); cursor:zoom-in; text-align:left; }
+  .gpage img{ width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; display:block; }
+  .gpage span{ display:block; padding:10px 12px; font:600 14px var(--sans); color:var(--ink); }
+  .lb{ overflow:auto; align-items:flex-start; } .lb img{ max-height:none; }
+  .strip{ display:grid; grid-template-columns:repeat(9, 1fr); gap:5px; margin:18px 0 4px; }
+  .strip a, .strip span{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 0 9px; border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; box-shadow:var(--shadow); }
+  .strip small{ font-size:9px; font-weight:600; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .strip .past{ background:var(--sage-soft); } .strip .done{ background:var(--forest); color:#fff; } .strip .done small{ color:rgba(255,255,255,.75); }
+  .strip .now{ background:var(--forest); color:#fff; outline:3px solid var(--sand); outline-offset:1px; } .strip .now small{ color:var(--sand); }
+  .strip .lock{ background:var(--stripes); color:var(--muted); box-shadow:none; }
+  /* Navigation unten */
+  body{ padding-bottom:calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar{ position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:repeat(5, 1fr); padding:8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background:rgba(255,255,255,.96); backdrop-filter:blur(10px); border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(36,70,56,.06); }
+  .tabbar a, .tabbar button{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 0; border:0; background:none; color:var(--muted); font:500 11.5px var(--sans); text-decoration:none; cursor:pointer; }
+  .tabbar .ico{ width:23px; height:23px; }
+  .tabbar .on{ color:var(--forest); font-weight:700; }
+  .tabbar .on .ico{ stroke-width:2.2; }
+  /* Checkliste */
+  .chk{ display:grid; gap:8px; margin-top:4px; }
+  .chk label{ display:grid; grid-template-columns:28px 1fr; gap:12px; align-items:center; padding:12px 14px; border-radius:16px; background:var(--sage-soft); cursor:pointer; font-size:15px; font-weight:500; transition:background .2s ease; }
+  .chk input{ appearance:none; -webkit-appearance:none; width:28px; height:28px; margin:0; border-radius:50%; border:2px solid var(--sage); background:#fff; cursor:pointer; transition:all .2s ease; }
+  .chk input:checked{ background:var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat; border-color:var(--forest); animation:pop .4s ease; }
+  .chk label:has(input:checked){ background:var(--sand-soft); color:var(--muted); }
+  .chk-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+  .chk-head b{ font-size:17px; } .chk-head span{ font-size:13px; font-weight:600; color:var(--forest); background:var(--sage-soft); border-radius:999px; padding:4px 10px; }
+  .chk-head span.full{ background:var(--forest); color:#fff; }
+  .today .chkwrap{ padding:0 20px 18px; }
+  /* Für dich */
+  .foryou{ display:grid; gap:10px; }
+  .fy{ display:grid; grid-template-columns:44px 1fr 20px; gap:12px; align-items:center; padding:14px 16px; border-radius:20px; background:var(--card); box-shadow:var(--shadow); color:var(--ink); text-decoration:none; }
+  .fy .fi{ width:44px; height:44px; border-radius:14px; background:var(--sage-soft); color:var(--forest); display:flex; align-items:center; justify-content:center; }
+  .fy b{ display:block; font-size:15px; line-height:1.3; } .fy small{ display:block; color:var(--muted); font-size:13.5px; line-height:1.4; margin-top:2px; }
+  .fy .arr .ico{ width:18px; height:18px; color:var(--forest); }
+  .fy.tip{ grid-template-columns:44px 1fr; background:var(--sand-soft); box-shadow:none; }
+  .goal{ display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--forest); background:var(--sage-soft); border-radius:999px; padding:5px 12px; margin-bottom:10px; }
+  .redo{ background:none; border:0; color:var(--muted); font:500 13px var(--sans); text-decoration:underline; cursor:pointer; padding:6px 0; }
+  /* Goodie */
+  .goodie{ padding:20px; border-radius:var(--r); background:linear-gradient(160deg, var(--sand), #E8DCC6); color:var(--ink); box-shadow:var(--shadow); }
+  .goodie .eyebrow{ color:var(--forest); } .goodie b{ display:block; font-size:19px; margin:2px 0 4px; } .goodie p{ margin:0; font-size:14.5px; }
+  .goodie .gbar{ display:grid; grid-template-columns:repeat(9,1fr); gap:4px; margin:12px 0 2px; } .goodie .gbar i{ height:7px; border-radius:9px; background:rgba(255,255,255,.6); } .goodie .gbar i.on{ background:var(--forest); }
+  .goodie .btn{ margin-top:12px; width:100%; }
+  /* Start-Fragen */
+  .onb{ position:fixed; inset:0; z-index:90; background:var(--bg); overflow-y:auto; }
+  .onb-in{ max-width:520px; margin:0 auto; min-height:100%; display:flex; flex-direction:column; padding:calc(env(safe-area-inset-top, 0px) + 22px) 20px 28px; }
+  .onb .dots4{ display:flex; gap:6px; margin-bottom:28px; } .onb .dots4 i{ flex:1; height:5px; border-radius:9px; background:var(--line); } .onb .dots4 i.on{ background:var(--forest); }
+  .onb h2{ font-size:28px; line-height:1.15; margin:6px 0 8px; } .onb p.s{ color:var(--muted); margin:0 0 22px; }
+  .onb .ch{ display:grid; gap:10px; }
+  .onb .ch button{ display:flex; align-items:center; gap:12px; text-align:left; padding:16px 18px; border-radius:18px; border:2px solid transparent; background:var(--card); box-shadow:var(--shadow); font:600 16px var(--sans); color:var(--ink); cursor:pointer; transition:border-color .15s ease, transform .15s ease; }
+  .onb .ch button:active{ transform:scale(.98); }
+  .onb .ch button.sel{ border-color:var(--forest); background:var(--sage-soft); }
+  .onb .ch button small{ display:block; font-weight:400; color:var(--muted); font-size:13.5px; margin-top:2px; }
+  .onb input[type=text]{ font-size:18px; padding:16px 18px; border-radius:18px; border:2px solid var(--line); background:#fff; }
+  .onb .nav{ margin-top:auto; padding-top:24px; display:grid; grid-template-columns:auto 1fr; gap:10px; }
+  .onb .nav .btn{ width:100%; } .onb .nav .btn[disabled]{ opacity:.45; pointer-events:none; }
+  .onb .nav .ghost{ padding:15px 18px; }
+  .onb .hello-ico{ width:64px; height:64px; border-radius:20px; background:var(--forest); color:#fff; display:flex; align-items:center; justify-content:center; margin-bottom:18px; } .onb .hello-ico .ico{ width:32px; height:32px; }
   /* Halbkreis-Fortschritt */
   .gauge{ position:relative; margin:4px auto 0; max-width:340px; }
   .gauge svg{ width:100%; height:auto; display:block; overflow:visible; }
@@ -518,6 +591,7 @@
   .prog .stats span.dk{ background:var(--forest); color:#fff; }
   .walker{ transition:none; }
   .walker .bob{ animation:bob .5s ease-in-out infinite alternate; }
+  .walker .ring{ animation:ring 2.2s ease-out infinite; transform-origin:center; } @keyframes ring{ 0%{ r:22px; opacity:.55; } 100%{ r:34px; opacity:0; } }
   .walker.still .bob{ animation:none; }
   @keyframes bob{ from{ transform:translateY(0); } to{ transform:translateY(-2.5px); } }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
@@ -527,8 +601,9 @@
 <div class="pv" id="pvBar" hidden>Vorschau-Modus: alle Tage sind offen (nur für dich zum Korrekturlesen).</div>
 
 <div class="topbar"><div class="in">
+  <div class="tb-left" id="tbLeft"></div>
+  <span class="tb-title" id="curLabel">Übersicht</span>
   <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menuDrawer"><span></span><span></span><span></span></button>
-  <button type="button" class="cur" id="curBtn"><span id="curLabel">Übersicht</span><small>Menü</small></button>
 </div></div>
 <div class="menu-overlay" id="menuOverlay"></div>
 <nav class="menu-drawer" id="menuDrawer" aria-label="Menü" aria-hidden="true">
@@ -542,8 +617,9 @@
     <p class="hello" id="hello"></p>
     <h1 id="heroTitle"></h1>
     <p class="lead" id="heroSub"></p>
-    <a class="btn sand" id="heroCta" href="#">Meine Challenge starten</a>
+    <div class="hero-btns"><a class="btn sand" id="heroCta" href="#">Meine Challenge starten</a><a class="btn line" href="#guide">Get Fit Guide</a><a class="btn line" id="heroWa" target="_blank" rel="noopener" hidden>Beraterin kontaktieren</a></div>
     <p class="when" id="heroWhen"></p>
+    <div class="strip" id="strip" aria-label="Deine 9 Tage"></div>
   </div>
 </header>
 
@@ -552,12 +628,9 @@
   <div id="home">
     <section class="card prog" id="progress" aria-live="polite"></section>
     <section id="todayBox"></section>
+    <section id="goodie"></section>
     <section><a class="nextcard" href="#weiter"><span class="eyebrow">Nach dem C9</span><b>Wie geht’s weiter?</b><small>F15 und Vital5: so bleibst du nach deinen 9 Tagen dran.</small><span class="arr" id="nextArr"></span></a></section>
-    <section id="contact"></section>
-    <section>
-      <div class="shead"><h2>Deine 9 Tage</h2><p class="mini" id="daysHint"></p></div>
-      <div class="days" id="days"></div>
-    </section>
+    <section id="forYou"></section>
   </div>
 
   <!-- Unterseiten -->
@@ -568,7 +641,9 @@
   </footer>
 </main>
 
-<div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
+<nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+
+<div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-label="Deine Challenge einrichten"><div class="onb-in" id="onbIn"></div></div>
 
 <div class="overlay" id="f15" role="dialog" aria-modal="true" aria-labelledby="f15Title">
   <div class="modal">
@@ -609,6 +684,19 @@
     heroSub: '9 Tage für dich. Für neue Energie und gute Gewohnheiten.',
     coachIntro: 'Ich begleite dich persönlich durch deine 9 Tage. Wenn du eine Frage hast oder einen Durchhänger, schreib mir einfach. Dafür bin ich da.',
   };
+  // Tägliche Checkliste: ist alles abgehakt, gilt der Tag als geschafft.
+  const CHECKLIST = ['Produkte laut Booklet genommen', '2 bis 3 Liter Wasser getrunken', 'Mindestens 30 Minuten bewegt', 'Tagesvideo angeschaut'];
+  // Goodie, wenn an allen 9 Tagen alles abgehakt ist (Text mit Coach Oaki abstimmen)
+  const GOODIE = { title:'Dein Goodie wartet auf dich', text:'Du hast an allen 9 Tagen alles abgehakt. Schick deiner Beraterin einen Screenshot von dieser Seite, sie hat eine kleine Überraschung für dich.' };
+  // Start-Fragen: die Antworten bleiben nur auf dem Handy und steuern, was unter „Für dich“ steht.
+  const QUESTIONS = [
+    { k:'ziel', q:'Was ist dein Ziel für die 9 Tage?', s:'Wähl das, was dir am wichtigsten ist.', o:[
+      { v:'energie', t:'Mehr Energie im Alltag' }, { v:'leicht', t:'Mich wieder leichter fühlen' }, { v:'essen', t:'Bewusster essen' }, { v:'routine', t:'Eine neue Routine starten' } ] },
+    { k:'bewegung', q:'Wie viel bewegst du dich gerade?', s:'Damit wir dir das passende Training zeigen.', o:[
+      { v:'kaum', t:'Kaum', d:'Ich möchte sanft starten' }, { v:'etwas', t:'1 bis 2 Mal pro Woche' }, { v:'viel', t:'Regelmäßig', d:'3 Mal pro Woche oder öfter' } ] },
+    { k:'hürde', q:'Was ist für dich die größte Herausforderung?', s:'Dazu bekommst du einen Tipp.', o:[
+      { v:'hunger', t:'Heißhunger' }, { v:'zeit', t:'Wenig Zeit' }, { v:'dran', t:'Dranbleiben' }, { v:'wasser', t:'Genug trinken' } ] },
+  ];
   // Profilfotos der Ansprechpartnerinnen (Kurzname aus dem Link -> Bild). Fehlt eins, steht der Anfangsbuchstabe da.
   const COACH_PHOTOS = {
     // laura: '/img/challenge/team/laura.jpg',
@@ -777,7 +865,14 @@
         'Weiche Kapseln mit Extrakt aus der Garcinia-Frucht (Garcinia cambogia), einer Frucht aus Südostasien.',
         'Gehört fix zum C9-Plan und wird zu bestimmten Zeiten genommen.',
       ], how:'Wann und wie viele Kapseln, steht in deinem Booklet. Mit einem Glas Wasser einnehmen.' } },
-    { name:'Booklet', icon:'📖', text:'Dein Tag-für-Tag-Plan: wann du was nimmst und was du isst. Leg es dir gut sichtbar hin.' },
+    { name:'Booklet · Get Fit Guide', img:'/img/challenge/guide/seite-2.jpg', pos:'50% 15%', guide:true, text:'Dein Tag-für-Tag-Plan: wann du was nimmst und was du isst. Tippen zum Ansehen.' },
+  ];
+  // Get Fit Guide (Booklet-Seiten als Bilder)
+  const GUIDE = [
+    { img:'/img/challenge/guide/seite-1.jpg', t:'Dein C9-Paket' },
+    { img:'/img/challenge/guide/seite-2.jpg', t:'Tag 1 und 2' },
+    { img:'/img/challenge/guide/seite-3.jpg', t:'Tag 3 bis 9' },
+    { img:'/img/challenge/guide/seite-4.jpg', t:'Erlaubtes Obst und Gemüse' },
   ];
   // Kategorien der Kooperationspartner (Reihenfolge = Reihenfolge der Auswahl-Knöpfe)
   const PARTNER_CATS = [
@@ -887,7 +982,10 @@
   // ---------- Fortschritt (auf dem Handy gespeichert) ----------
   const KEY = 'c9:' + START + ':';
   const store = { get:(k) => { try{ return localStorage.getItem(KEY + k); }catch(e){ return null; } }, set:(k, v) => { try{ v == null ? localStorage.removeItem(KEY + k) : localStorage.setItem(KEY + k, v); }catch(e){} } };
-  const isDone = (n) => store.get('done' + n) === '1';
+  const checks = (n) => CHECKLIST.map((_, i) => store.get(`chk${n}_${i}`) === '1');
+  const checkCount = (n) => checks(n).filter(Boolean).length;
+  const isDone = (n) => checkCount(n) === CHECKLIST.length;
+  const profile = () => { try{ return JSON.parse(store.get('profile') || 'null'); }catch(e){ return null; } };
   const doneCount = () => DAYS.reduce((a, _, i) => a + (isDone(i + 1) ? 1 : 0), 0);
   const curDay = () => preview ? Math.max(1, Math.min(9, DAYS.findIndex((_, i) => !isDone(i + 1)) + 1 || 9)) : (todayN >= 1 && todayN <= 9 ? todayN : 0);
   let shown = curDay();
@@ -907,6 +1005,7 @@
     partner:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5',
     feedback:'M4 5h16v11H9l-5 4z',
     tag:'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',
+    guide:'M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h4',
     impuls:'M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
     video:'M3 6h13v12H3zM16 10l5-3v10l-5-3z',
     chat:'M4 5h16v11H9l-5 4z',
@@ -914,39 +1013,25 @@
   const ico = (k) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[k] || ICONS.tag}"/></svg>`;
 
   // ---------- Startseite ----------
-  function myName(){ return store.get('name') || ''; }
+  function myName(){ const p = profile(); return (p && p.name) || store.get('name') || ''; }
   function renderHero(){
     $('brand').textContent = `${CONFIG.team} · ${CONFIG.challenge}`;
     const n = myName();
-    $('hello').innerHTML = n ? `Hallo ${esc(n)}, schön, dass du da bist.` : `Schön, dass du da bist. <button type="button" id="nameBtn">Wie heißt du?</button>`;
+    $('hello').innerHTML = n ? `Hallo ${esc(n)}, schön, dass du da bist.` : `Schön, dass du da bist.`;
     $('heroTitle').textContent = CONFIG.heroTitle;
     $('heroSub').textContent = CONFIG.heroSub;
     const c = curDay(); const done = doneCount();
     let href = '#willkommen', label = 'Meine Challenge starten', when = `Start am ${fmt(START)}`;
     if(preview || todayN >= 1){
-      if(todayN > 9 && !preview){ href = '#tag-9'; label = 'Alle Tage nachlesen'; when = 'Du hast alle 9 Tage hinter dir.'; }
+      if(todayN > 9 && !preview){ href = '#tag-9'; label = 'Alle Tage ansehen'; when = 'Du hast alle 9 Tage hinter dir.'; }
       else { href = '#tag-' + c; label = done || c > 1 ? `Weiter mit Tag ${c}` : 'Meine Challenge starten'; when = preview ? 'Vorschau: alle Tage sind offen' : `Heute ist Tag ${todayN} von 9`; }
     } else { const left = 1 - todayN; when = `Start am ${fmt(START)} · ${left === 1 ? 'morgen geht’s los' : `noch ${left} Tage`}`; }
     $('heroCta').href = href; $('heroCta').textContent = label; $('heroWhen').textContent = when;
-  }
-  document.addEventListener('click', (e) => {
-    if(e.target.id === 'nameBtn'){
-      $('hello').innerHTML = `<input type="text" id="nameIn" maxlength="30" autocomplete="given-name" placeholder="Dein Vorname" aria-label="Dein Vorname"><button type="button" class="ok" id="nameOk">OK</button>`;
-      $('nameIn').focus(); return;
-    }
-    if(e.target.id === 'nameOk'){ const v = $('nameIn').value.trim().slice(0, 30); if(v) store.set('name', v); renderHero(); }
-  });
-  document.addEventListener('keydown', (e) => { if(e.target.id === 'nameIn' && e.key === 'Enter') $('nameOk').click(); });
-
-  // Halbkreis: abgelaufene Tage dunkel, heute hell, kommende gestreift. Das Männchen geht zum nächsten Tag.
-  const G = { cx:160, cy:160, r:122, w:30 };
-  const gPt = (k, r) => { const a = Math.PI * (1 - k / 9); return [G.cx + (r || G.r) * Math.cos(a), G.cy - (r || G.r) * Math.sin(a)]; };
-  const gArc = (k0, k1) => { const [x0, y0] = gPt(k0), [x1, y1] = gPt(k1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${G.r} ${G.r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
-  function gaugePos(){
-    if(preview) return curDay() - .5;
-    if(todayN < 1) return 0;
-    if(todayN > 9) return 9;
-    return todayN - .5;
+    const wa = waLink(`Hallo ${partner ? partner.name : ''}, ich hab eine Frage zu meiner C9-Challenge: `);
+    if(wa){ $('heroWa').href = wa; $('heroWa').hidden = false; }
+    $('strip').innerHTML = DAYS.map((_, i) => { const n = i + 1; const open = isOpen(n);
+      const cls = !open ? 'lock' : isDone(n) ? 'done' : n === c ? 'now' : n < c ? 'past' : '';
+      return open ? `<a class="${cls}" href="#tag-${n}" aria-label="Tag ${n}"><small>Tag</small>${n}</a>` : `<span class="lock" aria-label="Tag ${n}, öffnet am ${fmt(isoOf(n))}"><small>Tag</small>${n}</span>`; }).join('');
   }
   function renderProgress(animate){
     const done = doneCount();
@@ -959,9 +1044,9 @@
     const small = !preview && todayN < 1 ? (todayN === 0 ? 'Tag bis zum Start' : 'Tage bis zum Start') : (pos >= 9 ? 'Alle 9 Tage geschafft' : `Tag ${now} von 9`);
     $('progress').innerHTML = `<span class="eyebrow">Dein Weg durch die 9 Tage</span>
       <div class="gauge"><svg viewBox="0 0 320 178" role="img" aria-label="${esc(small)}">
-        <defs><pattern id="gStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#EEF4F8"/><rect width="4" height="8" fill="#BCD3E3"/></pattern></defs>
+        <defs><pattern id="gStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F2F4EE"/><rect width="4" height="8" fill="#D2DACB"/></pattern></defs>
         ${segs}
-        <g class="walker" id="walker"><circle r="21" fill="#fff" stroke="var(--forest)" stroke-width="2.5"/><g class="bob"><g transform="translate(-11,-12) scale(.95)" fill="none" stroke="var(--forest)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="3.5" r="2.3" fill="var(--forest)" stroke="none"/><path d="M12.5 8.5l-2.5 5 4 2.5-1.5 6M10 13.5l-4.5 1M12.5 8.5l4.5 3.5 3-1M14 16l4 1.5"/></g></g></g>
+        <g class="walker" id="walker"><circle class="ring" r="22" fill="none" stroke="var(--sand)" stroke-width="3"/><circle r="22" fill="var(--forest)" stroke="#fff" stroke-width="3"/><g class="bob"><path transform="translate(-12.5,-13) scale(1.05)" fill="#fff" d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></g></g>
         <g transform="translate(${gPt(9, G.r + 32)[0].toFixed(1)},${(gPt(9, G.r + 32)[1] - 6).toFixed(1)})"><path d="M0 12V-8l11 4-11 4" fill="none" stroke="var(--forest)" stroke-width="2" stroke-linejoin="round"/></g>
       </svg><div class="mid"><b>${big}</b><span>${esc(small)}</span></div></div>
       <div class="gauge-ends gauge"><div class="ends"><span>Start</span><span>Ziel</span></div></div>
@@ -983,13 +1068,11 @@
     if(n === curDay() || store.get('seen' + n)) return { k:'now', t:'In Bearbeitung' };
     return { k:'open', t:'Offen' };
   }
-  function renderDays(){
-    $('days').innerHTML = DAYS.map((d, i) => {
-      const n = i + 1; const st = dayStatus(n); const lock = st.k === 'lock';
-      const inner = `<span class="n"><small>Tag</small><b>${n}</b></span><span><h3>${lock ? fmt(isoOf(n)) : esc(calm(d.title))}</h3><p>${lock ? 'Öffnet an diesem Morgen' : esc(calm(d.tag))}</p></span>${lock ? `<span class="lockico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span>` : `<span class="pill ${st.k}">${st.t}</span>`}`;
-      return lock ? `<div class="dcard is-lock" aria-label="Tag ${n}, öffnet am ${fmt(isoOf(n))}">${inner}</div>` : `<a class="dcard is-${st.k}" href="#tag-${n}">${inner}</a>`;
-    }).join('');
-    $('daysHint').textContent = preview ? 'Vorschau: alle offen' : 'Jeden Tag öffnet sich ein neuer.';
+
+  function chkList(n){
+    const c = checks(n); const cnt = c.filter(Boolean).length;
+    return `<div class="chk-head"><b>Deine Checkliste</b><span class="${cnt === CHECKLIST.length ? 'full' : ''}">${cnt} von ${CHECKLIST.length}</span></div>
+      <div class="chk" data-day="${n}">${CHECKLIST.map((t, i) => `<label><input type="checkbox" data-i="${i}" ${c[i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`;
   }
   function renderTodayCard(){
     const c = curDay();
@@ -998,17 +1081,54 @@
       return;
     }
     const d = DAYS[c - 1];
-    $('todayBox').innerHTML = `<a class="today" href="#tag-${c}"><div class="top"><span class="eyebrow">${preview ? 'Tag ' + c : 'Heute · Tag ' + c}</span><h3>${esc(calm(d.title))}</h3><p>${esc(calm(d.tag))} · mit Video</p></div><div class="foot">${isDone(c) ? 'Nochmal ansehen' : 'Tag öffnen'}<span class="arr">${ico('weiter')}</span></div></a>`;
+    $('todayBox').innerHTML = `<div class="today"><a href="#tag-${c}" style="color:inherit;text-decoration:none;display:block"><div class="top"><span class="eyebrow">${preview ? 'Tag ' + c : 'Heute · Tag ' + c}</span><h3>${esc(calm(d.title))}</h3><p>${esc(calm(d.tag))} · Impuls und Video</p></div></a>
+      <div class="chkwrap">${chkList(c)}</div><a class="foot" href="#tag-${c}" style="text-decoration:none">Tag öffnen<span class="arr">${ico('weiter')}</span></a></div>`;
   }
-  function renderContact(){
-    if(!partner){ $('contact').innerHTML = ''; return; }
-    const photo = partner.photo || COACH_PHOTOS[slug];
-    const wa = waLink(`Hallo ${partner.name}, ich hab eine Frage zu meiner C9-Challenge: `);
-    $('contact').innerHTML = `<div class="card coach"><span class="avatar" ${photo ? `style="background-image:url('${esc(photo)}')"` : ''}>${photo ? '' : esc(partner.name[0] || '')}</span>
-      <span class="eyebrow">Deine Ansprechpartnerin</span><h3>${esc(partner.name)}</h3>
-      <p>${esc(CONFIG.coachIntro)}</p>${wa ? `<a class="btn" target="_blank" rel="noopener" href="${wa}">Auf WhatsApp schreiben</a>` : ''}</div>`;
+  function renderGoodie(){
+    const full = DAYS.map((_, i) => isDone(i + 1)); const cnt = full.filter(Boolean).length;
+    if(!curDay() && !cnt){ $('goodie').innerHTML = ''; return; }
+    const won = cnt === 9;
+    const wa = won ? waLink(`Hallo ${partner ? partner.name : ''}, ich hab an allen 9 Tagen alles abgehakt!`) : '';
+    $('goodie').innerHTML = `<div class="goodie"><span class="eyebrow">${won ? 'Geschafft' : 'Goodie'}</span><b>${won ? esc(GOODIE.title) : 'Hak jeden Tag alles ab'}</b><p>${won ? esc(GOODIE.text) : `Schaffst du an allen 9 Tagen deine ganze Checkliste, wartet ein Goodie auf dich. Bisher: ${cnt} von 9 Tagen.`}</p>
+      <div class="gbar">${full.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div>${wa ? `<a class="btn" target="_blank" rel="noopener" href="${wa}">Beraterin Bescheid geben</a>` : ''}</div>`;
   }
-  function renderHome(animate){ if($('nextArr') && !$('nextArr').innerHTML) $('nextArr').innerHTML = ico('weiter'); renderHero(); renderProgress(animate); renderTodayCard(); renderContact(); renderDays(); }
+  const FY = {
+    ziel:{ energie:['Mehr Energie im Alltag', '#experten', 'experten', 'Hör dir an, was die Expertinnen zu Energie und Alltag sagen.'], leicht:['Mich wieder leichter fühlen', '#rezepte', 'rezepte', 'Leichte Rezepte mit viel Gemüse für deine Tage.'], essen:['Bewusster essen', '#rezepte', 'rezepte', 'Rezepte und dein Rezeptbuch für bewusstes Essen.'], routine:['Eine neue Routine starten', '#weiter', 'weiter', 'So bleibst du nach den 9 Tagen dran.'] },
+    bewegung:{ kaum:['Sanft starten mit Tai Chi Walking', '#plaene', 'Achtsames Gehen an der frischen Luft, ohne Equipment.'], etwas:['Workouts zum Mitmachen', '#workouts', 'Kurze Videos für zu Hause.'], viel:['Dein Ganzkörper-Plan', '#plaene', '8 Übungen mit Sätzen und Pausen.'] },
+    hürde:{ hunger:'Iss langsam und ohne Ablenkung. Ein Glas Wasser vorab und eiweißreiche Mahlzeiten mit viel Gemüse helfen dir.', zeit:'Koch einmal für zwei Tage vor. Gemüse schnippeln und Eiweiß vorbereiten spart dir Zeit.', dran:'Hak jeden Tag deine Checkliste ab. Und wenn es zäh wird: schreib deiner Beraterin, dafür ist sie da.', wasser:'Stell dir eine Flasche gut sichtbar hin. Mit Zitrone, Gurke oder Minze schmeckt Wasser gleich besser.' },
+  };
+  function renderForYou(){
+    const p = profile();
+    if(!p){ $('forYou').innerHTML = `<div class="shead"><h2>Für dich</h2></div><button type="button" class="btn full" data-onb>3 kurze Fragen beantworten</button>`; return; }
+    const z = FY.ziel[p.ziel], b = FY.bewegung[p.bewegung], h = FY.hürde[p['hürde']];
+    $('forYou').innerHTML = `<div class="shead"><h2>Für dich${p.name ? ', ' + esc(p.name) : ''}</h2></div>${z ? `<span class="goal">Dein Ziel: ${esc(z[0])}</span>` : ''}<div class="foryou">
+      ${z ? `<a class="fy" href="${z[1]}"><span class="fi">${ico(z[2])}</span><span><b>Passend zu deinem Ziel</b><small>${esc(z[3])}</small></span><span class="arr">${ico('weiter')}</span></a>` : ''}
+      ${b ? `<a class="fy" href="${b[1]}"><span class="fi">${ico('workouts')}</span><span><b>${esc(b[0])}</b><small>${esc(b[2])}</small></span><span class="arr">${ico('weiter')}</span></a>` : ''}
+      ${h ? `<div class="fy tip"><span class="fi">${ico('impuls')}</span><span><b>Dein Tipp</b><small>${esc(h)}</small></span></div>` : ''}
+      </div><button type="button" class="redo" data-onb>Antworten ändern</button>`;
+  }
+  function renderTopbar(home){
+    if(home){ const n = myName(); $('tbLeft').innerHTML = `<span class="tb-av">${esc((n || CONFIG.challenge)[0])}</span><span class="tb-hi"><small>${n ? 'Hallo' : 'Willkommen'}</small><b>${esc(n || 'bei deiner Challenge')}</b></span>`; }
+    else $('tbLeft').innerHTML = `<a class="tb-back" href="#" data-home aria-label="Zur Übersicht">${ico('weiter')}</a>`;
+    document.body.classList.toggle('home', home);
+  }
+  function renderTabbar(k){
+    const c = curDay();
+    const tabs = [['', 'home', 'Übersicht'], [c ? 'tag-' + c : 'willkommen', 'tag', 'Heute'], ['rezepte', 'rezepte', 'Rezepte'], ['weiter', 'weiter', 'F15']];
+    $('tabbar').innerHTML = tabs.map(([h, i, t]) => `<a href="#${h}" class="${(k === h || (i === 'tag' && /^tag-|^willkommen/.test(k))) ? 'on' : ''}" ${h ? '' : 'data-home'}>${ico(i)}${t}</a>`).join('') + `<button type="button" id="tabMenu">${ico('plaene')}Mehr</button>`;
+  }
+  function renderHome(animate){ if($('nextArr') && !$('nextArr').innerHTML) $('nextArr').innerHTML = ico('weiter'); renderHero(); renderProgress(animate); renderTodayCard(); renderGoodie(); renderForYou(); }
+
+  // Checkliste abhaken (Übersicht und Tagesansicht)
+  document.addEventListener('change', (e) => {
+    const cb = e.target.closest('.chk input'); if(!cb) return;
+    const n = +cb.closest('.chk').dataset.day; const was = isDone(n);
+    store.set(`chk${n}_${cb.dataset.i}`, cb.checked ? '1' : null);
+    const now = isDone(n);
+    if(!was && now) toast(n === 9 ? 'Alle 9 Tage geschafft. Wahnsinn!' : `Tag ${n} komplett abgehakt. Stark!`);
+    document.querySelectorAll(`.chk[data-day="${n}"]`).forEach(el => { const w = el.parentElement; w.innerHTML = chkList(n); });
+    if(!$('home').hidden) { renderHero(); renderProgress(!was && now); renderGoodie(); } else renderHero();
+  });
 
   // ---------- Videos ----------
   function vimeoEmbed(url){
@@ -1034,7 +1154,6 @@
   function renderDay(n){
     const d = DAYS[n - 1];
     const isToday = !preview && n === todayN;
-    const done = isDone(n);
     const next = n < 9 && isOpen(n + 1) ? n + 1 : 0;
     return `<a class="back" href="#">← Übersicht</a>
       <div class="dhead"><span class="eyebrow">Tag ${n} von 9 · ${isToday ? 'heute' : fmt(isoOf(n))}</span><h2>${esc(calm(d.title))}</h2><span class="kw">${esc(calm(d.tag))}</span></div>
@@ -1045,29 +1164,19 @@
         <a href="#produkte">${ico('produkte')}Produkte<small>Deine C9-Box</small></a>
         <a href="#workouts">${ico('workouts')}Bewegung<small>Workout-Videos</small></a></div></div>
       ${n === 1 ? `<details class="card block" style="padding:14px 18px;"><summary style="cursor:pointer;font-weight:600;color:var(--forest)">Willkommenstext nochmal lesen</summary><div class="msg" style="margin-top:12px;">${WELCOME.body}</div></details>` : ''}
-      <div class="finish"><button type="button" class="btn ${done ? 'is-done' : ''}" id="finishBtn" data-n="${n}">${done ? '✓ Tag ' + n + ' abgeschlossen' : 'Tag ' + n + ' abschließen'}</button>
-        <p>${done ? 'Tippe nochmal, wenn du den Haken entfernen möchtest.' : 'Dein Fortschritt wird nur auf diesem Handy gespeichert.'}</p></div>
+      <div class="card block"><div>${chkList(n)}</div><p class="mini" style="margin:10px 0 0">Alles abgehakt? Dann ist Tag ${n} geschafft. Gespeichert wird nur auf diesem Handy.</p></div>
       <div class="pager">${n > 1 ? `<a href="#tag-${n - 1}">← Tag ${n - 1}</a>` : ''}${next ? `<a href="#tag-${next}">Tag ${next} →</a>` : ''}</div>`;
   }
   function renderWelcome(){
     return `<a class="back" href="#">← Übersicht</a><div class="dhead"><span class="eyebrow">Bevor es losgeht</span><h2>${calm(WELCOME.title)}</h2></div><div class="card block msg">${WELCOME.body}</div>`;
   }
   function toast(t){ let el = document.querySelector('.toast'); if(!el){ el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('#finishBtn'); if(!b) return;
-    const n = +b.dataset.n; const was = isDone(n);
-    store.set('done' + n, was ? null : '1');
-    if(!was) toast(n === 9 ? 'Alle 9 Tage geschafft. Wahnsinn!' : `Tag ${n} geschafft. Stark!`);
-    $('view').innerHTML = renderDay(n); calmNode($('view'));
-    const nb = $('finishBtn'); if(!was) nb.classList.add('pop');
-    renderHome(true);
-  });
-
   // ---------- Reiter ----------
   const VIEWS = [
     { k:'experten', icon:'', t:'Experten-Talk',      s:'Die 4 Experten' },
     { k:'produkte', icon:'', t:'Produkte',           s:'Was in deiner Box ist' },
     { k:'weiter',   icon:'', t:'Wie geht’s weiter?', s:'F15 und Vital5' },
+    { k:'guide',    icon:'', t:'Get Fit Guide',      s:'Dein Booklet' },
     { k:'rezepte',  icon:'', t:'Rezepte & Buch',     s:'Rezepte und Rezeptbuch' },
     { k:'erfolge',  icon:'', t:'Erfolge',            s:'Vorher und nachher' },
     { k:'partner',  icon:'', t:'Partner',            s:'Training, Yoga, Physio' },
@@ -1081,13 +1190,14 @@
   $('menuItems').innerHTML = `<a class="menu-item" href="#" data-k="">${ico('home')}Übersicht</a>` + VIEWS.map(v => `<a class="menu-item" href="#${v.k}" data-k="${v.k}">${ico(v.k)}${esc(v.t)}</a>`).join('');
   const openMenu = (on) => { $('menuDrawer').classList.toggle('open', on); $('menuOverlay').classList.toggle('open', on); $('menuDrawer').setAttribute('aria-hidden', on ? 'false' : 'true'); $('menuBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); };
   $('menuBtn').addEventListener('click', () => openMenu(true));
-  $('curBtn').addEventListener('click', () => openMenu(true));
+  document.addEventListener('click', (e) => { if(e.target.closest('#tabMenu')) openMenu(true); });
   $('menuClose').addEventListener('click', () => openMenu(false));
   $('menuOverlay').addEventListener('click', () => openMenu(false));
   $('menuItems').addEventListener('click', (e) => { const t = e.target.closest('.menu-item'); if(!t) return; openMenu(false); if(!t.dataset.k){ e.preventDefault(); history.pushState('', '', location.pathname + location.search); route(); } });
   function markTab(k){
     document.querySelectorAll('#menuItems .menu-item').forEach(t => t.classList.toggle('active', t.dataset.k === k));
     const v = VIEWS.find(x => x.k === k); $('curLabel').textContent = v ? v.t : (/^tag-\d$/.test(k) ? 'Tag ' + k.slice(4) : k === 'willkommen' ? 'Willkommen' : 'Übersicht');
+    renderTopbar(!v && !/^tag-\d$/.test(k) && k !== 'willkommen'); renderTabbar(k);
   }
 
   const soon = (what) => `<div class="soon"><b>Kommt bald</b>${what}</div>`;
@@ -1110,6 +1220,8 @@
     workouts: () => `<div class="list">${WORKOUTS.map(w => `<div class="item"><h3>${esc(w.title)}</h3>${videoBox('yt', w.id, 'Workout starten')}</div>`).join('')}</div>`,
     plaene: () => `<p class="sub">Deine Pläne zum Ansehen, Ausdrucken oder Speichern am Handy.</p><div class="prods">${PLANS.map((p, i) => `<div class="prod" role="button" tabindex="0" data-plan="${i}"><div class="pic" style="background-image:url('${esc(p.img)}');background-position:top center"></div><div class="txt"><span class="tg">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><span class="more">Öffnen →</span></div></div>`).join('')}</div>
       ${soon('Weitere Trainingspläne folgen.')}`,
+    guide: () => `<p class="sub">Dein Booklet zum Nachschauen: was du wann nimmst und was du essen kannst. Tippe auf eine Seite, um sie groß zu sehen.</p>
+      <div class="guide">${GUIDE.map((g, i) => `<button type="button" class="gpage" data-gimg="${esc(g.img)}"><img src="${esc(g.img)}" alt="${esc(g.t)}" loading="lazy"><span>${i + 1}. ${esc(g.t)}</span></button>`).join('')}</div>`,
     experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item"><div class="vframe">${expertCover(x)}</div><a class="btn line" style="margin-top:10px" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
     produkte: () => `<div class="boxhero"><img src="/produkt-c9-box.png" alt="C9-Box" loading="lazy"><div><b>Deine C9-Box</b><span>Das ist drin. Wann du was nimmst, steht in deinem Booklet.</span></div></div>
       <div class="prods">${PRODUCTS.map((p, i) => `<div class="prod" role="button" tabindex="0" data-prod="${i}">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="more">Infoblatt öffnen →</span></div></div>`).join('')}</div>`,
@@ -1305,7 +1417,8 @@
     $('sheet').classList.add('open'); $('sheet').querySelector('.modal').scrollTop = 0;
   }
   document.addEventListener('click', (e) => {
-    const c = e.target.closest('[data-prod]'); if(c){ openSheet(+c.dataset.prod); return; }
+    const c = e.target.closest('[data-prod]'); if(c){ if(PRODUCTS[+c.dataset.prod].guide){ go('guide'); return; } openSheet(+c.dataset.prod); return; }
+    const gp = e.target.closest('[data-gimg]'); if(gp){ const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<img src="${esc(gp.dataset.gimg)}" alt=""><button type="button" aria-label="Schließen">×</button>`; d.addEventListener('click', () => d.remove()); document.body.appendChild(d); return; }
     if(e.target.id === 'sheet' || e.target.closest('[data-sclose]')) $('sheet').classList.remove('open');
   });
   document.addEventListener('keydown', (e) => { const c = e.target.closest && e.target.closest('[data-prod]'); if(c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openSheet(+c.dataset.prod); } if(e.key === 'Escape') $('sheet').classList.remove('open'); });
@@ -1313,9 +1426,8 @@
   // ---------- Ansprechperson + F15-Pop-up ----------
   function renderPartner(){
     if(!partner) return;
-    renderContact();
     const wa = waLink(`Hallo ${partner.name}, ich hab eine Frage zu meiner C9-Challenge: `);
-    if(wa){ $('barIn').innerHTML = `<a class="btn wa" target="_blank" rel="noopener" href="${wa}">${ico('chat')} Frage an ${esc(partner.name)}</a>`; $('bar').hidden = false; }
+    if(wa){ $('heroWa').href = wa; $('heroWa').hidden = false; }
     const f = waLink(`Hallo ${partner.name}, ich möchte nach dem C9 gern mit F15 weitermachen. Was ist der nächste Schritt?`);
     if(f) $('f15Cta').innerHTML = `<a class="btn wa full" target="_blank" rel="noopener" href="${f}">💬 ${esc(partner.name)} nach F15 fragen</a>`;
   }
@@ -1338,11 +1450,45 @@
     for(let t = w.nextNode(); t; t = w.nextNode()){ if(EMOJI.test(t.nodeValue)){ EMOJI.lastIndex = 0; t.nodeValue = t.nodeValue.replace(EMOJI, '').replace(/ {2,}/g, ' ').replace(/^ (?=\S)/, (m) => t.previousSibling ? m : ''); } EMOJI.lastIndex = 0; }
   }
   const mo = new MutationObserver((list) => { for(const m of list) m.addedNodes.forEach(nd => { if(nd.nodeType === 1) calmNode(nd); else if(nd.nodeType === 3 && nd.parentNode) calmNode(nd.parentNode); }); });
-  ['home', 'view', 'sheetBody', 'barIn', 'f15'].forEach(id => mo.observe($(id), { childList:true, subtree:true }));
+  ['home', 'view', 'sheetBody', 'f15'].forEach(id => mo.observe($(id), { childList:true, subtree:true }));
   calmNode(document.body);
 
+  // ---------- Start-Fragen ----------
+  const ONB = { step:0, a:{} };
+  function onbRender(){
+    const st = ONB.step, total = QUESTIONS.length + 1;
+    const dots = `<div class="dots4">${Array.from({ length:total }, (_, i) => `<i class="${i <= st ? 'on' : ''}"></i>`).join('')}</div>`;
+    let body, ok;
+    if(st === 0){
+      body = `<div class="hello-ico">${ico('impuls')}</div><span class="eyebrow">${esc(CONFIG.challenge)}</span><h2>Schön, dass du dabei bist!</h2><p class="s">Beantworte kurz 3 Fragen, dann stellen wir dir deine Seite passend zusammen. Wie dürfen wir dich nennen?</p>
+        <input type="text" id="onbName" maxlength="30" autocomplete="given-name" placeholder="Dein Vorname" value="${esc(ONB.a.name || '')}">`;
+      ok = true;
+    } else {
+      const q = QUESTIONS[st - 1];
+      body = `<span class="eyebrow">Frage ${st} von ${QUESTIONS.length}</span><h2>${esc(q.q)}</h2><p class="s">${esc(q.s)}</p><div class="ch">${q.o.map(o => `<button type="button" data-v="${o.v}" class="${ONB.a[q.k] === o.v ? 'sel' : ''}"><span>${esc(o.t)}${o.d ? `<small>${esc(o.d)}</small>` : ''}</span></button>`).join('')}</div>`;
+      ok = !!ONB.a[q.k];
+    }
+    $('onbIn').innerHTML = dots + body + `<div class="nav">${st ? '<button type="button" class="btn ghost" id="onbBack">Zurück</button>' : '<button type="button" class="btn ghost" id="onbSkip">Später</button>'}<button type="button" class="btn" id="onbNext" ${ok ? '' : 'disabled'}>${st === QUESTIONS.length ? 'Los geht’s' : 'Weiter'}</button></div>`;
+  }
+  function onbOpen(){ const p = profile(); ONB.step = 0; ONB.a = p ? { ...p } : { name: store.get('name') || '' }; onbRender(); $('onb').hidden = false; document.body.style.overflow = 'hidden'; }
+  function onbClose(){ $('onb').hidden = true; document.body.style.overflow = ''; }
+  $('onb').addEventListener('click', (e) => {
+    const o = e.target.closest('.ch button');
+    if(o){ ONB.a[QUESTIONS[ONB.step - 1].k] = o.dataset.v; onbRender(); return; }
+    if(e.target.closest('#onbBack')){ ONB.step--; onbRender(); return; }
+    if(e.target.closest('#onbSkip')){ store.set('onbLater', '1'); onbClose(); return; }
+    if(e.target.closest('#onbNext')){
+      if(ONB.step === 0) ONB.a.name = ($('onbName').value || '').trim().slice(0, 30);
+      if(ONB.step < QUESTIONS.length){ ONB.step++; onbRender(); return; }
+      store.set('profile', JSON.stringify(ONB.a)); onbClose(); route();
+      toast(ONB.a.name ? `Schön, ${ONB.a.name}! Deine Seite ist bereit.` : 'Deine Seite ist bereit.');
+    }
+  });
+  document.addEventListener('keydown', (e) => { if(e.target.id === 'onbName' && e.key === 'Enter') $('onbNext').click(); });
+  document.addEventListener('click', (e) => { if(e.target.closest('[data-onb]')) onbOpen(); });
+
   // ---------- Start ----------
-  route(); maybeF15();
+  route(); if(!profile() && !store.get('onbLater')) onbOpen(); else maybeF15();
   if(slug){
     fetch('/.netlify/functions/c9-neujahr?p=' + encodeURIComponent(slug))
       .then(r => r.ok ? r.json() : null)
