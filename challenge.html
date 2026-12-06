@@ -595,6 +595,70 @@
   .walker.still .bob{ animation:none; }
   @keyframes bob{ from{ transform:translateY(0); } to{ transform:translateY(-2.5px); } }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+  /* Partner: Platzhalter ohne Foto, Aktionsknöpfe */
+  .pph{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; padding:14px; position:relative; overflow:hidden;
+    background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(160deg, var(--forest2), var(--forest)); color:#fff; }
+  .pph-physio{ background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.4), transparent 70%), linear-gradient(160deg, #E9DFCD, var(--sand)); color:var(--forest); }
+  .pph-yoga{ background: radial-gradient(160px 120px at 85% 0%, rgba(255,255,255,.4), transparent 70%), linear-gradient(160deg, #CBD5C4, var(--sage)); color:var(--forest); }
+  .pph .mono{ width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 24px var(--sans); border:1.5px solid currentColor; opacity:.9; margin-bottom:6px; }
+  .pph b{ font:700 17px/1.2 var(--sans); color:inherit !important; }
+  .pph small{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; opacity:.75; }
+  .pph.big{ min-height:190px; }
+  .pph.big .mono{ width:70px; height:70px; font-size:30px; }
+  .pph.big b{ font-size:22px; }
+  .pbtns{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:16px 0 6px; }
+  .pb{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px 4px; border-radius:16px; background:var(--sage-soft); color:var(--forest); text-decoration:none; font:600 12.5px var(--sans); border:0; cursor:pointer; text-align:center; }
+  .pb .ico{ width:22px; height:22px; }
+  .pb.wa{ background:var(--wa, #25D366); color:#fff; }
+  .pb:active{ transform:scale(.97); }
+  .sheet ul.offer, .sheet ul.pinfo{ list-style:none; padding:0; margin:6px 0 10px; display:grid; gap:8px; }
+  .sheet ul.offer li{ position:relative; padding-left:18px; }
+  .sheet ul.offer li::before{ content:""; position:absolute; left:2px; top:.55em; width:7px; height:7px; border-radius:50%; background:var(--sage); }
+  .sheet ul.pinfo li{ display:flex; gap:10px; align-items:flex-start; }
+  .sheet ul.pinfo .ico{ width:18px; height:18px; flex:0 0 auto; color:var(--forest2); margin-top:2px; }
+  /* Erfolge: Umschalter + Galerien */
+  .segs{ display:flex; gap:6px; padding:5px; border-radius:999px; background:var(--sage-soft); margin:4px 0 14px; }
+  .segs button{ flex:1; border:0; border-radius:999px; padding:11px 8px; background:transparent; color:var(--forest); font:600 14px var(--sans); cursor:pointer; }
+  .segs button small{ display:inline-block; min-width:20px; padding:1px 6px; margin-left:4px; border-radius:999px; background:rgba(36,70,56,.1); font-size:11.5px; }
+  .segs button.on{ background:var(--forest); color:#fff; box-shadow:0 6px 14px rgba(36,70,56,.2); }
+  .segs button.on small{ background:rgba(255,255,255,.2); }
+  .eblock .h4{ margin-top:4px; }
+  .gal .gi{ background:var(--sand-soft); aspect-ratio:4/5; box-shadow:0 1px 0 rgba(36,70,56,.06); }
+  .gal .gi img{ object-fit:cover; }
+  .gal-t .gi{ aspect-ratio:9/14; background:#fff; }
+  .gal-t .gi img{ object-fit:cover; object-position:top; }
+  /* Experten-Deckblatt ohne Foto */
+  .cv-d{ align-items:stretch !important; justify-content:space-between !important; text-align:left !important; padding:18px 16px 16px !important; overflow:hidden;
+    background: radial-gradient(200px 170px at 100% 0%, rgba(255,255,255,.14), transparent 70%), linear-gradient(165deg, #2F5A48, #1B3A2D) !important; color:#fff !important; }
+  .cv-d::before, .cv-d::after{ display:none; }
+  .cv-d .dl{ position:absolute; right:-26px; bottom:-14px; width:62%; opacity:.16; pointer-events:none; color:#fff; }
+  .cv-d .dl svg{ width:100%; height:auto; display:block; }
+  .cv-d .top{ display:flex; align-items:center; justify-content:space-between; position:relative; }
+  .cv-d .no{ font:600 12px var(--sans); letter-spacing:.12em; opacity:.8; }
+  .cv-d .ey{ margin:0 !important; font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:inherit !important; opacity:.75; }
+  .cv-d .mid{ position:relative; display:flex; flex-direction:column; gap:5px; }
+  .cv-d .nm{ font:700 30px/1.05 var(--sans) !important; letter-spacing:-.01em; color:inherit !important; }
+  .cv-d .rl{ font-size:12.5px; line-height:1.35; color:inherit !important; opacity:.8; max-width:none !important; }
+  .cv-d .tp{ margin-top:8px; align-self:flex-start; font-size:11px; font-weight:600; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.14); }
+  .cv-d .bt{ position:relative; display:flex; align-items:center; gap:10px; font:600 13px var(--sans); }
+  .cv-d .pl{ width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#fff; color:var(--forest); box-shadow:0 0 0 6px rgba(255,255,255,.14); }
+  .cv-d .pl .ico{ width:18px; height:18px; fill:currentColor; stroke:none; margin-left:2px; }
+  .cv-d1{ background: radial-gradient(200px 170px at 100% 0%, rgba(255,255,255,.5), transparent 70%), linear-gradient(165deg, #EADFCB, #D3C1A3) !important; color:var(--forest) !important; }
+  .cv-d2{ background: radial-gradient(200px 170px at 100% 0%, rgba(255,255,255,.45), transparent 70%), linear-gradient(165deg, #C9D3C2, #9EAC96) !important; color:#1B3A2D !important; }
+  .cv-d3{ background: radial-gradient(200px 170px at 100% 0%, rgba(255,255,255,.12), transparent 70%), linear-gradient(165deg, #3A4A3F, #1F2A23) !important; }
+  .cv-d1 .dl, .cv-d2 .dl{ color:var(--forest); opacity:.14; }
+  .cv-d1 .pl, .cv-d2 .pl{ background:var(--forest); color:#fff; box-shadow:0 0 0 6px rgba(36,70,56,.12); }
+  .cv-d1 .tp, .cv-d2 .tp{ background:rgba(36,70,56,.1); }
+  /* Marias YouTube-Videos */
+  .yts{ display:grid; gap:10px; }
+  @media (min-width:640px){ .yts{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  .yt{ display:flex; align-items:center; gap:12px; padding:8px; border-radius:18px; background:var(--card, #fff); text-decoration:none; color:var(--forest); box-shadow:0 1px 2px rgba(36,70,56,.06), 0 8px 20px rgba(36,70,56,.06); }
+  .yt .th{ flex:0 0 112px; height:64px; border-radius:12px; background-size:cover; background-position:center; position:relative; }
+  .yt .th i{ position:absolute; inset:0; margin:auto; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--forest); display:flex; align-items:center; justify-content:center; }
+  .yt .th .ico{ width:13px; height:13px; fill:currentColor; stroke:none; margin-left:2px; }
+  .yt .tx{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .yt b{ font:600 15px/1.25 var(--sans); }
+  .yt small{ font-size:12px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -629,7 +693,7 @@
     <section class="card prog" id="progress" aria-live="polite"></section>
     <section id="todayBox"></section>
     <section id="goodie"></section>
-    <section><a class="nextcard" href="#weiter"><span class="eyebrow">Nach dem C9</span><b>Wie geht’s weiter?</b><small>F15 und Vital5: so bleibst du nach deinen 9 Tagen dran.</small><span class="arr" id="nextArr"></span></a></section>
+    <section><a class="nextcard" href="#weiter"><span class="eyebrow">Nach dem C9</span><b>Wie geht’s weiter?</b><small>F15: dieselben Produkte, mehr Essen und neue Gewohnheiten.</small><span class="arr" id="nextArr"></span></a></section>
     <section id="forYou"></section>
   </div>
 
@@ -650,10 +714,11 @@
     <button class="close" type="button" data-close aria-label="Schließen">×</button>
     <span class="tag">Dein nächster Schritt</span>
     <h2 id="f15Title">Wie geht's nach dem <em>C9</em> weiter?</h2>
-    <p>Das C9 ist dein Start. Mit <b>F15</b> machst du 15 Tage einfach weiter, mit einem klaren Plan.</p>
+    <p>Das C9 ist dein Fundament. Mit <b>F15</b> machst du 15 Tage weiter: dieselben Produkte, nur mit mehr Essen. F15 unterstützt dich beim Gewichtsmanagement und beim Festigen neuer Gewohnheiten.</p>
     <div class="road"><div><b>C9</b><small>9 Tage</small></div><i>→</i><div class="on"><b>F15</b><small>15 Tage</small></div><i>→</i><div><b>Vital5</b><small>Routine</small></div></div>
     <ul>
-      <li>🥤 Shake statt einer Mahlzeit, dazu klare Essensvorschläge</li>
+      <li>📦 Dieselben Produkte wie im C9</li>
+      <li>🍽️ Wieder mehr essen, dazu der Shake</li>
       <li>🏃‍♀️ Trainingsplan mit Videos für deine Stufe</li>
       <li>🧠 Tägliche Mindset-Impulse</li>
       <li>💚 3 Stufen: Einsteiger, Fortgeschritten, Profi</li>
@@ -753,7 +818,7 @@
 <li><i>💚</i><span>Du baust neue Gewohnheiten auf: Ernährung, Bewegung und Mindset.</span></li>
 <li><i>💚</i><span>Du nutzt den Schwung aus deinen C9-Tagen.</span></li>
 <li><i>💚</i><span>Passt zu deinem Ziel: Wohlfühlen halten, Muskeln aufbauen oder Gewicht reduzieren.</span></li>
-<li><i>💚</i><span>F15 gibt dir einen klaren Plan für die nächsten Wochen.</span></li>
+<li><i>💚</i><span>F15 ist wie das C9, mit denselben Produkten. Du isst nur wieder mehr.</span></li>
 </ul>
 <p class="end">Wir sind an deiner Seite 🤝 Frag deine Ansprechperson nach den nächsten Schritten.</p>` },
 
@@ -819,16 +884,18 @@
     { id:'CM_yvPt4Czo', title:'Workout 3' },
   ];
   const PLANS = [
+    { title:'Ganzkörper Frauen', tag:'Kraft · Studio', img:'/img/challenge/plan-frauen.jpg', pdf:'/ganzkoerper-frauen.pdf',
+      text:'Dein Ganzkörper-Plan von Dominik: Split Squats, Goblet Squats, Hip Thrust, Latzug, Bankdrücken und mehr. Mit Tempo, Wiederholungen, Pausen und Warm-up. Zum Ausdrucken und Eintragen.', pages:'2 Seiten' },
     { title:'Ganzkörper-Plan', tag:'Kraft · 2–3x pro Woche', img:'/img/challenge/plan-ganzkoerper.jpg', pdf:'/ganzkoerper-plan.pdf',
       text:'8 Übungen für Ober- und Unterkörper mit Tempo, Sätzen und Pausen. Ideal fürs Studio, mit Aufwärm-Runde vorab.', pages:'1 Seite' },
     { title:'Tai Chi Walking', tag:'Sanft · jeden Tag', img:'/img/challenge/plan-tai-chi.jpg', pdf:'/tai-chi-walking.pdf',
       text:'Achtsames Gehen an der frischen Luft: langsam, bewusst und ohne Equipment. Perfekt für die C9-Tage.', pages:'2 Seiten' },
   ];
   const EXPERTS = [
-    { name:'Rahel',   role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', photo:'/img/challenge/experten/rahel.jpg' },
-    { name:'Maria',   role:'Darm-Expertin',             src:'/img/webinar/maria.mp4?v=3', photo:'/img/challenge/experten/maria.jpg' },
-    { name:'Claudia', role:'Ernährungsberaterin',       src:'/img/webinar/claudia.mp4?v=3', photo:'/img/challenge/experten/claudia.jpg' },
-    { name:'Dominik', role:'Personal Trainer',          src:'/img/webinar/dominik.mp4?v=3', photo:'/img/challenge/experten/dominik.jpg' },
+    { name:'Rahel',   role:'Ärztin für Innere Medizin', topic:'Was im Körper passiert', src:'/img/webinar/rahel.mp4?v=3', photo:'/img/challenge/experten/rahel.jpg' },
+    { name:'Maria',   role:'Darm-Expertin',             topic:'Alles rund um den Darm', src:'/img/webinar/maria.mp4?v=3', photo:'/img/challenge/experten/maria.jpg' },
+    { name:'Claudia', role:'Ernährungsberaterin',       topic:'Essen im Alltag', src:'/img/webinar/claudia.mp4?v=3', photo:'/img/challenge/experten/claudia.jpg' },
+    { name:'Dominik', role:'Personal Trainer',          topic:'Bewegung, die bleibt', src:'/img/webinar/dominik.mp4?v=3', photo:'/img/challenge/experten/dominik.jpg' },
   ];
   const PRODUCTS = [
     { name:'Aloe Vera Gel (2 Flaschen)', img:'/img/advent/aloe-gel.jpg', text:'Trinkgel aus dem Blattinneren der Aloe Vera. Du trinkst es jeden Tag, die Menge steht in deinem Booklet.',
@@ -867,6 +934,15 @@
       ], how:'Wann und wie viele Kapseln, steht in deinem Booklet. Mit einem Glas Wasser einnehmen.' } },
     { name:'Booklet · Get Fit Guide', img:'/img/challenge/guide/seite-2.jpg', pos:'50% 15%', guide:true, text:'Dein Tag-für-Tag-Plan: wann du was nimmst und was du isst. Tippen zum Ansehen.' },
   ];
+  // Marias YouTube-Videos (Kanal More Success), nach Themen
+  const MARIA_VIDEOS = [
+    { id:'xeZ1_VoY7lw', t:'Alles rund um den Darm', s:'Teil 1' },
+    { id:'3wm0_I09xW0', t:'Alles rund um den Darm', s:'Teil 2' },
+    { id:'ho84twrhssc', t:'Rund ums Thema Fasten', s:'' },
+    { id:'ohs0SqDBY_k', t:'Gelenke, Fitness und Energie', s:'' },
+    { id:'iMLEfhB30qY', t:'Frauen und Gesundheit', s:'' },
+    { id:'aUrhnHl35Zs', t:'Innere und äußere Pflege', s:'' },
+  ];
   // Get Fit Guide (Booklet-Seiten als Bilder)
   const GUIDE = [
     { img:'/img/challenge/guide/seite-1.jpg', t:'Dein C9-Paket' },
@@ -882,30 +958,45 @@
     { k:'pt',     icon:'💪', t:'Personal Training' },
   ];
   const PARTNERS = [
-    // Felder: cat, name, place, img (Bild für die Übersicht), text, flyer, times, address, phone, website, instagram, wa
+    // Felder: cat, name, place, img (Bild für die Übersicht, optional), text, offer (Liste), flyer, times, addresses [{t, a}], phone, email, website, instagram, wa
     { cat:'gruppe', place:'Wolfurt', name:'Outdoor-Training mit Nico', img:'/img/advent/nico-outdoor-training.jpg', pos:'50% 20%',
-      text:'Gruppen-Training an der frischen Luft. Egal ob du lange keinen Sport gemacht hast oder schon fit bist: Nico holt dich da ab, wo du stehst.', flyer:'/img/advent/nico-outdoor-training.jpg',
-      times:'Dienstag und Donnerstag 18 Uhr, Freitag 13:30 Uhr', address:'Kreuzstraße 4, Wolfurt',
+      org:'Outdoor-Aktiv-Verein Vorarlberg',
+      text:'Gruppen-Training an der frischen Luft. Egal ob du lange keinen Sport gemacht hast oder schon fit bist: Jede und jeder trainiert im eigenen Tempo.',
+      offer:['Gemeinsam trainieren in einer motivierenden Gruppe','Ganzheitliches Training für Kraft und Ausdauer','Für jedes Fitnesslevel','Kostenbeitrag 100 € pro Jahr'],
+      flyer:'/img/advent/nico-outdoor-training.jpg',
+      times:'Dienstag und Donnerstag 18 Uhr, Freitag 13:30 Uhr', addresses:[{ t:'Wolfurt', a:'Kreuzstraße 4, 6922 Wolfurt' }], phone:'+43 676 6357957',
       wa:{ phone:'+436766357957', text:'Hallo Nico, ich mache gerade die C9 Neujahrs-Challenge und würde gern bei deinem Outdoor-Training mitmachen!' } },
+    { cat:'physio', place:'Wolfurt · Dornbirn', name:'Dreivital', sub:'Physiotherapie & Massage',
+      text:'Dein Zentrum für Physiotherapie und Gesundheit. Das Dreivital-Team arbeitet nach der FOI-Methode und schaut sich deinen Körper als Ganzes an, mit sanften Techniken und Übungen für mehr Beweglichkeit im Alltag.',
+      offer:['Physiotherapie mit ärztlicher Verordnung oder privat','Massage','Kinesio-Taping-Workshops zum Selberlernen'],
+      times:'Terminvereinbarung Montag bis Freitag 8 bis 12 Uhr',
+      addresses:[{ t:'Wolfurt', a:'Achstraße 46, 6922 Wolfurt' }, { t:'Dornbirn', a:'Bildgasse 18, 6850 Dornbirn' }],
+      phone:'+43 5522 31027', email:'office@dreivital.at', website:'https://dreivital.at', instagram:'dreivital.at' },
+    { cat:'yoga', place:'Vorarlberg', name:'Sarah Blenke · pranAmore', sub:'Yoga & Face Yoga',
+      text:'Sarah ist zertifizierte Yoga-, Meditations- und Achtsamkeitstrainerin. Mit pranAmore möchte sie dich inspirieren, gut mit deiner eigenen Energie umzugehen und in Balance zu kommen.',
+      offer:['Prana Flow Yoga und Inside Flow','Face Yoga: Übungen für die Gesichtsmuskulatur','Yoga Trance Dance','Achtsamkeit und Meditation'],
+      phone:'+43 664 2145280', email:'pranamore@gmx.at', website:'https://pranamore.at', instagram:'_pranamore',
+      wa:{ phone:'+436642145280', text:'Hallo Sarah, ich mache gerade die C9 Neujahrs-Challenge und interessiere mich für deine Yoga-Stunden!' } },
   ];
 
   // Erfolge: Bilder aus Boards (Seite "Vorher&Nachher"), Text = optionale Bildunterschrift
+  // kind: 'bild' = Vorher/Nachher-Foto oder Messbogen, 'text' = Feedback-Nachricht (Screenshot)
   const SUCCESS = [
-    { src:'https://i.brd.so/ttI2Huh4iC42RQqagEZlCZ5utOCv.png', text:'30 Tage mit C9 + F15' },
-    { src:'https://i.brd.so/8WWRII0RfsaiLM5QiQTJ7KXA8Sym.png', text:'30 Tage mit C9 + F15' },
-    { src:'https://i.brd.so/nXJHF0RQtt2T4ekXCXvujSJsvveT.JPG', text:'18 Tage, 2x C9' },
-    { src:'https://i.brd.so/STlQP4XCkWgRnRVIBXLSoP0V2VMP.PNG', text:'40 Tage, 3x C9' },
-    { src:'https://i.brd.so/yTolxjnKYUYsgmOpCitOGe4dUPL1.PNG', text:'' },
-    { src:'https://i.brd.so/zcJWxQtCZL8xOc6DDH9SsX1ZfcTU.jpg', text:'' },
-    { src:'https://i.brd.so/1jdhzRcdcHkBQo402glElzkAf3NV.JPG', text:'' },
-    { src:'https://i.brd.so/Jq8MJ1AXMNWMmmyOuBIGQMzCsZ7A.JPG', text:'' },
-    { src:'https://i.brd.so/fBbExuLyQdFwjFFU1vrRh2wWKnLL.JPG', text:'' },
-    { src:'https://i.brd.so/vSmXLaip1xsZ33nUuCcSIodIBNT3.jpg', text:'' },
-    { src:'https://i.brd.so/6eyNAiC6pgdRcBoNMdLCbkjtQlTc.jpg', text:'' },
-    { src:'https://i.brd.so/wkih7P3El5wlAZyiMt1HBJeMQBPX.jpg', text:'' },
-    { src:'https://i.brd.so/nwfPJhjNROWBuoJip4tNByPCWseW.JPG', text:'' },
-    { src:'https://i.brd.so/5HX2DpyXXuol3Zr1x0tC6ySRyPcN.jpg', text:'' },
-    { src:'https://i.brd.so/dMDPDyDdTfBG4XG1wzGCJnecw592.jpg', text:'' },
+    { kind:'bild', src:'https://i.brd.so/ttI2Huh4iC42RQqagEZlCZ5utOCv.png', text:'30 Tage mit C9 + F15' },
+    { kind:'bild', src:'https://i.brd.so/8WWRII0RfsaiLM5QiQTJ7KXA8Sym.png', text:'30 Tage mit C9 + F15' },
+    { kind:'bild', src:'https://i.brd.so/nXJHF0RQtt2T4ekXCXvujSJsvveT.JPG', text:'18 Tage, 2x C9' },
+    { kind:'bild', src:'https://i.brd.so/STlQP4XCkWgRnRVIBXLSoP0V2VMP.PNG', text:'40 Tage, 3x C9' },
+    { kind:'bild', src:'https://i.brd.so/yTolxjnKYUYsgmOpCitOGe4dUPL1.PNG', text:'' },
+    { kind:'text', src:'https://i.brd.so/zcJWxQtCZL8xOc6DDH9SsX1ZfcTU.jpg', text:'' },
+    { kind:'bild', src:'https://i.brd.so/1jdhzRcdcHkBQo402glElzkAf3NV.JPG', text:'' },
+    { kind:'bild', src:'https://i.brd.so/Jq8MJ1AXMNWMmmyOuBIGQMzCsZ7A.JPG', text:'' },
+    { kind:'bild', src:'https://i.brd.so/fBbExuLyQdFwjFFU1vrRh2wWKnLL.JPG', text:'Messbogen' },
+    { kind:'text', src:'https://i.brd.so/vSmXLaip1xsZ33nUuCcSIodIBNT3.jpg', text:'' },
+    { kind:'text', src:'https://i.brd.so/6eyNAiC6pgdRcBoNMdLCbkjtQlTc.jpg', text:'' },
+    { kind:'text', src:'https://i.brd.so/wkih7P3El5wlAZyiMt1HBJeMQBPX.jpg', text:'' },
+    { kind:'bild', src:'https://i.brd.so/nwfPJhjNROWBuoJip4tNByPCWseW.JPG', text:'Messbogen' },
+    { kind:'text', src:'https://i.brd.so/5HX2DpyXXuol3Zr1x0tC6ySRyPcN.jpg', text:'' },
+    { kind:'bild', src:'https://i.brd.so/dMDPDyDdTfBG4XG1wzGCJnecw592.jpg', text:'Messbogen' },
   ];
 
   // Rezepte von tuedirwasgutes.com (nur Titel + Link, Rezept öffnet auf der Webseite)
@@ -1009,6 +1100,14 @@
     impuls:'M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
     video:'M3 6h13v12H3zM16 10l5-3v10l-5-3z',
     chat:'M4 5h16v11H9l-5 4z',
+    phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+    pin:'M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    web:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z',
+    insta:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
+    mail:'M3 5h18v14H3zM3 6l9 7 9-7',
+    clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+    flyer:'M5 3h14v18H5zM8 7h8M8 11h8M8 15h5',
+    play:'M8 5v14l11-7z',
   };
   const ico = (k) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[k] || ICONS.tag}"/></svg>`;
 
@@ -1234,19 +1333,23 @@
       <div class="guide">${GUIDE.map((g, i) => `<button type="button" class="gpage" data-gimg="${esc(g.img)}"><img src="${esc(g.img)}" alt="${esc(g.t)}" loading="lazy"><span>${i + 1}. ${esc(g.t)}</span></button>`).join('')}</div>`,
     experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item"><div class="vframe">${expertCover(x)}</div><a class="btn line" style="margin-top:10px" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
     produkte: () => `<div class="boxhero"><img src="/produkt-c9-box.png" alt="C9-Box" loading="lazy"><div><b>Deine C9-Box</b><span>Das ist drin. Wann du was nimmst, steht in deinem Booklet.</span></div></div>
-      <div class="prods">${PRODUCTS.map((p, i) => `<div class="prod" role="button" tabindex="0" data-prod="${i}">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="more">Infoblatt öffnen →</span></div></div>`).join('')}</div>`,
+      <div class="prods">${PRODUCTS.map((p, i) => `<div class="prod" role="button" tabindex="0" data-prod="${i}">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="more">Infoblatt öffnen →</span></div></div>`).join('')}</div>
+      <h4 class="h4" style="margin-top:26px">Marias Videos zum Nachschauen</h4>
+      <p class="sub" style="margin-top:-4px">Maria erklärt die Produkte und Themen rund ums C9. Tippen öffnet YouTube.</p>
+      <div class="yts">${MARIA_VIDEOS.map(v => `<a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(v.id)}"><span class="th" style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg')"><i>${ico('play')}</i></span><span class="tx"><b>${esc(v.t)}</b><small>${v.s ? esc(v.s) + ' · ' : ''}YouTube</small></span></a>`).join('')}</div>`,
     weiter: () => `<div class="f15hero">
         <span class="tg">Nach dem C9</span>
         <h3>Dein nächster Schritt: <em>F15</em></h3>
-        <p>Das C9 ist dein Start. F15 heißt „Forever Fit 15“: <b>15 Tage</b> mit einem klaren Plan für Ernährung, Bewegung und Mindset. So nutzt du den Schwung aus deinen C9-Tagen und machst einfach weiter.</p>
-        <div class="road"><div><b>C9</b><small>9 Tage<br>Neustart</small></div><i>→</i><div class="on"><b>F15</b><small>15 Tage<br>dranbleiben</small></div><i>→</i><div><b>Vital5</b><small>jeden Tag<br>Routine</small></div></div>
+        <p>F15 ist wie das C9, mit <b>denselben Produkten</b>. Der Unterschied: Du isst wieder mehr und machst einfach weiter.</p>
+        <p>Die 9 C9-Tage sind dein <b>Fundament</b>, mit dem Fokus auf deinen Darm. Die 15 F15-Tage unterstützen dich dann beim <b>Gewichtsmanagement</b>, wenn du weiter abnehmen möchtest, und helfen dir, neue Gewohnheiten fix in deinen Alltag zu holen.</p>
+        <div class="road"><div><b>C9</b><small>9 Tage<br>Fundament</small></div><i>→</i><div class="on"><b>F15</b><small>15 Tage<br>Gewicht & Gewohnheiten</small></div><i>→</i><div><b>Vital5</b><small>jeden Tag<br>Routine</small></div></div>
       </div>
       <h4 class="h4">So sieht ein F15-Tag aus</h4>
       <div class="steps">
-        <div><span>🥤</span><b>Shake statt einer Mahlzeit</b><small>Mit dem Lite Ultra Shake ersetzt du eine Mahlzeit, schnell und unkompliziert.</small></div>
-        <div><span>🍽️</span><b>Ausgewogen essen</b><small>Dazu klare Essensvorschläge, die Rezepte aus dem Rezeptbuch passen super.</small></div>
+        <div><span>📦</span><b>Dieselben Produkte</b><small>Aloe Vera Gel, Lite Ultra Shake, Fiber, Therm und Garcinia kennst du schon aus dem C9.</small></div>
+        <div><span>🍽️</span><b>Mehr essen</b><small>Wieder mehr richtige Mahlzeiten, dazu der Shake. Die Rezepte aus dem Rezeptbuch passen super.</small></div>
         <div><span>🏃‍♀️</span><b>Bewegung</b><small>Ein Trainingsplan mit Videos, passend zu deiner Stufe.</small></div>
-        <div><span>🧠</span><b>Mindset</b><small>Tägliche Impulse, damit neue Gewohnheiten bleiben.</small></div>
+        <div><span>🧠</span><b>Neue Gewohnheiten</b><small>Tägliche Impulse, damit das, was du im C9 gestartet hast, zur Routine wird.</small></div>
       </div>
       <h4 class="h4">Welche Stufe passt zu dir?</h4>
       <div class="levels">
@@ -1254,14 +1357,17 @@
         <div><b>Fortgeschritten</b><small>Du bewegst dich schon regelmäßig und willst mehr Struktur und Training.</small></div>
         <div><b>Profi</b><small>Du trainierst viel und willst gezielt Muskeln aufbauen und definieren.</small></div>
       </div>
-      <div class="inside" style="margin-top:14px"><b>Gut zu wissen</b><span>📦 Im F15-Paket sind die Produkte für 15 Tage, zum Beispiel Aloe Vera Gel und Lite Ultra Shake. Was genau drin ist, hängt von der Stufe ab.</span><span>🔁 Nach F15 kannst du ein weiteres F15 anhängen oder mit Vital5 deine Routine halten.</span><span>🤝 ${esc(contactName())} begleitet dich auch durch F15.</span></div>
+      <div class="inside" style="margin-top:14px"><b>Gut zu wissen</b><span>📦 Im F15 verwendest du dieselben Produkte wie im C9, nur für 15 Tage. Du musst dich also nicht neu umstellen.</span><span>🍽️ Der große Unterschied zum C9: Du isst wieder mehr und baust dein Essen Schritt für Schritt aus.</span><span>🔁 Nach F15 kannst du ein weiteres F15 anhängen oder mit Vital5 deine Routine halten.</span><span>🤝 ${esc(contactName())} begleitet dich auch durch F15.</span></div>
       ${waLink('x') ? `<a class="btn wa full" style="margin-top:14px" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte danach mit F15 weitermachen. Welche Stufe passt zu mir?`)}">💬 ${esc(partner.name)} nach F15 fragen</a>` : ''}
       <div class="item" style="margin-top:18px"><h3>🌿 Vital5</h3><p>Fünf Basisprodukte für jeden Tag, rund um das Aloe Vera Gel. Für alle, die nach dem C9 oder F15 ihre neue Routine einfach beibehalten wollen.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über Vital5 wissen!`)}">💬 ${esc(partner.name)} nach Vital5 fragen</a></div>` : ''}</div>
       <p class="mini">Welches Programm zu dir passt, besprichst du am besten mit ${esc(contactName())}. Persönliche Ergebnisse können unterschiedlich ausfallen.</p>`,
-    erfolge: () => `<p class="sub">Ein paar Teilnehmerinnen und Teilnehmer aus früheren Gruppen. Lass dich inspirieren! 💜</p>
-      <div class="gal">${SUCCESS.map((x, i) => `<button type="button" class="gi" data-gal="${i}"><img src="${esc(x.src)}" alt="Erfolg ${i + 1}" loading="lazy">${x.text ? `<span>${esc(x.text)}</span>` : ''}</button>`).join('')}</div>
-      <p class="mini" style="margin-top:12px;">Das sind persönliche Erfahrungen einzelner Personen. Jeder Körper ist anders, deine Ergebnisse können abweichen.</p>
-      ${soon('Erfahrungsberichte zum Lesen kommen bald dazu.')}`,
+    erfolge: () => { const tile = (x) => { const i = SUCCESS.indexOf(x); return `<button type="button" class="gi ${x.kind === 'text' ? 'gt' : ''}" data-gal="${i}"><img src="${esc(x.src)}" alt="${x.kind === 'text' ? 'Feedback' : 'Vorher und nachher'} ${i + 1}" loading="lazy">${x.text ? `<span>${esc(x.text)}</span>` : ''}</button>`; };
+      const bilder = SUCCESS.filter(x => x.kind === 'bild'), texte = SUCCESS.filter(x => x.kind === 'text');
+      return `<p class="sub">Ein paar Teilnehmerinnen und Teilnehmer aus früheren Gruppen. Tipp auf ein Bild, um es groß anzusehen.</p>
+      <div class="segs" id="eSeg"><button type="button" class="on" data-e="bild">Vorher & Nachher <small>${bilder.length}</small></button><button type="button" data-e="text">Text-Feedbacks <small>${texte.length}</small></button></div>
+      <section class="eblock" data-eb="bild"><h4 class="h4">Vorher & Nachher</h4><div class="gal">${bilder.map(tile).join('')}</div></section>
+      <section class="eblock" data-eb="text" hidden><h4 class="h4">Das schreiben Teilnehmerinnen</h4><div class="gal gal-t">${texte.map(tile).join('')}</div></section>
+      <p class="mini" style="margin-top:14px;">Das sind persönliche Erfahrungen einzelner Personen. Jeder Körper ist anders, deine Ergebnisse können abweichen.</p>`; },
     partner: () => `<p class="sub">Unsere Partner für Bewegung und Wohlbefinden. Wähl aus, was dich interessiert.</p>
       <div class="chips" id="pChips"><button type="button" class="chip on" data-c="">Alle</button>${PARTNER_CATS.map(c => `<button type="button" class="chip" data-c="${c.k}">${c.icon} ${esc(c.t)}</button>`).join('')}</div>
       <div class="list" id="pList">${partnerList('')}</div>`,
@@ -1271,26 +1377,38 @@
   function partnerList(cat){
     const cats = cat ? PARTNER_CATS.filter(c => c.k === cat) : PARTNER_CATS;
     const card = (p) => { const i = PARTNERS.indexOf(p); const c = PARTNER_CATS.find(x => x.k === p.cat) || {};
-      return `<div class="prod" role="button" tabindex="0" data-partner="${i}">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic ph"><i>${c.icon || '🤝'}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><span class="tg">${c.icon || ''} ${esc(c.t || '')}</span><h3>${esc(p.name)}</h3>${p.place ? `<p>📍 ${esc(p.place)}</p>` : ''}<span class="more">Mehr erfahren →</span></div></div>`; };
+      return `<div class="prod" role="button" tabindex="0" data-partner="${i}">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic pph pph-${esc(p.cat)}"><span class="mono">${esc(p.name.replace(/[^A-Za-zÄÖÜ]/g, '').slice(0, 1))}</span><b>${esc(p.name.split(' · ')[0])}</b><small>${esc(p.sub || c.t || '')}</small></div>`}<div class="txt"><span class="tg">${c.icon || ''} ${esc(c.t || '')}</span><h3>${esc(p.name)}</h3>${p.place ? `<p>📍 ${esc(p.place)}</p>` : ''}<span class="more">Mehr erfahren →</span></div></div>`; };
     const list = cats.flatMap(c => PARTNERS.filter(p => p.cat === c.k));
     const empties = cat && !list.length ? cats.map(c => `<div class="pempty"><i>${c.icon}</i><b>${esc(c.t)}</b><span class="mini">Hier kommen bald Partner dazu.</span></div>`).join('') : '';
     return (list.length ? `<div class="prods">${list.map(card).join('')}</div>` : '') + empties
-      + (cat ? '' : `<div class="pempty" style="margin-top:12px"><i>✨</i><b>Bald mehr</b><span class="mini">Weitere Partner für Yoga, Physio und mehr folgen.</span></div>`);
+      + (cat ? '' : `<div class="pempty" style="margin-top:12px"><i>✨</i><b>Bald mehr</b><span class="mini">Weitere Partner folgen.</span></div>`);
   }
   function openPartner(i){
     const p = PARTNERS[i]; if(!p) return; const c = PARTNER_CATS.find(x => x.k === p.cat) || {};
+    const tel = p.phone ? p.phone.replace(/[^\d+]/g, '') : '';
+    const btns = [];
+    if(p.wa) btns.push(`<a class="pb wa" target="_blank" rel="noopener" href="https://wa.me/${waNum(p.wa.phone)}?text=${encodeURIComponent(p.wa.text)}">${ico('chat')}<span>WhatsApp</span></a>`);
+    if(tel) btns.push(`<a class="pb" href="tel:${esc(tel)}">${ico('phone')}<span>Anrufen</span></a>`);
+    if(p.website) btns.push(`<a class="pb" target="_blank" rel="noopener" href="${esc(p.website)}">${ico('web')}<span>Webseite</span></a>`);
+    if(p.instagram) btns.push(`<a class="pb" target="_blank" rel="noopener" href="https://instagram.com/${esc(p.instagram)}">${ico('insta')}<span>Instagram</span></a>`);
+    if(p.email) btns.push(`<a class="pb" href="mailto:${esc(p.email)}">${ico('mail')}<span>E-Mail</span></a>`);
+    (p.addresses || []).forEach(x => btns.push(`<a class="pb" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(x.a)}">${ico('pin')}<span>Route ${esc(x.t)}</span></a>`));
+    if(p.flyer) btns.push(`<button type="button" class="pb" data-flyer="${esc(p.flyer)}">${ico('flyer')}<span>Flyer</span></button>`);
     const rows = [];
-    if(p.times) rows.push(`<li><i>🕒</i><span>${esc(p.times)}</span></li>`);
-    if(p.address) rows.push(`<li><i>📍</i><span><a href="https://maps.google.com/?q=${encodeURIComponent(p.address)}" target="_blank" rel="noopener">${esc(p.address)}</a></span></li>`);
-    if(p.phone) rows.push(`<li><i>📞</i><span><a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a></span></li>`);
-    if(p.website) rows.push(`<li><i>🌐</i><span><a href="${esc(p.website)}" target="_blank" rel="noopener">${esc(p.website.replace(/^https?:\/\//, ''))}</a></span></li>`);
-    if(p.instagram) rows.push(`<li><i>📸</i><span><a href="https://instagram.com/${esc(p.instagram)}" target="_blank" rel="noopener">@${esc(p.instagram)}</a></span></li>`);
-    $('sheetBody').innerHTML = `${p.flyer ? `<img src="${esc(p.flyer)}" alt="${esc(p.name)}" style="width:100%;display:block;">` : (p.img ? `<div class="img" style="background-image:url('${esc(p.img)}')"></div>` : '')}
-      <div class="bd"><span class="tag">${c.icon || ''} ${esc(c.t || 'Partner')}</span><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p>
-      ${rows.length ? `<h4>Kontakt & Infos</h4><ul>${rows.join('')}</ul>` : ''}
-      ${p.wa ? `<a class="btn wa full" target="_blank" rel="noopener" href="https://wa.me/${waNum(p.wa.phone)}?text=${encodeURIComponent(p.wa.text)}">💬 WhatsApp schreiben</a>` : ''}</div>`;
+    if(p.times) rows.push(`<li>${ico('clock')}<span>${esc(p.times)}</span></li>`);
+    (p.addresses || []).forEach(x => rows.push(`<li>${ico('pin')}<span>${esc(x.a)}</span></li>`));
+    if(p.phone) rows.push(`<li>${ico('phone')}<span>${esc(p.phone)}</span></li>`);
+    if(p.email) rows.push(`<li>${ico('mail')}<span>${esc(p.email)}</span></li>`);
+    const head = p.img ? `<div class="img" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>`
+      : `<div class="pph pph-${esc(p.cat)} big"><span class="mono">${esc(p.name.replace(/[^A-Za-zÄÖÜ]/g, '').slice(0, 1))}</span><b>${esc(p.name.split(' · ')[0])}</b><small>${esc(p.sub || c.t || '')}</small></div>`;
+    $('sheetBody').innerHTML = `${head}
+      <div class="bd"><span class="tag">${c.icon || ''} ${esc(c.t || 'Partner')}${p.place ? ` · ${esc(p.place)}` : ''}</span><h2>${esc(p.name)}</h2>${p.org ? `<p class="mini" style="margin-top:-4px">${esc(p.org)}</p>` : ''}<p>${esc(p.text)}</p>
+      <div class="pbtns">${btns.join('')}</div>
+      ${p.offer ? `<h4>Das Angebot</h4><ul class="offer">${p.offer.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+      ${rows.length ? `<h4>Kontakt & Infos</h4><ul class="pinfo">${rows.join('')}</ul>` : ''}</div>`;
     $('sheet').classList.add('open'); $('sheet').querySelector('.modal').scrollTop = 0;
   }
+  document.addEventListener('click', (e) => { const f = e.target.closest('[data-flyer]'); if(!f) return; const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<img src="${esc(f.dataset.flyer)}" alt=""><button type="button" aria-label="Schließen">×</button>`; d.addEventListener('click', () => d.remove()); document.body.appendChild(d); });
   document.addEventListener('click', (e) => { const c = e.target.closest('[data-partner]'); if(c) openPartner(+c.dataset.partner); });
   document.addEventListener('keydown', (e) => { const c = e.target.closest && e.target.closest('[data-partner]'); if(c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openPartner(+c.dataset.partner); } });
   document.addEventListener('click', (e) => {
@@ -1299,10 +1417,19 @@
     $('pList').innerHTML = partnerList(c.dataset.c);
   });
 
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('#eSeg button'); if(!b) return;
+    document.querySelectorAll('#eSeg button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.eblock').forEach(x => { x.hidden = x.dataset.eb !== b.dataset.e; });
+  });
+
   // Deckblatt der Experten-Videos: Variante zum Ausprobieren mit ?deckblatt=a|b|c
-  const COVER = (params.get('deckblatt') || 'b').toLowerCase();
+  const COVER = (params.get('deckblatt') || 'd').toLowerCase();
+  const LEAF = `<svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M60 158C60 110 60 60 60 6"/><path d="M60 40c-14-4-26-14-30-30 16 2 28 12 30 30zM60 40c14-4 26-14 30-30-16 2-28 12-30 30z"/><path d="M60 78c-18-4-34-18-38-38 20 4 36 18 38 38zM60 78c18-4 34-18 38-38-20 4-36 18-38 38z"/><path d="M60 118c-20-4-38-20-42-42 22 4 40 20 42 42zM60 118c20-4 38-20 42-42-22 4-40 20-42 42z"/></svg>`;
   function expertCover(x){
     const attrs = `type="button" data-mp4="${esc(x.src)}" aria-label="Video von ${esc(x.name)} abspielen"`;
+    if(COVER === 'd'){ const n = EXPERTS.indexOf(x);
+      return `<button ${attrs} class="cover cv-d cv-d${n % 4}"><span class="dl">${LEAF}</span><span class="top"><span class="no">${String(n + 1).padStart(2, '0')}</span><span class="ey">Experten-Talk</span></span><span class="mid"><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span>${x.topic ? `<span class="tp">${esc(x.topic)}</span>` : ''}</span><span class="bt"><span class="pl">${ico('play')}</span><span>Video ansehen</span></span></button>`; }
     if(COVER === 'b') return `<button ${attrs} class="cover cv-b"><span class="ey">✦ Experten-Video ✦</span><span class="ph" style="background-image:url('${esc(x.photo)}')"></span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
     if(COVER === 'c') return `<button ${attrs} class="cover cv-c"><span class="wm">${esc(x.name[0])}</span><span class="ey">✦ Experten-Video ✦</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
     return `<button ${attrs} class="cover cv-a" style="background-image:url('${esc(x.photo)}')"><span class="tg">Experten-Video</span><span class="nm">${esc(x.name)}</span><span class="rl">${esc(x.role)}</span><span class="go">Ansehen</span></button>`;
