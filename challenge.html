@@ -207,6 +207,14 @@
   .exp p{ font-size:13px; margin:0 2px 8px; }
   .exp .btn{ width:100%; padding:10px; font-size:14px; }
   .flyer{ width:100%; border-radius:12px; display:block; margin-bottom:10px; }
+  .gal{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  @media (min-width:640px){ .gal{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  .gi{ position:relative; padding:0; border:0; border-radius:14px; overflow:hidden; background:var(--line); cursor:zoom-in; aspect-ratio:4/5; }
+  .gi img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .gi span{ position:absolute; left:8px; bottom:8px; right:8px; font-size:12px; font-weight:700; color:#21170A; background:rgba(217,174,92,.95); border-radius:999px; padding:4px 10px; text-align:center; }
+  .lb{ position:fixed; inset:0; z-index:70; background:rgba(8,22,17,.92); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .lb img{ max-width:100%; max-height:calc(100vh - 32px); border-radius:12px; }
+  .lb button{ position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.15); color:#fff; font-size:22px; cursor:pointer; }
   .chips{ display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; scrollbar-width:none; }
   .chips::-webkit-scrollbar{ display:none; }
   .chip{ flex:0 0 auto; padding:10px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); font:600 14.5px var(--sans); color:var(--ink); cursor:pointer; white-space:nowrap; }
@@ -478,6 +486,25 @@
       wa:{ phone:'+436766357957', text:'Hallo Nico, ich mache gerade die C9 Neujahrs-Challenge und würde gern bei deinem Outdoor-Training mitmachen!' } },
   ];
 
+  // Erfolge: Bilder aus Boards (Seite "Vorher&Nachher"), Text = optionale Bildunterschrift
+  const SUCCESS = [
+    { src:'https://i.brd.so/ttI2Huh4iC42RQqagEZlCZ5utOCv.png', text:'30 Tage mit C9 + F15' },
+    { src:'https://i.brd.so/8WWRII0RfsaiLM5QiQTJ7KXA8Sym.png', text:'30 Tage mit C9 + F15' },
+    { src:'https://i.brd.so/nXJHF0RQtt2T4ekXCXvujSJsvveT.JPG', text:'18 Tage, 2x C9' },
+    { src:'https://i.brd.so/STlQP4XCkWgRnRVIBXLSoP0V2VMP.PNG', text:'40 Tage, 3x C9' },
+    { src:'https://i.brd.so/yTolxjnKYUYsgmOpCitOGe4dUPL1.PNG', text:'' },
+    { src:'https://i.brd.so/zcJWxQtCZL8xOc6DDH9SsX1ZfcTU.jpg', text:'' },
+    { src:'https://i.brd.so/1jdhzRcdcHkBQo402glElzkAf3NV.JPG', text:'' },
+    { src:'https://i.brd.so/Jq8MJ1AXMNWMmmyOuBIGQMzCsZ7A.JPG', text:'' },
+    { src:'https://i.brd.so/fBbExuLyQdFwjFFU1vrRh2wWKnLL.JPG', text:'' },
+    { src:'https://i.brd.so/vSmXLaip1xsZ33nUuCcSIodIBNT3.jpg', text:'' },
+    { src:'https://i.brd.so/6eyNAiC6pgdRcBoNMdLCbkjtQlTc.jpg', text:'' },
+    { src:'https://i.brd.so/wkih7P3El5wlAZyiMt1HBJeMQBPX.jpg', text:'' },
+    { src:'https://i.brd.so/nwfPJhjNROWBuoJip4tNByPCWseW.JPG', text:'' },
+    { src:'https://i.brd.so/5HX2DpyXXuol3Zr1x0tC6ySRyPcN.jpg', text:'' },
+    { src:'https://i.brd.so/dMDPDyDdTfBG4XG1wzGCJnecw592.jpg', text:'' },
+  ];
+
   // ================= AB HIER TECHNIK =================
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -610,7 +637,10 @@
       <div class="item"><h3>💚 F15</h3><p>Dein Plan nach dem C9: Ernährung, Bewegung und Mindset in überschaubaren Etappen. Du nutzt den Schwung aus deinen C9-Tagen und baust neue Gewohnheiten weiter auf. Es gibt F15 für Einsteigerinnen, Fortgeschrittene und Profis.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über F15 wissen!`)}">💬 ${esc(partner.name)} nach F15 fragen</a></div>` : ''}</div>
       <div class="item"><h3>🌿 Vital5</h3><p>Fünf Basisprodukte für jeden Tag, rund um das Aloe Vera Gel. Für alle, die nach dem C9 ihre neue Routine einfach beibehalten wollen.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über Vital5 wissen!`)}">💬 ${esc(partner.name)} nach Vital5 fragen</a></div>` : ''}</div>
       <p class="mini">Welches Programm zu dir passt, besprichst du am besten mit ${esc(contactName())}.</p></div>`,
-    erfolge: () => soon('Hier zeigen wir dir bald Vorher-Nachher-Bilder und Erfahrungen von Teilnehmerinnen aus früheren Gruppen.'),
+    erfolge: () => `<p class="sub">Ein paar Teilnehmerinnen und Teilnehmer aus früheren Gruppen. Lass dich inspirieren! 💜</p>
+      <div class="gal">${SUCCESS.map((x, i) => `<button type="button" class="gi" data-gal="${i}"><img src="${esc(x.src)}" alt="Erfolg ${i + 1}" loading="lazy">${x.text ? `<span>${esc(x.text)}</span>` : ''}</button>`).join('')}</div>
+      <p class="mini" style="margin-top:12px;">Das sind persönliche Erfahrungen einzelner Personen. Jeder Körper ist anders, deine Ergebnisse können abweichen.</p>
+      ${soon('Erfahrungsberichte zum Lesen kommen bald dazu.')}`,
     partner: () => `<p class="sub">Unsere Partner für Bewegung und Wohlbefinden. Wähl aus, was dich interessiert.</p>
       <div class="chips" id="pChips"><button type="button" class="chip on" data-c="">Alle</button>${PARTNER_CATS.map(c => `<button type="button" class="chip" data-c="${c.k}">${c.icon} ${esc(c.t)}</button>`).join('')}</div>
       <div class="list" id="pList">${partnerList('')}</div>`,
@@ -683,6 +713,12 @@
       }catch(err){ $('fbSend').disabled = false; $('fbMsg').textContent = 'Das hat leider nicht geklappt. Versuch es bitte gleich nochmal.'; }
     });
   }
+
+  // ---------- Erfolge: Bild groß ----------
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-gal]');
+    if(g){ const x = SUCCESS[+g.dataset.gal]; const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<img src="${esc(x.src)}" alt=""><button type="button" aria-label="Schließen">×</button>`; d.addEventListener('click', () => d.remove()); document.body.appendChild(d); }
+  });
 
   // ---------- Produkt-Infoblatt ----------
   function openSheet(i){
