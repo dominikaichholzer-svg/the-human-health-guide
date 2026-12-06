@@ -300,8 +300,6 @@
   <div id="home">
     <div id="todayBox"></div>
 
-    <h2 class="tiles-head">Alles für dich</h2>
-    <div class="tiles" id="tiles"></div>
   </div>
 
   <!-- Unterseiten -->
@@ -622,7 +620,6 @@
     document.querySelectorAll('#menuItems .menu-item').forEach(t => t.classList.toggle('active', t.dataset.k === k));
     const v = VIEWS.find(x => x.k === k); $('curLabel').textContent = v ? `${v.icon} ${v.t}` : '🏠 Heute';
   }
-  $('tiles').innerHTML = VIEWS.map(v => `<a class="tile" href="#${v.k}"><i>${v.icon}</i><span>${esc(v.t)}<small>${esc(v.s)}</small></span></a>`).join('');
 
   const soon = (what) => `<div class="soon"><b>Kommt bald ✨</b>${what}</div>`;
   const RENDER = {
