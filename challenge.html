@@ -218,6 +218,30 @@
   .lb{ position:fixed; inset:0; z-index:70; background:rgba(8,22,17,.92); display:flex; align-items:center; justify-content:center; padding:16px; }
   .lb img{ max-width:100%; max-height:calc(100vh - 32px); border-radius:12px; }
   .lb button{ position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.15); color:#fff; font-size:22px; cursor:pointer; }
+  .f15hero{ padding:20px 18px; border-radius:20px; color:var(--snow); background: radial-gradient(300px 200px at 95% -30%, rgba(217,174,92,.4), transparent 70%), linear-gradient(160deg, var(--night2), var(--night)); }
+  .f15hero .tg{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#21170A; background:var(--gold); border-radius:999px; padding:3px 9px; }
+  .f15hero h3{ font:700 24px/1.2 var(--serif); margin:10px 0 8px; } .f15hero h3 em{ color:var(--gold); } .f15hero p{ margin:0 0 14px; font-size:15px; color:rgba(247,242,231,.85); }
+  .road{ display:flex; align-items:center; gap:6px; margin:4px 0 14px; } .road div{ flex:1; text-align:center; border:1px solid rgba(217,174,92,.4); border-radius:12px; padding:8px 4px; }
+  .road div.on{ background:var(--gold); color:#21170A; border-color:var(--gold); } .road b{ display:block; font:700 17px var(--serif); } .road small{ font-size:11.5px; line-height:1.3; display:block; opacity:.85; } .road i{ font-style:normal; color:var(--gold); }
+  .h4{ font:700 19px var(--serif); margin:22px 0 10px; }
+  .steps{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .steps div, .levels div{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; display:grid; gap:4px; }
+  .steps span{ font-size:24px; } .steps b, .levels b{ font-size:15px; } .steps small, .levels small{ color:var(--muted); font-size:13px; line-height:1.4; }
+  .levels{ display:grid; gap:8px; } .levels div{ border-left:4px solid var(--gold); }
+  .morelink{ display:grid; grid-template-columns:44px 1fr 20px; align-items:center; gap:4px 12px; margin-top:16px; padding:14px 16px; border-radius:16px; background:linear-gradient(160deg, var(--night2), var(--night)); color:var(--snow); text-decoration:none; }
+  .morelink span{ grid-row:1 / span 2; width:44px; height:44px; border-radius:12px; background:rgba(217,174,92,.18); display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .morelink b{ font:700 17px var(--serif); } .morelink small{ color:rgba(247,242,231,.75); font-size:13px; } .morelink i{ grid-row:1 / span 2; grid-column:3; font-style:normal; color:var(--gold); font-size:20px; }
+  .bookhero{ display:grid; grid-template-columns:132px 1fr; gap:18px; align-items:center; padding:18px; border-radius:20px; color:var(--snow);
+    background: radial-gradient(260px 200px at 90% -20%, rgba(217,174,92,.35), transparent 70%), linear-gradient(160deg, var(--night2), var(--night)); }
+  .bookhero .cv{ width:100%; border-radius:8px; transform:rotate(-4deg); box-shadow:0 16px 30px rgba(0,0,0,.45); }
+  .bookhero .tg{ display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#21170A; background:var(--gold); border-radius:999px; padding:3px 9px; }
+  .bookhero h3{ font:700 21px/1.2 var(--serif); margin:8px 0 6px; } .bookhero p{ margin:0 0 10px; font-size:14px; color:rgba(247,242,231,.82); }
+  .bookhero .facts{ display:flex; flex-wrap:wrap; gap:6px; } .bookhero .facts span{ font-size:12px; border:1px solid rgba(217,174,92,.45); border-radius:999px; padding:3px 9px; }
+  .peek{ display:flex; gap:8px; overflow-x:auto; margin:12px 0; scrollbar-width:none; } .peek::-webkit-scrollbar{ display:none; }
+  .peek img{ height:130px; border-radius:10px; border:1px solid var(--line); flex:0 0 auto; }
+  .inside{ display:grid; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; font-size:15px; } .inside b{ font:700 17px var(--serif); margin-bottom:2px; }
+  .nut{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 4px; } .nut small{ width:100%; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .nut span{ font-size:13px; font-weight:600; background:var(--green-soft); color:var(--green); border-radius:999px; padding:4px 10px; }
+  .sheet ul.zut li{ padding:8px 12px; }
   .chips{ display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; scrollbar-width:none; }
   .chips::-webkit-scrollbar{ display:none; }
   .chip{ flex:0 0 auto; padding:10px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); font:600 14.5px var(--sans); color:var(--ink); cursor:pointer; white-space:nowrap; }
@@ -317,11 +341,13 @@
     <button class="close" type="button" data-close aria-label="Schließen">×</button>
     <span class="tag">Dein nächster Schritt</span>
     <h2 id="f15Title">Wie geht's nach dem <em>C9</em> weiter?</h2>
-    <p>Das C9 ist dein Start. Mit <b>F15</b> machst du einfach weiter, mit einem klaren Plan für Ernährung, Bewegung und Mindset.</p>
+    <p>Das C9 ist dein Start. Mit <b>F15</b> machst du 15 Tage einfach weiter, mit einem klaren Plan.</p>
+    <div class="road"><div><b>C9</b><small>9 Tage</small></div><i>→</i><div class="on"><b>F15</b><small>15 Tage</small></div><i>→</i><div><b>Vital5</b><small>Routine</small></div></div>
     <ul>
-      <li>💚 Du nutzt den Schwung aus deinen C9-Tagen</li>
-      <li>💚 Du baust neue Gewohnheiten Schritt für Schritt auf</li>
-      <li>💚 Passt zu deinem Ziel: Wohlfühlen halten, Muskeln aufbauen oder Gewicht reduzieren</li>
+      <li>🥤 Shake statt einer Mahlzeit, dazu klare Essensvorschläge</li>
+      <li>🏃‍♀️ Trainingsplan mit Videos für deine Stufe</li>
+      <li>🧠 Tägliche Mindset-Impulse</li>
+      <li>💚 3 Stufen: Einsteiger, Fortgeschritten, Profi</li>
     </ul>
     <div id="f15Cta"></div>
     <button class="later" type="button" data-close>Später</button>
@@ -458,8 +484,10 @@
     { id:'CM_yvPt4Czo', title:'Workout 3' },
   ];
   const PLANS = [
-    { title:'Ganzkörper-Plan', text:'8 Übungen für Ober- und Unterkörper, 2 bis 3 Einheiten pro Woche.', pdf:'/ganzkoerper-plan.pdf' },
-    { title:'Tai Chi Walking', text:'Ruhige Bewegung an der frischen Luft, ideal für die C9-Tage.', pdf:'/tai-chi-walking.pdf' },
+    { title:'Ganzkörper-Plan', tag:'Kraft · 2–3x pro Woche', img:'/img/challenge/plan-ganzkoerper.jpg', pdf:'/ganzkoerper-plan.pdf',
+      text:'8 Übungen für Ober- und Unterkörper mit Tempo, Sätzen und Pausen. Ideal fürs Studio, mit Aufwärm-Runde vorab.', pages:'1 Seite' },
+    { title:'Tai Chi Walking', tag:'Sanft · jeden Tag', img:'/img/challenge/plan-tai-chi.jpg', pdf:'/tai-chi-walking.pdf',
+      text:'Achtsames Gehen an der frischen Luft: langsam, bewusst und ohne Equipment. Perfekt für die C9-Tage.', pages:'2 Seiten' },
   ];
   const EXPERTS = [
     { name:'Rahel',   role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', photo:'/img/challenge/experten/rahel.jpg' },
@@ -536,6 +564,14 @@
     { src:'https://i.brd.so/nwfPJhjNROWBuoJip4tNByPCWseW.JPG', text:'' },
     { src:'https://i.brd.so/5HX2DpyXXuol3Zr1x0tC6ySRyPcN.jpg', text:'' },
     { src:'https://i.brd.so/dMDPDyDdTfBG4XG1wzGCJnecw592.jpg', text:'' },
+  ];
+
+  const RECIPE_CATS = [
+    { k:'haupt',  icon:'🍔', t:'Hauptgerichte' },
+    { k:'leicht', icon:'🥦', t:'Fisch & Veggie' },
+    { k:'bowls',  icon:'🥗', t:'Bowls' },
+    { k:'snacks', icon:'🍰', t:'Snacks' },
+    { k:'dips',   icon:'🥣', t:'Dips' },
   ];
 
   // ================= AB HIER TECHNIK =================
@@ -652,23 +688,48 @@
 
   const soon = (what) => `<div class="soon"><b>Kommt bald ✨</b>${what}</div>`;
   const RENDER = {
-    rezepte: () => `<div class="list">
-      <div class="item"><h3>🥗 Rezepte für jeden Tag</h3><p>Viele einfache Rezepte zum Nachkochen, nach Kategorien sortiert.</p><div class="btns"><a class="btn green" href="http://www.tuedirwasgutes.com/de-de/ernaehrung/rezepte.html" target="_blank" rel="noopener">Zur Rezepte-Seite</a></div></div>
-      ${soon('Die Einkaufsliste zum Mitnehmen kommt hier bald dazu.')}
-      <div class="item"><h3>📖 20 Fitnessrezepte</h3><p>Das ganze Rezeptbuch mit Burger-Wrap, Bowls und Snacks findest du unter Rezeptbuch.</p><div class="btns"><a class="btn line" href="#buch">Zum Rezeptbuch</a></div></div></div>`,
-    buch: () => `<div class="item book"><img src="/img/challenge/rezeptbuch-cover.jpg" alt="Rezeptbuch: Die 20 leckersten Fitnessrezepte" loading="lazy">
-      <div><h3>Die 20 leckersten Fitnessrezepte</h3><p>Von Personal Trainer Dominik: Hauptgerichte, Vegetarisches, Dips, Snacks und Bowls, mit Nährwerten zu jedem Rezept.</p>
-      <div class="btns"><a class="btn green" href="/img/challenge/rezeptbuch-20-fitnessrezepte.pdf" target="_blank" rel="noopener">Ansehen</a><a class="btn line" href="/img/challenge/rezeptbuch-20-fitnessrezepte.pdf" download="Rezeptbuch-20-Fitnessrezepte.pdf">Herunterladen</a></div></div></div>
-      <p class="mini" style="margin-top:10px;">Tipp für die C9-Tage: Beilagen wie Nudeln, Reis oder Brot lässt du bis Tag 9 weg.</p>`,
+    rezepte: () => `<p class="sub">20 einfache Fitnessrezepte aus dem Rezeptbuch. Tipp für die C9-Tage: Ab Tag 3 passen vor allem die eiweißreichen Gerichte mit viel Gemüse, Beilagen lässt du bis Tag 9 weg.</p>
+      <div class="chips" id="rChips"><button type="button" class="chip on" data-rc="">Alle</button>${RECIPE_CATS.map(c => `<button type="button" class="chip" data-rc="${c.k}">${c.icon} ${esc(c.t)}</button>`).join('')}</div>
+      <div id="rList"><p class="mini">Rezepte werden geladen …</p></div>
+      <a class="morelink" href="http://www.tuedirwasgutes.com/de-de/ernaehrung/rezepte.html" target="_blank" rel="noopener"><span>🥗</span><b>Mehr Rezepte</b><small>Viele weitere Ideen auf tuedirwasgutes.com</small><i>→</i></a>`,
+    buch: () => `<div class="bookhero">
+        <img class="cv" src="/img/challenge/rezeptbuch-cover.jpg" alt="Rezeptbuch: Die 20 leckersten Fitnessrezepte">
+        <div class="bi"><span class="tg">E-Book · PDF</span><h3>Die 20 leckersten Fitnessrezepte</h3><p>Von Personal Trainer Dominik: einfache Gerichte ohne viel Aufwand, mit Nährwerten zu jedem Rezept.</p>
+          <div class="facts"><span>🍽️ 20 Rezepte</span><span>📊 mit Nährwerten</span><span>📄 3,5 MB</span></div></div>
+      </div>
+      <div class="peek">${['rb-p1','rb-p2','rb-p3'].map(x => `<img src="/img/challenge/${x}.jpg" alt="Seite aus dem Rezeptbuch" loading="lazy">`).join('')}</div>
+      <div class="inside"><b>Das steckt drin</b><span>🍔 Schmackhaftes für den großen Hunger</span><span>🥦 Vegetarisch & Fisch</span><span>🥣 Dips und Aufstriche</span><span>🍰 Snacks für Naschkatzen</span><span>🥗 Super Bowls</span><span>⭐ Bonus: Food-Prep richtig tracken</span></div>
+      <div class="btns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;"><a class="btn green" href="/img/challenge/rezeptbuch-20-fitnessrezepte.pdf" target="_blank" rel="noopener">📖 Ansehen</a><a class="btn" href="/img/challenge/rezeptbuch-20-fitnessrezepte.pdf" download="Rezeptbuch-20-Fitnessrezepte.pdf">⬇️ Herunterladen</a></div>
+      <a class="morelink" href="#rezepte"><span>🥗</span><b>Alle Rezepte als Karten</b><small>Mit Foto, Zutaten und Zubereitung</small><i>→</i></a>`,
     workouts: () => `<div class="list">${WORKOUTS.map(w => `<div class="item"><h3>${esc(w.title)}</h3>${videoBox('yt', w.id, 'Workout starten')}</div>`).join('')}</div>`,
-    plaene: () => `<div class="list">${PLANS.map(p => `<div class="item"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="btns"><a class="btn green" href="${esc(p.pdf)}" target="_blank" rel="noopener">Ansehen</a><a class="btn line" href="${esc(p.pdf)}" download>Herunterladen</a></div></div>`).join('')}</div>`,
+    plaene: () => `<p class="sub">Deine Pläne zum Ansehen, Ausdrucken oder Speichern am Handy.</p><div class="prods">${PLANS.map((p, i) => `<div class="prod" role="button" tabindex="0" data-plan="${i}"><div class="pic" style="background-image:url('${esc(p.img)}');background-position:top center"></div><div class="txt"><span class="tg">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><span class="more">Öffnen →</span></div></div>`).join('')}</div>
+      ${soon('Weitere Trainingspläne folgen.')}`,
     experten: () => `<p class="sub">Die Videos aus dem Webinar, jederzeit zum Nachschauen und Herunterladen.</p><div class="exp">${EXPERTS.map(x => `<div class="item"><div class="vframe">${expertCover(x)}</div><a class="btn line" style="margin-top:10px" href="${esc(x.src.split('?')[0])}" download="Video-${esc(x.name)}.mp4">Herunterladen</a></div>`).join('')}</div>`,
     produkte: () => `<div class="boxhero"><img src="/produkt-c9-box.png" alt="C9-Box" loading="lazy"><div><b>Deine C9-Box</b><span>Das ist drin. Wann du was nimmst, steht in deinem Booklet.</span></div></div>
       <div class="prods">${PRODUCTS.map((p, i) => `<div class="prod" role="button" tabindex="0" data-prod="${i}">${p.img ? `<div class="pic" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>` : `<div class="pic ph"><i>${p.icon}</i><b>${esc(p.name)}</b></div>`}<div class="txt"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><span class="more">Infoblatt öffnen →</span></div></div>`).join('')}</div>`,
-    weiter: () => `<div class="list">
-      <div class="item"><h3>💚 F15</h3><p>Dein Plan nach dem C9: Ernährung, Bewegung und Mindset in überschaubaren Etappen. Du nutzt den Schwung aus deinen C9-Tagen und baust neue Gewohnheiten weiter auf. Es gibt F15 für Einsteigerinnen, Fortgeschrittene und Profis.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über F15 wissen!`)}">💬 ${esc(partner.name)} nach F15 fragen</a></div>` : ''}</div>
-      <div class="item"><h3>🌿 Vital5</h3><p>Fünf Basisprodukte für jeden Tag, rund um das Aloe Vera Gel. Für alle, die nach dem C9 ihre neue Routine einfach beibehalten wollen.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über Vital5 wissen!`)}">💬 ${esc(partner.name)} nach Vital5 fragen</a></div>` : ''}</div>
-      <p class="mini">Welches Programm zu dir passt, besprichst du am besten mit ${esc(contactName())}.</p></div>`,
+    weiter: () => `<div class="f15hero">
+        <span class="tg">Nach dem C9</span>
+        <h3>Dein nächster Schritt: <em>F15</em></h3>
+        <p>Das C9 ist dein Start. F15 heißt „Forever Fit 15“: <b>15 Tage</b> mit einem klaren Plan für Ernährung, Bewegung und Mindset. So nutzt du den Schwung aus deinen C9-Tagen und machst einfach weiter.</p>
+        <div class="road"><div><b>C9</b><small>9 Tage<br>Neustart</small></div><i>→</i><div class="on"><b>F15</b><small>15 Tage<br>dranbleiben</small></div><i>→</i><div><b>Vital5</b><small>jeden Tag<br>Routine</small></div></div>
+      </div>
+      <h4 class="h4">So sieht ein F15-Tag aus</h4>
+      <div class="steps">
+        <div><span>🥤</span><b>Shake statt einer Mahlzeit</b><small>Mit dem Lite Ultra Shake ersetzt du eine Mahlzeit, schnell und unkompliziert.</small></div>
+        <div><span>🍽️</span><b>Ausgewogen essen</b><small>Dazu klare Essensvorschläge, die Rezepte aus dem Rezeptbuch passen super.</small></div>
+        <div><span>🏃‍♀️</span><b>Bewegung</b><small>Ein Trainingsplan mit Videos, passend zu deiner Stufe.</small></div>
+        <div><span>🧠</span><b>Mindset</b><small>Tägliche Impulse, damit neue Gewohnheiten bleiben.</small></div>
+      </div>
+      <h4 class="h4">Welche Stufe passt zu dir?</h4>
+      <div class="levels">
+        <div><b>Einsteiger</b><small>Du willst nach dem C9 sanft weitermachen und dein Wohlfühlgewicht halten oder weiter reduzieren.</small></div>
+        <div><b>Fortgeschritten</b><small>Du bewegst dich schon regelmäßig und willst mehr Struktur und Training.</small></div>
+        <div><b>Profi</b><small>Du trainierst viel und willst gezielt Muskeln aufbauen und definieren.</small></div>
+      </div>
+      <div class="inside" style="margin-top:14px"><b>Gut zu wissen</b><span>📦 Im F15-Paket sind die Produkte für 15 Tage, zum Beispiel Aloe Vera Gel und Lite Ultra Shake. Was genau drin ist, hängt von der Stufe ab.</span><span>🔁 Nach F15 kannst du ein weiteres F15 anhängen oder mit Vital5 deine Routine halten.</span><span>🤝 ${esc(contactName())} begleitet dich auch durch F15.</span></div>
+      ${waLink('x') ? `<a class="btn wa full" style="margin-top:14px" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte danach mit F15 weitermachen. Welche Stufe passt zu mir?`)}">💬 ${esc(partner.name)} nach F15 fragen</a>` : ''}
+      <div class="item" style="margin-top:18px"><h3>🌿 Vital5</h3><p>Fünf Basisprodukte für jeden Tag, rund um das Aloe Vera Gel. Für alle, die nach dem C9 oder F15 ihre neue Routine einfach beibehalten wollen.</p>${waLink('x') ? `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich mache gerade das C9 und möchte mehr über Vital5 wissen!`)}">💬 ${esc(partner.name)} nach Vital5 fragen</a></div>` : ''}</div>
+      <p class="mini">Welches Programm zu dir passt, besprichst du am besten mit ${esc(contactName())}. Persönliche Ergebnisse können unterschiedlich ausfallen.</p>`,
     erfolge: () => `<p class="sub">Ein paar Teilnehmerinnen und Teilnehmer aus früheren Gruppen. Lass dich inspirieren! 💜</p>
       <div class="gal">${SUCCESS.map((x, i) => `<button type="button" class="gi" data-gal="${i}"><img src="${esc(x.src)}" alt="Erfolg ${i + 1}" loading="lazy">${x.text ? `<span>${esc(x.text)}</span>` : ''}</button>`).join('')}</div>
       <p class="mini" style="margin-top:12px;">Das sind persönliche Erfahrungen einzelner Personen. Jeder Körper ist anders, deine Ergebnisse können abweichen.</p>
@@ -727,6 +788,7 @@
     if(!v){ $('view').hidden = true; $('home').hidden = false; return; }
     $('view').innerHTML = `<h2>${v.icon} ${esc(v.t)}</h2>${RENDER[k]()}`;
     if(k === 'feedback') bindFeedback();
+    if(k === 'rezepte') loadRecipes();
     $('home').hidden = true; $('view').hidden = false;
     window.scrollTo({ top: document.querySelector('.topbar').offsetTop, behavior:'smooth' });
   }
@@ -764,6 +826,43 @@
       }catch(err){ $('fbSend').disabled = false; $('fbMsg').textContent = 'Das hat leider nicht geklappt. Versuch es bitte gleich nochmal.'; }
     });
   }
+
+  // ---------- Rezepte ----------
+  let RECIPES = null;
+  function recipeList(cat){
+    const list = RECIPES.filter(r => !cat || r.c === cat);
+    return `<div class="prods">${list.map(r => { const i = RECIPES.indexOf(r); const c = RECIPE_CATS.find(x => x.k === r.c) || {}; return `<div class="prod" role="button" tabindex="0" data-recipe="${i}"><div class="pic" style="background-image:url('${esc(r.img)}')"></div><div class="txt"><span class="tg">${c.icon || ''} ${esc(c.t || '')}</span><h3>${esc(r.t)}</h3><p>${esc(r.n[0] || '')} · ${esc(r.n[1] || '')}</p><span class="more">Zum Rezept →</span></div></div>`; }).join('')}</div>`;
+  }
+  function loadRecipes(){
+    const show = () => { if($('rList')) $('rList').innerHTML = recipeList((document.querySelector('#rChips .chip.on') || {}).dataset?.rc || ''); };
+    if(RECIPES) return show();
+    fetch('/img/challenge/rezepte/rezepte.json?v=1').then(r => r.json()).then(d => { RECIPES = d; show(); }).catch(() => { if($('rList')) $('rList').innerHTML = '<p class="mini">Die Rezepte konnten nicht geladen werden. Bitte später nochmal probieren.</p>'; });
+  }
+  function openRecipe(i){
+    const r = RECIPES[i]; if(!r) return; const c = RECIPE_CATS.find(x => x.k === r.c) || {};
+    $('sheetBody').innerHTML = `<div class="img" style="background-image:url('${esc(r.img)}')"></div><div class="bd"><span class="tag">${c.icon || ''} ${esc(c.t || '')}</span><h2>${esc(r.t)}</h2>
+      <div class="nut"><small>${esc(r.nh)}</small>${r.n.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      <h4>Zutaten</h4><ul class="zut">${r.z.map(z => `<li><i>•</i><span>${esc(z)}</span></li>`).join('')}</ul>
+      <h4>Zubereitung</h4>${r.s.map(x => `${x.h ? `<p><b>${esc(x.h)}</b></p>` : ''}<p style="color:var(--ink) !important">${esc(x.t)}</p>`).join('')}
+      <p class="src">Aus dem Rezeptbuch „Die 20 leckersten Fitnessrezepte“ von Dominik.</p></div>`;
+    $('sheet').classList.add('open'); $('sheet').querySelector('.modal').scrollTop = 0;
+  }
+  function openPlan(i){
+    const p = PLANS[i]; if(!p) return;
+    $('sheetBody').innerHTML = `<div class="img" style="background-image:url('${esc(p.img)}');background-position:top center;aspect-ratio:4/3"></div><div class="bd"><span class="tag">${esc(p.tag)}</span><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><p class="mini">PDF · ${esc(p.pages)}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"><a class="btn green" href="${esc(p.pdf)}" target="_blank" rel="noopener" style="color:#fff">📄 Ansehen</a><a class="btn" href="${esc(p.pdf)}" download style="color:#21170A">⬇️ Herunterladen</a></div></div>`;
+    $('sheet').classList.add('open'); $('sheet').querySelector('.modal').scrollTop = 0;
+  }
+  document.addEventListener('click', (e) => {
+    const ch = e.target.closest('#rChips .chip');
+    if(ch){ document.querySelectorAll('#rChips .chip').forEach(x => x.classList.toggle('on', x === ch)); if(RECIPES) $('rList').innerHTML = recipeList(ch.dataset.rc); return; }
+    const r = e.target.closest('[data-recipe]'); if(r){ openRecipe(+r.dataset.recipe); return; }
+    const pl = e.target.closest('[data-plan]'); if(pl){ openPlan(+pl.dataset.plan); return; }
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target.closest && e.target.closest('[data-recipe], [data-plan]'); if(!t || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); if(t.dataset.recipe) openRecipe(+t.dataset.recipe); else openPlan(+t.dataset.plan);
+  });
 
   // ---------- Erfolge: Bild groß ----------
   document.addEventListener('click', (e) => {
