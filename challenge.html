@@ -491,6 +491,20 @@
   .pv{ background:var(--forest); }
   .bar{ background:rgba(233,240,244,.92); border-top:0; }
 
+  /* Rezepte von der Webseite */
+  .wlist{ display:grid; gap:8px; }
+  .wrec{ display:grid; grid-template-columns:44px 1fr 18px; gap:12px; align-items:center; padding:10px 14px 10px 10px; border-radius:18px; background:var(--card); box-shadow:var(--shadow); color:var(--ink); text-decoration:none; }
+  .wrec .wi{ width:44px; height:44px; border-radius:50%; background:var(--stripes); }
+  .wrec .wi[data-c=shakes]{ background:var(--sage-soft); } .wrec .wi[data-c=fisch]{ background:var(--forest); }
+  .wrec b{ display:block; font-size:15px; font-weight:600; line-height:1.3; } .wrec small{ color:var(--muted); font-size:12.5px; }
+  .wrec i{ font-style:normal; color:var(--forest); }
+  @media (min-width:640px){ .wlist{ grid-template-columns:1fr 1fr; } }
+  /* Wie geht's weiter auf der Übersicht */
+  .nextcard{ display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:center; padding:20px; border-radius:var(--r); text-decoration:none; color:#fff; background:radial-gradient(300px 200px at 100% 0%, rgba(169,200,220,.35), transparent 70%), linear-gradient(160deg, var(--forest2), var(--forest)); box-shadow:var(--shadow); }
+  .nextcard .eyebrow{ color:#CFE0EC; margin:0; }
+  .nextcard b{ font-size:21px; font-weight:700; letter-spacing:-.02em; }
+  .nextcard small{ grid-column:1; color:rgba(255,255,255,.82); font-size:14.5px; line-height:1.45; }
+  .nextcard .arr{ grid-row:1 / span 3; grid-column:2; width:44px; height:44px; border-radius:50%; background:#fff; color:var(--forest); display:flex; align-items:center; justify-content:center; }
   /* Halbkreis-Fortschritt */
   .gauge{ position:relative; margin:4px auto 0; max-width:340px; }
   .gauge svg{ width:100%; height:auto; display:block; overflow:visible; }
@@ -537,6 +551,7 @@
   <div id="home">
     <section class="card prog" id="progress" aria-live="polite"></section>
     <section id="todayBox"></section>
+    <section><a class="nextcard" href="#weiter"><span class="eyebrow">Nach dem C9</span><b>Wie geht’s weiter?</b><small>F15 und Vital5: so bleibst du nach deinen 9 Tagen dran.</small><span class="arr" id="nextArr"></span></a></section>
     <section id="contact"></section>
     <section>
       <div class="shead"><h2>Deine 9 Tage</h2><p class="mini" id="daysHint"></p></div>
@@ -797,6 +812,46 @@
     { src:'https://i.brd.so/dMDPDyDdTfBG4XG1wzGCJnecw592.jpg', text:'' },
   ];
 
+  // Rezepte von tuedirwasgutes.com (nur Titel + Link, Rezept öffnet auf der Webseite)
+  const WEB_RECIPES_BASE = 'https://www.tuedirwasgutes.com/rezept-';
+  const WEB_RECIPES = [
+    { c:'shakes', t:'Blaubeer-Shake', s:'blaubeer-shake' },
+    { c:'shakes', t:'Erbsen-Protein-Shake', s:'erbsen-protein-shake' },
+    { c:'shakes', t:'Erdbeer-Shake', s:'erdbeer-shake' },
+    { c:'shakes', t:'Schoko-Himbeer-Shake', s:'schokolade-himbeer-shake' },
+    { c:'shakes', t:'Pfirsich-Shake', s:'pfirsich-shake' },
+    { c:'shakes', t:'Lean-Power-Shake', s:'lean-power-shake' },
+    { c:'veggie', t:'Kichererbsen-Salat', s:'kichererbsen-salat' },
+    { c:'veggie', t:'Großer grüner Salat', s:'großer-grüner-salat' },
+    { c:'veggie', t:'Chia-Pudding', s:'chia-pudding' },
+    { c:'veggie', t:'Hummus', s:'hummus' },
+    { c:'veggie', t:'Ofengemüse mit Wildreis', s:'ofengemüse-mit-wildreis' },
+    { c:'veggie', t:'Hirse-Salat', s:'hirse-salat' },
+    { c:'veggie', t:'Linsensalat mit Gemüse', s:'linsensalat-mit-gemüse' },
+    { c:'veggie', t:'Gemüsepfanne mit Tofu', s:'gemüsepfanne-mit-tofu' },
+    { c:'veggie', t:'Zoodles mit Gemüse', s:'zoodles-mit-gemüse' },
+    { c:'veggie', t:'Blumenkohlreis', s:'blumenkohlreis' },
+    { c:'veggie', t:'Gemüsebrühe', s:'gemüsebrühe' },
+    { c:'veggie', t:'Chinakohl mit Paprika und Tofu', s:'chinakohl-mit-paprika-und-tofu' },
+    { c:'veggie', t:'Kürbissuppe mit Shiitake', s:'kürbissuppe-mit-shiitake' },
+    { c:'veggie', t:'Minestrone', s:'minestrone' },
+    { c:'veggie', t:'Spinat-Omelett mit Gemüse', s:'spinat-omelett-mit-gemüse' },
+    { c:'veggie', t:'Gemüse-Frittata', s:'gemüse-frittata' },
+    { c:'veggie', t:'Quinoa-Gemüse-Bowl', s:'quinoa-gemüse-bowl' },
+    { c:'veggie', t:'Hirse-Gemüse-Pfanne', s:'hirse-gemüse-pfanne' },
+    { c:'veggie', t:'Chili sin Carne', s:'chilli-sin-carne' },
+    { c:'veggie', t:'Kokos-Suppe', s:'kokos-suppe' },
+    { c:'fisch', t:'Curry-Hühnchen', s:'curry-hühnchen' },
+    { c:'fisch', t:'Gegrillte Fischspieße', s:'gegrillte-fischspiesse' },
+    { c:'fisch', t:'Putenstreifen mit Gemüse', s:'putenstreifen-mit-gemüse' },
+    { c:'fisch', t:'Hähnchenbrust mit Zitronensauce', s:'hähnchenbrust-mit-zitronensauce' },
+    { c:'fisch', t:'Lachsfilet auf Spargelgemüse', s:'lachsfilet-auf-spargelgemüse' },
+    { c:'fisch', t:'Wildlachs mit Süßkartoffeln', s:'wildlachs-mit-süßkartoffeln' },
+    { c:'fisch', t:'Lamm-Gemüse-Curry', s:'lamm-gemüse-curry' },
+    { c:'fisch', t:'Japanische Yams-Suppe', s:'japanische-yams-suppe' },
+    { c:'fisch', t:'Linsensalat mit Lachs', s:'linsensalat-mit-lachs' },
+  ];
+  const WEB_CATS = [ { k:'shakes', t:'Shakes' }, { k:'veggie', t:'Vegetarisch' }, { k:'fisch', t:'Fisch & Fleisch' } ];
   const RECIPE_CATS = [
     { k:'haupt',  icon:'🍔', t:'Hauptgerichte' },
     { k:'leicht', icon:'🥦', t:'Fisch & Veggie' },
@@ -952,7 +1007,7 @@
       <span class="eyebrow">Deine Ansprechpartnerin</span><h3>${esc(partner.name)}</h3>
       <p>${esc(CONFIG.coachIntro)}</p>${wa ? `<a class="btn" target="_blank" rel="noopener" href="${wa}">Auf WhatsApp schreiben</a>` : ''}</div>`;
   }
-  function renderHome(animate){ renderHero(); renderProgress(animate); renderTodayCard(); renderContact(); renderDays(); }
+  function renderHome(animate){ if($('nextArr') && !$('nextArr').innerHTML) $('nextArr').innerHTML = ico('weiter'); renderHero(); renderProgress(animate); renderTodayCard(); renderContact(); renderDays(); }
 
   // ---------- Videos ----------
   function vimeoEmbed(url){
@@ -1009,17 +1064,18 @@
 
   // ---------- Reiter ----------
   const VIEWS = [
-    { k:'rezepte',  icon:'🥗', t:'Rezepte',          s:'Einfach und lecker' },
-    { k:'buch',     icon:'📖', t:'Rezeptbuch',       s:'Zum Ansehen und Laden' },
-    { k:'workouts', icon:'🏃‍♀️', t:'Workout-Videos',   s:'Mitmachen zu Hause' },
-    { k:'plaene',   icon:'📋', t:'Trainingspläne',   s:'Zum Herunterladen' },
-    { k:'experten', icon:'🎓', t:'Experten-Videos',  s:'Die 4 Experten' },
-    { k:'produkte', icon:'🌿', t:'Produkte',         s:'Was in deiner Box ist' },
-    { k:'weiter',   icon:'➡️', t:'Wie geht’s weiter?', s:'F15 und Vital5' },
-    { k:'erfolge',  icon:'⭐', t:'Erfolge',          s:'Vorher und nachher' },
-    { k:'partner',  icon:'🤝', t:'Partner',          s:'Training, Yoga, Physio' },
-    { k:'feedback', icon:'💬', t:'Feedback',         s:'4 kurze Fragen' },
+    { k:'experten', icon:'', t:'Experten-Talk',      s:'Die 4 Experten' },
+    { k:'produkte', icon:'', t:'Produkte',           s:'Was in deiner Box ist' },
+    { k:'weiter',   icon:'', t:'Wie geht’s weiter?', s:'F15 und Vital5' },
+    { k:'rezepte',  icon:'', t:'Rezepte & Buch',     s:'Rezepte und Rezeptbuch' },
+    { k:'erfolge',  icon:'', t:'Erfolge',            s:'Vorher und nachher' },
+    { k:'partner',  icon:'', t:'Partner',            s:'Training, Yoga, Physio' },
+    { k:'workouts', icon:'', t:'Workout-Videos',     s:'Mitmachen zu Hause' },
+    { k:'plaene',   icon:'', t:'Trainingspläne',     s:'Zum Herunterladen' },
+    { k:'feedback', icon:'', t:'Feedback',           s:'4 kurze Fragen' },
   ];
+  // Alte Links auf #buch landen bei "Rezepte & Buch"
+  if(location.hash === '#buch') history.replaceState('', '', location.pathname + location.search + '#rezepte');
   $('menuBrand').textContent = CONFIG.challenge;
   $('menuItems').innerHTML = `<a class="menu-item" href="#" data-k="">${ico('home')}Übersicht</a>` + VIEWS.map(v => `<a class="menu-item" href="#${v.k}" data-k="${v.k}">${ico(v.k)}${esc(v.t)}</a>`).join('');
   const openMenu = (on) => { $('menuDrawer').classList.toggle('open', on); $('menuOverlay').classList.toggle('open', on); $('menuDrawer').setAttribute('aria-hidden', on ? 'false' : 'true'); $('menuBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); };
@@ -1035,10 +1091,12 @@
 
   const soon = (what) => `<div class="soon"><b>Kommt bald</b>${what}</div>`;
   const RENDER = {
-    rezepte: () => `<p class="sub">20 einfache Fitnessrezepte aus dem Rezeptbuch. Tipp für die C9-Tage: Ab Tag 3 passen vor allem die eiweißreichen Gerichte mit viel Gemüse, Beilagen lässt du bis Tag 9 weg.</p>
-      <div class="chips" id="rChips"><button type="button" class="chip on" data-rc="">Alle</button>${RECIPE_CATS.map(c => `<button type="button" class="chip" data-rc="${c.k}">${c.icon} ${esc(c.t)}</button>`).join('')}</div>
-      <div id="rList"><p class="mini">Rezepte werden geladen …</p></div>
-      <a class="morelink" href="http://www.tuedirwasgutes.com/de-de/ernaehrung/rezepte.html" target="_blank" rel="noopener"><span>🥗</span><b>Mehr Rezepte</b><small>Viele weitere Ideen auf tuedirwasgutes.com</small><i>→</i></a>`,
+    rezepte: () => `<p class="sub">Leichte Rezepte zum Nachkochen. Tipp für die C9-Tage: Ab Tag 3 passen vor allem Gerichte mit viel Gemüse und Eiweiß, Beilagen lässt du bis Tag 9 weg.</p>
+      <div class="chips" id="wChips"><button type="button" class="chip on" data-wc="">Alle</button>${WEB_CATS.map(c => `<button type="button" class="chip" data-wc="${c.k}">${esc(c.t)}</button>`).join('')}</div>
+      <div id="wList">${webList('')}</div>
+      <p class="mini" style="margin-top:10px">Die Rezepte öffnen sich auf tuedirwasgutes.com.</p>
+      <h3 class="h4" id="buch">Dein Rezeptbuch zum Herunterladen</h3>
+      ${RENDER.buch().replace(/<a class="morelink" href="#rezepte">[\s\S]*?<\/a>/, '')}`,
     buch: () => `<div class="bookhero">
         <img class="cv" src="/img/challenge/rezeptbuch-cover.jpg" alt="Rezeptbuch: Die 20 leckersten Fitnessrezepte">
         <div class="bi"><span class="tg">E-Book · PDF</span><h3>Die 20 leckersten Fitnessrezepte</h3><p>Von Personal Trainer Dominik: einfache Gerichte ohne viel Aufwand, mit Nährwerten zu jedem Rezept.</p>
@@ -1141,7 +1199,6 @@
     else if(k === 'willkommen') $('view').innerHTML = renderWelcome();
     else { $('view').innerHTML = `<a class="back" href="#">← Übersicht</a><div class="vhead"><span class="vico">${ico(k)}</span><div><small>${esc(v.s)}</small><h2>${esc(v.t)}</h2></div></div>${RENDER[k]()}`; }
     if(k === 'feedback') bindFeedback();
-    if(k === 'rezepte') loadRecipes();
     $('home').hidden = true; $('view').hidden = false;
     window.scrollTo({ top:0 });
   }
@@ -1179,6 +1236,16 @@
       }catch(err){ $('fbSend').disabled = false; $('fbMsg').textContent = 'Das hat leider nicht geklappt. Versuch es bitte gleich nochmal.'; }
     });
   }
+
+  // ---------- Rezepte von der Webseite ----------
+  function webList(cat){
+    return `<div class="wlist">${WEB_RECIPES.filter(r => !cat || r.c === cat).map(r => { const c = WEB_CATS.find(x => x.k === r.c) || {}; return `<a class="wrec" href="${esc(WEB_RECIPES_BASE + encodeURI(r.s))}" target="_blank" rel="noopener"><span class="wi" data-c="${r.c}"></span><span><b>${esc(r.t)}</b><small>${esc(c.t)}</small></span><i>↗</i></a>`; }).join('')}</div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const ch = e.target.closest('#wChips .chip'); if(!ch) return;
+    document.querySelectorAll('#wChips .chip').forEach(x => x.classList.toggle('on', x === ch));
+    $('wList').innerHTML = webList(ch.dataset.wc);
+  });
 
   // ---------- Rezepte ----------
   let RECIPES = null;
