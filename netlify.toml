@@ -129,6 +129,12 @@
   to = "/feiertags-tief.html"
   status = 200
 
+# Geschenk aus Türchen 6 (QR-Code im Kuvert), nur Dominiks Seite
+[[redirects]]
+  from = "/geschenk"
+  to = "/geschenk.html"
+  status = 200
+
 # Teilnehmerseite C9 Neujahrs-Challenge: /challenge/<kurzname> (Kürzel wie Adventskalender)
 [[redirects]]
   from = "/challenge"

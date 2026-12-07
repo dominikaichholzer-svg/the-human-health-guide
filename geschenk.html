@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Deine Nikolaus-Überraschung · Coach Oaki</title>
+<meta name="description" content="Dein Geschenk aus Türchen 6: drei Lieblingsprodukte zum Ausprobieren, mit allen Infos.">
+<meta property="og:title" content="Deine Nikolaus-Überraschung 🎅">
+<meta property="og:description" content="Dein Geschenk aus Türchen 6: drei Lieblingsprodukte zum Ausprobieren, mit allen Infos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coach Oaki Team">
+<meta property="og:image" content="https://mein-quiz-health.netlify.app/img/geschenk6/flyer.jpg">
+<meta name="theme-color" content="#0D2A21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0D2A21; --night2:#16443A; --snow:#F7F2E7; --gold:#D9AE5C; --gold-deep:#A87A2B; --berry:#B8443A;
+    --bg:#FBF8F2; --card:#FFFFFF; --ink:#15261E; --muted:#5D6B64; --line:#E8E1D3; --green:#1F5A43; --green-soft:#E6F0EA; --gold-soft:#F6ECD7; --wa:#25D366;
+    --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  html,body{ margin:0; }
+  body{ background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .in{ max-width:720px; margin:0 auto; padding-left:max(18px, env(safe-area-inset-left)); padding-right:max(18px, env(safe-area-inset-right)); }
+
+  /* Kopf: Winternacht mit Schnee */
+  .hero{ position:relative; overflow:hidden; color:var(--snow);
+    background: radial-gradient(600px 340px at 85% -60px, rgba(217,174,92,.28), transparent 70%),
+                radial-gradient(500px 360px at -10% 110%, rgba(184,68,58,.22), transparent 70%),
+                linear-gradient(170deg, var(--night2), var(--night) 75%);
+    padding-top:calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom:84px; }
+  #snow{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .hero .in{ position:relative; }
+  .brand{ display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:rgba(247,242,231,.7); padding-bottom:14px; border-bottom:1px solid rgba(247,242,231,.16); }
+  .brand b{ color:var(--snow); }
+  .door{ display:inline-flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:16px; border:1.5px solid var(--gold); color:var(--gold); font:700 26px var(--serif); margin:26px 0 6px; background:rgba(217,174,92,.08); }
+  .eyebrow{ font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .hero h1{ font-family:var(--serif); font-weight:700; font-size:clamp(34px, 8vw, 54px); line-height:1.05; margin:10px 0 12px; text-wrap:balance; }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .hero .lede{ font-size:17.5px; color:rgba(247,242,231,.85); margin:0; max-width:48ch; }
+
+  /* Brief */
+  .letter{ position:relative; margin-top:-56px; background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px 24px 22px; box-shadow:0 18px 40px -24px rgba(13,42,33,.35); }
+  .letter::before{ content:"✉"; position:absolute; top:-18px; right:22px; width:40px; height:40px; border-radius:50%; background:var(--gold); color:#21170A; display:flex; align-items:center; justify-content:center; font-size:19px; }
+  .letter p{ margin:0 0 12px; font-size:16.5px; }
+  .letter .hi{ font-family:var(--serif); font-size:22px; font-weight:700; }
+  .letter .sign{ font-family:var(--serif); font-style:italic; font-size:19px; color:var(--green); margin:16px 0 0; }
+
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 22px; border-radius:14px; border:0; background:var(--gold); color:#21170A; font:700 16px var(--sans); text-decoration:none; cursor:pointer; }
+  .btn:hover{ filter:brightness(1.05); }
+  .btn.wa{ background:var(--wa); color:#06200F; }
+  .btn.green{ background:var(--green); color:#fff; }
+  .btn.block{ width:100%; }
+  .btn:disabled{ opacity:.5; cursor:default; }
+  .btn:focus-visible, .opt:focus-within, summary:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+
+  section{ padding:40px 0 8px; }
+  h2{ font-family:var(--serif); font-weight:700; font-size:clamp(25px, 5vw, 32px); line-height:1.12; margin:6px 0 8px; text-wrap:balance; }
+  h2 em{ font-style:italic; font-weight:500; color:var(--green); }
+  .sec-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .sub{ color:var(--muted); margin:0 0 20px; font-size:16px; }
+
+  /* Produktkarten */
+  .prod{ background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-bottom:14px; display:grid; grid-template-columns:150px minmax(0,1fr); }
+  .prod .pic{ background:#F3EBDD; }
+  .prod .pic img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .prod .txt{ padding:18px 18px 16px; }
+  .prod .no{ font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-deep); }
+  .prod h3{ font-family:var(--serif); font-size:23px; line-height:1.15; margin:4px 0 2px; }
+  .prod .tag{ font-family:var(--serif); font-style:italic; color:var(--green); margin:0 0 10px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .chips span{ font-size:12.5px; font-weight:600; background:var(--green-soft); color:var(--green); border-radius:999px; padding:4px 10px; }
+  .prod details{ border-top:1px solid var(--line); margin-top:10px; padding-top:8px; }
+  .prod summary{ cursor:pointer; font-weight:700; font-size:14.5px; color:var(--green); list-style:none; display:flex; justify-content:space-between; align-items:center; padding:4px 0; }
+  .prod summary::-webkit-details-marker{ display:none; }
+  .prod summary::after{ content:"+"; font-size:20px; line-height:1; color:var(--gold-deep); }
+  .prod details[open] summary::after{ content:"–"; }
+  .prod dl{ margin:8px 0 0; font-size:14.5px; }
+  .prod dt{ font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-deep); margin-top:10px; }
+  .prod dd{ margin:3px 0 0; color:var(--ink); }
+  .note{ font-size:13.5px; color:var(--muted); background:var(--gold-soft); border-radius:12px; padding:12px 14px; margin-top:6px; }
+
+  /* Umfrage */
+  .survey{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px 20px; }
+  .q{ margin:0 0 22px; border:0; padding:0; }
+  .q legend{ font-weight:700; font-size:16.5px; margin-bottom:10px; padding:0; }
+  .q legend small{ font-weight:500; color:var(--muted); font-size:13px; }
+  .opts{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  .opt{ position:relative; display:flex; align-items:center; gap:10px; border:1.5px solid var(--line); border-radius:14px; padding:12px 12px; cursor:pointer; font-size:15px; line-height:1.3; background:var(--bg); transition:border-color .15s, background .15s; }
+  .opt input{ position:absolute; opacity:0; pointer-events:none; }
+  .opt i{ font-style:normal; font-size:20px; }
+  .opt:has(input:checked){ border-color:var(--green); background:var(--green-soft); font-weight:600; }
+  .stars{ display:flex; gap:6px; }
+  .stars .opt{ flex:1; justify-content:center; padding:10px 0; font-size:22px; }
+  .stars .opt i{ filter:grayscale(1); opacity:.45; }
+  .stars .opt.on i{ filter:none; opacity:1; }
+  .stars .opt:has(input:checked){ background:var(--gold-soft); border-color:var(--gold); }
+  .scale-l{ display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:4px; }
+  input[type=text], textarea{ width:100%; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; font:15px var(--sans); background:var(--bg); color:var(--ink); }
+  textarea{ min-height:90px; resize:vertical; }
+  input[type=text]:focus, textarea:focus{ outline:none; border-color:var(--green); }
+  .hp{ position:absolute; left:-9999px; }
+  .err{ color:var(--berry); font-size:14px; min-height:20px; margin:8px 0 0; }
+  .fine{ font-size:12.5px; color:var(--muted); margin:10px 0 0; }
+  .done{ text-align:center; padding:10px 4px; }
+  .done .big{ font-size:44px; }
+
+  .flyer{ display:block; width:100%; border-radius:18px; border:1px solid var(--line); }
+  footer{ padding:34px 0 calc(env(safe-area-inset-bottom, 0px) + 30px); font-size:12px; line-height:1.55; color:var(--muted); }
+
+  @media (max-width:560px){
+    .prod{ grid-template-columns:1fr; }
+    .prod .pic img{ height:220px; object-position:center 35%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="brand"><span>Adventskalender</span><b>Coach Oaki Team</b></div>
+    <div class="door" aria-hidden="true">6</div>
+    <div class="eyebrow">Deine Nikolaus-Überraschung</div>
+    <h1>Ein kleines Geschenk, <em>nur für dich</em></h1>
+    <p class="lede">Drei meiner Lieblingsprodukte zum Ausprobieren. Hier findest du alles Wissenswerte dazu.</p>
+  </div>
+</header>
+
+<main class="in">
+  <article class="letter">
+    <p class="hi">Hallo du!</p>
+    <p>Danke, dass du beim Adventskalender dabei bist. Ich hoffe, du hast Freude mit deiner kleinen Überraschung.</p>
+    <p>Ich wünsche dir und deiner Familie eine wunderschöne Vorweihnachtszeit. Und sei gespannt: In den Türchen warten noch viele tolle Überraschungen auf dich.</p>
+    <p>Danke fürs Mitmachen! Gib mir gerne ein Feedback per WhatsApp, ich freu mich auf deine Nachricht.</p>
+    <p class="sign">Alles Liebe, Dominik</p>
+    <div class="btns">
+      <a class="btn wa block" id="waTop" href="#" target="_blank" rel="noopener">💬 Feedback per WhatsApp</a>
+    </div>
+  </article>
+
+  <section>
+    <div class="sec-eyebrow">In deinem Kuvert</div>
+    <h2>Deine <em>drei Produkte</em></h2>
+    <p class="sub">Tipp auf „Mehr erfahren“ für Inhalt, Anwendung und kleine Tipps.</p>
+
+    <div class="prod">
+      <div class="pic"><img src="img/geschenk6/fiber-fusion.jpg" alt="Forever Fiber Fusion Stick mit Äpfeln" loading="lazy"></div>
+      <div class="txt">
+        <div class="no">Nr. 1</div>
+        <h3>Forever Fiber Fusion</h3>
+        <p class="tag">Dein Ballaststoff-Boost</p>
+        <div class="chips"><span>8 g Ballaststoffe</span><span>Auch für Kinder</span><span>Einfach einrühren</span></div>
+        <details>
+          <summary>Mehr erfahren</summary>
+          <dl>
+            <dt>Was steckt drin</dt>
+            <dd>8 g Ballaststoffe pro Stick, als Pulver zum Einrühren.</dd>
+            <dt>Warum Ballaststoffe</dt>
+            <dd>Ballaststoffe gehören zu einer ausgewogenen Ernährung dazu. Empfohlen sind rund 30 g am Tag, im Alltag kommen viele nicht ganz hin. Ein Stick ist eine einfache Ergänzung zu Gemüse, Obst und Vollkorn.</dd>
+            <dt>So verwendest du es</dt>
+            <dd>Einen Stick in ein Glas Wasser einrühren und gleich trinken. Danach ausreichend trinken, am besten über den Tag verteilt Wasser.</dd>
+            <dt>Mein Tipp</dt>
+            <dd>Langsam starten: Dein Bauch gewöhnt sich Schritt für Schritt an mehr Ballaststoffe.</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+
+    <div class="prod">
+      <div class="pic"><img src="img/geschenk6/marine-collagen.jpg" alt="Forever Marine Collagen Stick im Wasser" loading="lazy"></div>
+      <div class="txt">
+        <div class="no">Nr. 2</div>
+        <h3>Forever Marine Collagen</h3>
+        <p class="tag">Natürliche Schönheit von innen</p>
+        <div class="chips"><span>Flüssig</span><span>Wildfang-Fisch</span><span>Mit Zink</span></div>
+        <details>
+          <summary>Mehr erfahren</summary>
+          <dl>
+            <dt>Was steckt drin</dt>
+            <dd>Kollagen aus Wildfang-Fisch, flüssig im Stick, dazu Zink.</dd>
+            <dt>Gut zu wissen</dt>
+            <dd>Ab etwa Mitte 20 bildet der Körper nach und nach weniger eigenes Kollagen. Zink trägt zur Erhaltung normaler Haut, Haare und Nägel bei.</dd>
+            <dt>So verwendest du es</dt>
+            <dd>Den Stick öffnen und trinken, am besten jeden Tag zur gleichen Zeit, zum Beispiel in deiner Morgenroutine.</dd>
+            <dt>Mein Tipp</dt>
+            <dd>Bei Kollagen zählt Regelmäßigkeit. Mach ein kleines Ritual daraus, dann vergisst du es nicht.</dd>
+          </dl>
+          <p class="note">Enthält Fisch. Bitte die Hinweise auf der Packung beachten.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="prod">
+      <div class="pic"><img src="img/geschenk6/argi.jpg" alt="Forever ARGI+ Stick mit Beeren" loading="lazy"></div>
+      <div class="txt">
+        <div class="no">Nr. 3</div>
+        <h3>Forever ARGI+</h3>
+        <p class="tag">Mehr Energie für deinen Tag</p>
+        <div class="chips"><span>L-Arginin</span><span>Vitamine B, C, D</span><span>Traubenkernextrakt</span></div>
+        <details>
+          <summary>Mehr erfahren</summary>
+          <dl>
+            <dt>Was steckt drin</dt>
+            <dd>L-Arginin, die Vitamine B6, B12, C und D, Folsäure und Traubenkernextrakt. Fruchtig im Geschmack.</dd>
+            <dt>Gut zu wissen</dt>
+            <dd>Vitamin C, Vitamin B6, Vitamin B12 und Folsäure tragen zur Verringerung von Müdigkeit und Ermüdung bei.</dd>
+            <dt>So verwendest du es</dt>
+            <dd>Einen Stick in Wasser einrühren. Mein Liebling: in die Trinkflasche (bis 1,5 Liter) und über den Tag verteilt trinken. Schmeckt auch gut vor dem Sport.</dd>
+            <dt>Mein Tipp</dt>
+            <dd>Kalt mit ein paar Beeren oder einer Zitronenscheibe wird's zum kleinen Wellness-Drink.</dd>
+          </dl>
+          <p class="note">Schwanger, stillend oder nimmst du Medikamente? Dann bitte vorher ärztlich abklären.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="umfrage">
+    <div class="sec-eyebrow">Eine Minute für mich?</div>
+    <h2>Wie gefällt dir <em>deine Überraschung?</em></h2>
+    <p class="sub">Vier kurze Fragen. Deine Antworten landen direkt bei mir und helfen mir, die nächsten Türchen noch schöner zu machen.</p>
+
+    <form class="survey" id="form" novalidate>
+      <fieldset class="q">
+        <legend>Wie gefällt dir dein Geschenk?</legend>
+        <div class="stars" id="stars">
+          <label class="opt"><input type="radio" name="geschenk" value="1"><i>⭐</i></label>
+          <label class="opt"><input type="radio" name="geschenk" value="2"><i>⭐</i></label>
+          <label class="opt"><input type="radio" name="geschenk" value="3"><i>⭐</i></label>
+          <label class="opt"><input type="radio" name="geschenk" value="4"><i>⭐</i></label>
+          <label class="opt"><input type="radio" name="geschenk" value="5"><i>⭐</i></label>
+        </div>
+        <div class="scale-l"><span>Geht so</span><span>Riesige Freude</span></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Auf welches Produkt bist du am meisten gespannt?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="favorit" value="fiber"><i>🍑</i>Fiber Fusion</label>
+          <label class="opt"><input type="radio" name="favorit" value="collagen"><i>💧</i>Marine Collagen</label>
+          <label class="opt"><input type="radio" name="favorit" value="argi"><i>🍓</i>ARGI+</label>
+          <label class="opt"><input type="radio" name="favorit" value="alle"><i>🎁</i>Auf alle drei</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Wie gefällt dir der Adventskalender bisher?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="kalender" value="liebe"><i>😍</i>Ich liebe ihn</label>
+          <label class="opt"><input type="radio" name="kalender" value="gut"><i>😊</i>Richtig schön</label>
+          <label class="opt"><input type="radio" name="kalender" value="ok"><i>🙂</i>Ganz nett</label>
+          <label class="opt"><input type="radio" name="kalender" value="selten"><i>⏳</i>Komm kaum dazu</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Was wünschst du dir als Nächstes? <small>(mehrere möglich)</small></legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="wunsch" value="infos"><i>💬</i>Mehr Infos zu einem Produkt</label>
+          <label class="opt"><input type="checkbox" name="wunsch" value="erzaehlen"><i>📝</i>Ich erzähl dir nach dem Testen</label>
+          <label class="opt"><input type="checkbox" name="wunsch" value="tipps"><i>✨</i>Mehr Tipps im Kalender</label>
+          <label class="opt"><input type="checkbox" name="wunsch" value="geniessen"><i>☕</i>Erstmal nur genießen</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>Dein Name <small>(freiwillig, damit ich weiß, von wem es ist)</small></legend>
+        <input type="text" id="name" maxlength="60" autocomplete="given-name" placeholder="z. B. Anna">
+      </fieldset>
+
+      <fieldset class="q" style="margin-bottom:6px;">
+        <legend>Möchtest du mir noch etwas sagen? <small>(freiwillig)</small></legend>
+        <textarea id="msg" maxlength="600" placeholder="Was dir gefällt, was du dir wünschst …"></textarea>
+      </fieldset>
+      <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn green block" type="submit" id="send">Antworten an Dominik schicken</button>
+      <p class="fine">Deine Antworten sieht nur Dominik. Sie werden nur für Feedback zum Adventskalender genutzt und nicht weitergegeben.</p>
+    </form>
+
+    <div class="survey done" id="done" hidden>
+      <div class="big">🎅</div>
+      <h2>Danke dir!</h2>
+      <p class="sub" style="margin:0 auto 4px; max-width:40ch;">Deine Antworten sind bei mir angekommen. Magst du mir noch kurz auf WhatsApp schreiben, wie's dir mit den Produkten geht?</p>
+      <div class="btns" style="justify-content:center;"><a class="btn wa" id="waDone" href="#" target="_blank" rel="noopener">💬 Auf WhatsApp schreiben</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-eyebrow">Zum Aufheben</div>
+    <h2>Dein <em>Flyer</em></h2>
+    <img class="flyer" src="img/geschenk6/flyer.jpg" alt="Flyer: Fiber Fusion, Marine Collagen und ARGI+ mit den wichtigsten Infos" loading="lazy">
+  </section>
+</main>
+
+<footer class="in">
+  #werbung · Coach Oaki Team, unabhängige Forever-Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Die angegebene Verzehrempfehlung nicht überschreiten. Außerhalb der Reichweite von Kindern aufbewahren. Das Geschenk aus Türchen 6 ist kostenlos und ohne Kauf. Gezählt wird anonym, wie oft diese Seite geöffnet wird.
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const WA = '436601284643';
+  const API = '/.netlify/functions/geschenk-feedback';
+  const waLink = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+  $('waTop').href = waLink('Hallo Dominik, dein Nikolaus-Geschenk ist angekommen, danke! 🎅 ');
+  $('waDone').href = waLink('Hallo Dominik, ich hab gerade die Umfrage ausgefüllt. Mein Feedback zu den Produkten: ');
+  const ping = (ev) => { try { fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ event: ev }), keepalive:true }); } catch(e){} };
+  if(!sessionStorage.getItem('g6v')){ sessionStorage.setItem('g6v', '1'); ping('visit'); }
+  $('waTop').addEventListener('click', () => ping('wa'));
+  $('waDone').addEventListener('click', () => ping('wa'));
+
+  // Sterne bis zur Auswahl einfärben
+  const starLabels = [...document.querySelectorAll('#stars .opt')];
+  $('stars').addEventListener('change', () => {
+    const v = Number((document.querySelector('input[name=geschenk]:checked') || {}).value || 0);
+    starLabels.forEach((l, i) => l.classList.toggle('on', i < v));
+  });
+
+  if(localStorage.getItem('g6done')){ $('form').hidden = true; $('done').hidden = false; }
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const val = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).value;
+    const answers = {
+      geschenk: Number(val('geschenk') || 0),
+      favorit: val('favorit'),
+      kalender: val('kalender'),
+      wunsch: [...document.querySelectorAll('input[name=wunsch]:checked')].map(i => i.value),
+    };
+    if(!answers.geschenk || !answers.favorit || !answers.kalender || !answers.wunsch.length){
+      $('err').textContent = 'Bitte beantworte die vier Fragen oben, Name und Nachricht sind freiwillig.'; return;
+    }
+    $('err').textContent = '';
+    $('send').disabled = true; $('send').textContent = 'Wird gesendet …';
+    try {
+      const res = await fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ answers, name: $('name').value, message: $('msg').value, website: $('website').value }) });
+      const d = await res.json().catch(() => ({}));
+      if(!res.ok || d.ok === false) throw new Error(d.error || 'Fehler');
+      localStorage.setItem('g6done', '1');
+      $('form').hidden = true; $('done').hidden = false;
+      $('done').scrollIntoView({ behavior:'smooth', block:'center' });
+    } catch(err){
+      $('err').textContent = 'Das hat leider nicht geklappt. Bitte versuch es gleich nochmal oder schreib mir einfach auf WhatsApp.';
+      $('send').disabled = false; $('send').textContent = 'Antworten an Dominik schicken';
+    }
+  });
+
+  // Leiser Schneefall im Kopfbereich
+  (function(){
+    const c = $('snow'), ctx = c.getContext('2d');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, flakes = [];
+    function size(){ const r = c.parentElement.getBoundingClientRect(); w = c.width = r.width; h = c.height = r.height; }
+    size(); addEventListener('resize', size);
+    const n = Math.round(Math.min(70, w / 9));
+    for(let i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, s: 0.2 + Math.random() * 0.6, d: Math.random() * 6.28 });
+    function draw(){ ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(247,242,231,0.75)'; for(const f of flakes){ ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); } }
+    function step(){ for(const f of flakes){ f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3; if(f.y > h + 4){ f.y = -4; f.x = Math.random() * w; } } draw(); requestAnimationFrame(step); }
+    reduce ? draw() : step();
+  })();
+</script>
+</body>
+</html>
