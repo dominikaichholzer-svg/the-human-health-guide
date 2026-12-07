@@ -59,6 +59,15 @@
   .btn:focus-visible, .opt:focus-within, summary:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
   .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
 
+  .deal{ position:relative; margin-top:18px; border-radius:22px; padding:22px 22px 20px; color:var(--snow); overflow:hidden;
+    background: radial-gradient(320px 200px at 100% 0, rgba(217,174,92,.35), transparent 70%), linear-gradient(160deg, var(--night2), var(--night)); }
+  .deal .ey{ font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  .deal .big{ font-family:var(--serif); font-weight:700; font-size:clamp(34px, 9vw, 46px); line-height:1.05; margin:6px 0 8px; }
+  .deal .big em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .deal p{ margin:0 0 6px; font-size:16px; color:rgba(247,242,231,.9); }
+  .deal small{ display:block; margin-top:10px; font-size:12.5px; color:rgba(247,242,231,.65); }
+  .deal .btn{ margin-top:12px; }
+
   section{ padding:40px 0 8px; }
   h2{ font-family:var(--serif); font-weight:700; font-size:clamp(25px, 5vw, 32px); line-height:1.12; margin:6px 0 8px; text-wrap:balance; }
   h2 em{ font-style:italic; font-weight:500; color:var(--green); }
@@ -143,6 +152,15 @@
       <a class="btn wa block" id="waTop" href="#" target="_blank" rel="noopener">💬 Feedback per WhatsApp</a>
     </div>
   </article>
+
+  <div class="deal" id="aktion">
+    <div class="ey">🎁 Dein Geschenk-Vorteil</div>
+    <div class="big">Nimm 3, <em>bezahl 2</em></div>
+    <p>Mit diesem Geschenk darfst du die Aktion „Nimm 3, bezahl 2“ nutzen, <b>egal was du bestellen möchtest</b>.</p>
+    <p>Schreib mir einfach auf WhatsApp, welche Produkte du dir wünschst, und ich kümmere mich um alles.</p>
+    <a class="btn wa" id="waDeal" href="#" target="_blank" rel="noopener">💬 Aktion bei Dominik einlösen</a>
+    <small>Das günstigste der drei Produkte ist gratis. Einmal pro Person, gültig bis 31.12.2026.</small>
+  </div>
 
   <section>
     <div class="sec-eyebrow">In deinem Kuvert</div>
@@ -301,7 +319,7 @@
 </main>
 
 <footer class="in">
-  #werbung · Coach Oaki Team, unabhängige Forever-Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Die angegebene Verzehrempfehlung nicht überschreiten. Außerhalb der Reichweite von Kindern aufbewahren. Das Geschenk aus Türchen 6 ist kostenlos und ohne Kauf. Gezählt wird anonym, wie oft diese Seite geöffnet wird.
+  #werbung · Coach Oaki Team, unabhängige Forever-Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Die angegebene Verzehrempfehlung nicht überschreiten. Außerhalb der Reichweite von Kindern aufbewahren. Das Geschenk aus Türchen 6 ist kostenlos und ohne Kauf. Aktion „Nimm 3, bezahl 2“: nur bei Bestellung über Dominik, das günstigste der drei Produkte ist gratis, einmal pro Person, gültig bis 31.12.2026, nicht mit anderen Rabatten kombinierbar. Gezählt wird anonym, wie oft diese Seite geöffnet wird.
 </footer>
 
 <script>
@@ -310,11 +328,13 @@
   const API = '/.netlify/functions/geschenk-feedback';
   const waLink = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   $('waTop').href = waLink('Hallo Dominik, dein Nikolaus-Geschenk ist angekommen, danke! 🎅 ');
+  $('waDeal').href = waLink('Hallo Dominik, ich möchte die Aktion „Nimm 3, bezahl 2“ aus deinem Nikolaus-Geschenk nutzen. Ich hätte gern: ');
   $('waDone').href = waLink('Hallo Dominik, ich hab gerade die Umfrage ausgefüllt. Mein Feedback zu den Produkten: ');
   const ping = (ev) => { try { fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ event: ev }), keepalive:true }); } catch(e){} };
   if(!sessionStorage.getItem('g6v')){ sessionStorage.setItem('g6v', '1'); ping('visit'); }
   $('waTop').addEventListener('click', () => ping('wa'));
   $('waDone').addEventListener('click', () => ping('wa'));
+  $('waDeal').addEventListener('click', () => ping('wa'));
 
   // Sterne bis zur Auswahl einfärben
   const starLabels = [...document.querySelectorAll('#stars .opt')];
