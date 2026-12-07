@@ -399,6 +399,12 @@
       <div id="msTestBody"></div>
     </section>
 
+    <section class="card" id="geschenkCard" hidden>
+      <h2 class="card-title">Geschenk Türchen 6 · Feedback</h2>
+      <p class="card-sub">Antworten von deiner Geschenk-Seite (QR-Code im Kuvert, /geschenk). Jede neue Antwort kommt auch per E-Mail.</p>
+      <div id="geschenkBody"></div>
+    </section>
+
     <section class="card" id="incAdminCard" hidden>
       <h2 class="card-title">Incentives</h2>
       <p class="card-sub">Die Leaderinnen sehen laufende Incentives oben im Dashboard mit dem, was ihnen noch fehlt. Gezählt wird automatisch: Neugeschäft-CC aus dem Monatsabschluss, neue AS/S aus Mein Team, „aktiv“ aus ihrem CC-Stand. Die Leaderinnen müssen nichts extra eintragen.</p>
@@ -1185,6 +1191,37 @@
     } catch(e){}
   }
 
+  // ============ Geschenk Türchen 6 (Umfrage im Kuvert) ============
+  async function loadGeschenk(){
+    try {
+      const res = await fetch('/.netlify/functions/admin-geschenk' + (adminKey ? '?key=' + encodeURIComponent(adminKey) : ''), { credentials: 'same-origin' });
+      if(!res.ok) return;
+      const d = await res.json();
+      document.getElementById('geschenkCard').hidden = false;
+      const body = document.getElementById('geschenkBody');
+      if(d.missing){ body.innerHTML = '<p class="card-sub">Noch nicht eingerichtet: supabase/ms-test.sql im Supabase SQL Editor ausführen.</p>'; return; }
+      const L = {
+        favorit: { fiber: '🍑 Fiber Fusion', collagen: '💧 Marine Collagen', argi: '🍓 ARGI+', alle: '🎁 Alle drei' },
+        kalender: { liebe: '😍 Ich liebe ihn', gut: '😊 Richtig schön', ok: '🙂 Ganz nett', selten: '⏳ Komm kaum dazu' },
+        wunsch: { infos: '💬 Mehr Infos zu einem Produkt', erzaehlen: '📝 Erzählt nach dem Testen', tipps: '✨ Mehr Tipps im Kalender', geniessen: '☕ Erstmal nur genießen' },
+      };
+      const tiles = `<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:6px 0 4px;">${[
+        ['Seitenaufrufe', d.visits || 0, (d.visits7 || 0) + ' in 7 Tagen'],
+        ['Umfragen', d.total || 0, ''],
+        ['Ø Sterne', d.avg == null ? '–' : String(d.avg).replace('.', ','), 'von 5'],
+        ['WhatsApp-Klicks', d.wa || 0, ''],
+      ].map(([l, n, sub]) => `<div class="rk-row" style="display:block; text-align:center;"><small style="color:var(--ink-muted);">${l}</small><div style="font-size:22px; font-weight:700;">${n}</div><small style="color:var(--ink-muted);">${sub}</small></div>`).join('')}</div>`;
+      if(!d.total){ body.innerHTML = tiles + '<p class="card-sub">Noch keine Antworten.</p>'; return; }
+      const bars = (k, title) => {
+        const c = d.counts[k] || {};
+        const rows = Object.keys(L[k]).map(v => ({ v, n: c[v] || 0 })).sort((a, b) => b.n - a.n);
+        return `<div class="rk" style="margin-top:10px;"><h3 style="margin:0 0 6px; font-size:14px;">${title}</h3>${rows.map(r => { const pct = Math.round(r.n / d.total * 100); return `<div class="rk-row" style="display:block;"><div style="display:flex; justify-content:space-between; gap:10px;"><span>${L[k][r.v]}</span><b>${r.n}</b></div><div style="height:5px; border-radius:3px; background:rgba(255,255,255,0.06); margin-top:5px; overflow:hidden;"><span style="display:block; height:100%; width:${pct}%; background:linear-gradient(90deg, var(--gold), var(--gold-light));"></span></div></div>`; }).join('')}</div>`;
+      };
+      const list = d.entries.map(e => `<div class="rk-row" style="display:block;"><div style="display:flex; justify-content:space-between; gap:10px;"><b>${esc(e.name || 'ohne Namen')}</b><small style="color:var(--ink-muted);">${new Date(e.created_at).toLocaleString('de-AT', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })}</small></div><small>${'⭐'.repeat(e.geschenk || 0)} · ${esc((L.favorit[e.favorit] || '').replace(/^\S+ /, ''))} · Kalender: ${esc((L.kalender[e.kalender] || '').replace(/^\S+ /, ''))}${(e.wunsch || []).length ? ' · ' + esc(e.wunsch.map(w => (L.wunsch[w] || '').replace(/^\S+ /, '')).join(', ')) : ''}</small>${e.message ? `<div style="margin-top:4px; font-style:italic;">„${esc(e.message)}“</div>` : ''}</div>`).join('');
+      body.innerHTML = tiles + bars('favorit', 'Am meisten gespannt auf') + bars('kalender', 'Adventskalender bisher') + bars('wunsch', 'Wünscht sich als Nächstes') + `<h3 style="margin:14px 0 6px; font-size:14px;">Alle Antworten</h3>` + list;
+    } catch(e){}
+  }
+
   // ============ Rankings (nur Admin) ============
   async function loadRankings(month){
     try {
@@ -1550,6 +1587,7 @@
       loadR200();
       loadRankings();
       loadMsTest();
+      loadGeschenk();
       loadBooksAdmin();
 
       renderMasterView();

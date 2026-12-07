@@ -20,6 +20,7 @@ exports.handler = async function (event) {
         const recent = Date.parse(r.created_at) >= since;
         if (r.source === 'feiertags-tief:visit') { visits++; if (recent) visits7++; continue; }
         if (r.source === 'feiertags-tief:test_open') { opens++; if (recent) opens7++; continue; }
+        if (r.source !== 'feiertags-tief') continue; // andere Seiten (z. B. geschenk6) nutzen dieselbe Tabelle
         total++;
         if (recent) last7++;
         const a = r.answers || {};
