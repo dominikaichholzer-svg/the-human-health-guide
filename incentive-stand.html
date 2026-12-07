@@ -391,8 +391,32 @@
 
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch(e){}
+  // Ansicht für Dominik: /stand?admin (mit Admin-Login aus dem Admin-Dashboard)
+  function adminList(){
+    root.innerHTML = '<p class="msg">Wird geladen …</p>';
+    api({ action:'admin-list' }).then(({ ok, j }) => {
+      if(!ok){ root.innerHTML = '<p class="msg">Bitte zuerst im <a href="/admin-dashboard" style="color:var(--gold)">Admin-Dashboard</a> anmelden, dann diese Seite neu laden.</p>'; return; }
+      root.innerHTML = `<h1>Alle <em>Stände</em></h1><p class="lede">Nur für dich sichtbar. Tippe auf eine Person.</p>
+        <section class="card">${j.people.map(x => `<div class="tm"><div><b>${esc(x.name)}</b><br><small>${x.active ? 'hat sich angemeldet' : 'noch nicht angemeldet'}</small></div><div><a href="#" data-adm="${esc(x.p)}" style="color:var(--gold)">Ansehen</a></div></div>`).join('')}</section>`;
+    }).catch(() => { root.innerHTML = '<p class="msg">Keine Verbindung.</p>'; });
+  }
+  function adminLoad(p){
+    root.innerHTML = '<p class="msg">Wird geladen …</p>';
+    api({ action:'data', admin:true, p }).then(({ ok, j }) => {
+      if(!ok){ root.innerHTML = `<p class="msg">${esc(j.error || 'Das hat nicht geklappt.')}</p>`; return; }
+      data = j; render();
+      root.insertAdjacentHTML('afterbegin', '<p class="hint" style="margin:0 0 14px;text-align:left;"><a href="#" id="admBack">← Alle Stände</a> · Ansicht für Dominik</p>');
+    }).catch(() => { root.innerHTML = '<p class="msg">Keine Verbindung.</p>'; });
+  }
+  root.addEventListener('click', e => {
+    const a = e.target.closest('[data-adm]');
+    if(a){ e.preventDefault(); adminLoad(a.dataset.adm); return; }
+    if(e.target.id === 'admBack'){ e.preventDefault(); adminList(); }
+  });
+
   const linkCode = (location.hash.match(/[#&]k=([A-Za-z0-9-]+)/) || [])[1];
-  if(linkCode) setupForm(linkCode);
+  if(/[?&]admin\b/.test(location.search)) adminList();
+  else if(linkCode) setupForm(linkCode);
   else if(saved) load(saved); else loginForm();
 })();
 </script>

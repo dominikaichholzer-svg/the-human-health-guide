@@ -4,6 +4,8 @@
 //   { action:'login', name, password }            -> { token } | 409 { setup:true }
 //   { action:'setup', name, code, password }      -> { token }  (erstes Mal über den persönlichen
 //                                                    Link /stand#k=<Zugangscode>, wie der Einmal-Link der Leaderinnen)
+//   { action:'admin-list' } (Admin-Login)         -> alle Personen
+//   { action:'data', admin:true, p:<slug> }       -> Ansicht für Dominik (Admin-Login), ohne ihr Passwort
 //   { action:'data', token }                      -> Stand einer Partnerin für das Athen Incentive und das
 // Business Start Incentive, berechnet aus dem neuesten FLP360-Export.
 // Passwörter (scrypt) und Sitzungen in Supabase (supabase/stand-login.sql).
@@ -20,7 +22,7 @@
 
 const crypto = require('crypto');
 const { pgrest } = require('./_lib/supabase');
-const { json, sha256, randomToken, hashPassword, verifyPassword, passwordProblem, isLocked, recordFail } = require('./_lib/auth');
+const { json, sha256, randomToken, hashPassword, verifyPassword, passwordProblem, isLocked, recordFail, requireAdmin } = require('./_lib/auth');
 const { viennaTodayStr } = require('./_lib/ranks');
 const { evalIncentive, isVisible } = require('./_lib/incentive');
 const { findLeader, downline, rankFromTitle, parseDate, globalCc, activeCcMap } = require('./_lib/flp-sync');
@@ -135,8 +137,20 @@ exports.handler = async function (event) {
     return json(500, { error: 'Anmelden geht gerade nicht. Bitte später nochmal.' });
   }
   let slug = null;
-  try { slug = await slugFromToken(body.token); } catch (e) { slug = null; }
-  if (!slug) return json(401, { error: 'Bitte melde dich an.' });
+  if (body.action === 'admin-list' || body.admin) {
+    const adm = await requireAdmin(event, body);
+    if (!adm.ok) return adm.response;
+    if (body.action === 'admin-list') {
+      let set = [];
+      try { set = ((await pgrest('stand_logins', { query: 'select=slug' })) || []).map((r) => r.slug); } catch (e) { set = []; }
+      return json(200, { people: Object.keys(PEOPLE).map((k) => ({ p: k, name: PEOPLE[k].name, active: set.includes(k) })) });
+    }
+    slug = Object.prototype.hasOwnProperty.call(PEOPLE, String(body.p || '')) ? String(body.p) : null;
+    if (!slug) return json(404, { error: 'Diese Person gibt es nicht.' });
+  } else {
+    try { slug = await slugFromToken(body.token); } catch (e) { slug = null; }
+    if (!slug) return json(401, { error: 'Bitte melde dich an.' });
+  }
   const person = PEOPLE[slug];
 
   try {
