@@ -129,6 +129,17 @@
   to = "/feiertags-tief.html"
   status = 200
 
+# Teilnehmerseite C9 Neujahrs-Challenge: /challenge/<kurzname> (Kürzel wie Adventskalender)
+[[redirects]]
+  from = "/challenge"
+  to = "/challenge.html"
+  status = 200
+
+[[redirects]]
+  from = "/challenge/*"
+  to = "/challenge.html"
+  status = 200
+
 # Partner-Version der Infoseite: /getfit/sarah (Kürzel wie bei Road to 200)
 [[redirects]]
   from = "/getfit/*"

@@ -104,7 +104,7 @@ exports.handler = async function (event) {
         const st = (await pgrest('c9_settings', { query: 'key=in.(video_c9,video_beauty,video_energie,video_beratung)&select=key,value' })) || [];
         for (const r of st) if (r.value) videos[r.key.replace('video_', '')] = r.value;
       } catch (e) { /* noch nicht eingerichtet */ }
-      return json(200, { name: p.name, whatsapp: waNum, shop: p.shop_link || null, instagram: p.instagram || null, videos });
+      return json(200, { name: p.name, whatsapp: waNum, shop: p.shop_link || null, instagram: p.instagram || null, photo: p.photo_url || p.photo || null, videos });
     }
     if (event.httpMethod !== 'POST') return json(405, { error: 'Method Not Allowed' });
 
