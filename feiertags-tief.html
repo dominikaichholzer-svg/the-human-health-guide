@@ -197,6 +197,11 @@
   .modal ul b{ color:var(--gold); }
   .modal .how{ font-size:14.5px; background:rgba(217,174,92,.14); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
   .modal .btn{ width:100%; }
+  .zmodal{ text-align:center; }
+  .zmodal .zicon{ font-size:44px; line-height:1; margin:4px 0 8px; }
+  .zmodal h2{ font-size:26px; }
+  .zmodal .zmsg{ font-size:16px; background:rgba(217,174,92,.14); border:1px solid rgba(217,174,92,.35); border-radius:12px; padding:14px; margin:12px 0 14px; color:var(--snow); }
+  .zmodal .zmsg b{ color:var(--gold); }
   .modal .later{ display:block; width:100%; margin-top:8px; background:none; border:0; color:rgba(247,242,231,.7); font:500 14px var(--sans); padding:8px; cursor:pointer; }
 
   @media (max-width:760px){
@@ -350,9 +355,20 @@
       <li><b>Claudia</b> · Ernährungsberaterin</li>
       <li><b>Dominik</b> · Personal Trainer</li>
     </ul>
-    <div class="how" id="mHow">So bist du dabei: Schreib einfach <b>„DABEI“</b> an die Person, die dir diesen Link geschickt hat. Du bekommst dann den Zugangslink.</div>
+    <div class="how" id="mHow">So bist du dabei: Schreib einfach <b>„DABEI“</b> an die Person, die dir diesen Link geschickt hat. Du bekommst dann den Zoom-Link.</div>
     <div id="mCta"></div>
     <button class="later" type="button" id="mLater">Erst mehr über das C9 lesen</button>
+  </div>
+</div>
+
+<div class="overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-labelledby="zTitle">
+  <div class="modal zmodal">
+    <button class="close" type="button" id="zClose" aria-label="Schließen">×</button>
+    <div class="zicon" aria-hidden="true">🎉</div>
+    <h2 id="zTitle">Schön, dass du <em>dabei</em> bist!</h2>
+    <div class="zmsg">Melde dich jetzt bei der <b>Person, die dir diesen Link geschickt hat</b>, und frag nach dem <b>Zoom-Link</b> für das Webinar.</div>
+    <p>Mo, 28.12. · <span id="zTime">20:00 Uhr</span> · online und kostenlos</p>
+    <button class="btn" type="button" id="zOk">Alles klar</button>
   </div>
 </div>
 
@@ -383,7 +399,7 @@
   const slug = (pathSlug || new URLSearchParams(location.search).get('p') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
   let partner = null;
 
-  if(WEBINAR_TIME){ $('dateTime').textContent = 'online · ' + WEBINAR_TIME; $('mTime').textContent = WEBINAR_TIME; }
+  if(WEBINAR_TIME){ $('dateTime').textContent = 'online · ' + WEBINAR_TIME; $('mTime').textContent = WEBINAR_TIME; $('zTime').textContent = WEBINAR_TIME; }
 
   const coverInner = (v) => `<span class="ey">Webinar 28.12.</span><span class="ini">${esc(v.name[0])}</span><span class="nm">${esc(v.name)}</span><span class="rl">${esc(v.role)}</span>`;
   $('videos').innerHTML = VIDEOS.map(v => `<div class="vid"><div class="frame">${v.src
@@ -422,7 +438,7 @@
       $('mHow').innerHTML = `So bist du dabei: Tipp auf den Button und schick <b>„DABEI“</b> an ${esc(partner.name)}. Du bekommst dann den Zugangslink.`;
       $('mCta').innerHTML = `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Ich bin dabei · WhatsApp an ${esc(partner.name)}</a>`;
     } else {
-      $('mCta').innerHTML = `<button class="btn" type="button" data-close>Alles klar, ich bin dabei</button>`;
+      $('mCta').innerHTML = `<button class="btn" type="button" data-zoom>Alles klar, ich bin dabei</button>`;
     }
     const q = slug ? '?p=' + encodeURIComponent(slug) : '';
     $('c9Cta').innerHTML = (webinarWa ? `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Zum Webinar anmelden</a>` : `<button class="btn green" type="button" data-open>Zum Webinar anmelden</button>`) +
@@ -436,9 +452,17 @@
   function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow = ''; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
   $('mClose').addEventListener('click', closeModal);
   $('mLater').addEventListener('click', closeModal);
-  $('openInfo').addEventListener('click', openModal);
-  $('openInfo2').addEventListener('click', openModal);
-  document.addEventListener('click', e => { if(e.target.closest('[data-open]')) openModal(); });
+  // Allgemeine Version: Anmelde-Buttons zeigen den Hinweis "Frag nach dem Zoom-Link"
+  const zOverlay = $('zoomOverlay');
+  function openZoom(){ if(overlay.classList.contains('open')) overlay.classList.remove('open'); else lastFocus = document.activeElement; zOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(() => $('zOk').focus(), 50); }
+  function closeZoom(){ zOverlay.classList.remove('open'); document.body.style.overflow = ''; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('zClose').addEventListener('click', closeZoom);
+  $('zOk').addEventListener('click', closeZoom);
+  zOverlay.addEventListener('click', e => { if(e.target === zOverlay) closeZoom(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && zOverlay.classList.contains('open')) closeZoom(); });
+  $('openInfo').addEventListener('click', openZoom);
+  $('openInfo2').addEventListener('click', openZoom);
+  document.addEventListener('click', e => { if(e.target.closest('[data-open]') || e.target.closest('[data-zoom]')) openZoom(); });
   overlay.addEventListener('click', e => { if(e.target === overlay || e.target.closest('[data-close]')) closeModal(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
 
