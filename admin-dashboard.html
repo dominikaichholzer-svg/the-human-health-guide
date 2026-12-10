@@ -1979,10 +1979,11 @@
     if(!TAB_KEYS.includes(key)) key = 'start';
     document.querySelectorAll('.tab-pane').forEach(el => {
       const on = el.dataset.tab === key;
-      el.hidden = !on;
+      if(el.hidden === on) el.hidden = !on;
       if(on){
         const visible = [...el.children].some(c => c.tagName === 'SECTION' && !c.hidden);
-        el.querySelector('.tab-empty').hidden = visible || key === 'start';
+        const empty = el.querySelector('.tab-empty'), hide = visible || key === 'start';
+        if(empty.hidden !== hide) empty.hidden = hide;
       }
     });
     document.getElementById('tabSelect').value = key;
@@ -2001,7 +2002,8 @@
     const pane = document.querySelector('.tab-pane:not([hidden])');
     if(!pane || pane.dataset.tab === 'start') return;
     const visible = [...pane.children].some(c => c.tagName === 'SECTION' && !c.hidden);
-    pane.querySelector('.tab-empty').hidden = visible;
+    const empty = pane.querySelector('.tab-empty');
+    if(empty.hidden !== visible) empty.hidden = visible; // nur bei Änderung, sonst Endlosschleife
   }).observe(document.getElementById('mainContent'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   showTab(location.hash.slice(1), { fromHash: true, keepScroll: true });
 
