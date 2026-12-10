@@ -170,6 +170,8 @@ exports.handler = async function (event) {
         signals,
         adminNotes: adminNotesBy[leader.id] || [],
         monthClose: actualsBy[leader.id] || null,
+        // FLP360-Stand des laufenden Monats (täglicher Import), für die Startseite
+        flpMonth: (() => { const r = rankActuals.find((x) => String(x.month).slice(0, 10) === currentMonthStart); return r && r.flp_synced_at ? { personalCc: r.personal_cc != null ? Number(r.personal_cc) : null, globalCc: r.global_cc != null ? Number(r.global_cc) : null, syncedAt: r.flp_synced_at } : null; })(),
         profile: profiles ? profiles[leader.id] || null : undefined,
         devplan: await leaderPlans(leader.id).catch(() => undefined),
         insight: insights ? insights[leader.id] || null : undefined,

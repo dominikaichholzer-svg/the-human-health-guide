@@ -1614,7 +1614,12 @@
     const ccVals = monthWeeks.map(w => Number(w.cc_stand));
     const cc = ccVals.length ? Math.max(...ccVals) : 0;
     const lastWeek = monthWeeks.map(w => String(w.week_start)).sort().pop() || null;
-    const base = { cc, hasCc: ccVals.length > 0, lastWeek, monthKey: mk };
+    // FLP360-Import des Monats zählt mit, auch wenn noch kein Wocheneintrag existiert
+    const f = l.flpMonth && l.flpMonth.personalCc != null ? l.flpMonth : null;
+    const useFlp = f && (!ccVals.length || f.personalCc >= cc);
+    const base = { cc: useFlp ? f.personalCc : cc, hasCc: ccVals.length > 0 || !!f, lastWeek, monthKey: mk,
+      src: useFlp ? 'laut FLP360, Stand ' + new Date(f.syncedAt).toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Vienna' }) : null,
+      globalCc: f ? f.globalCc : null };
     if(!plan || !(Number(plan.plan_cc) > 0)) return { ...base, none: true };
     const planCc = Number(plan.plan_cc);
     const now = new Date();
@@ -1644,7 +1649,7 @@
     const MONTHS_DE = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
     const ccNow = `<div class="mv-cc"><div class="mv-cc-l">Aktueller CC-Stand · ${MONTHS_DE[Number(g.monthKey.slice(5, 7)) - 1]}</div>
       <div class="mv-cc-n">${g.hasCc ? n(g.cc) : '–'} <small>CC</small></div>
-      <div class="mv-cc-d">${g.hasCc ? 'laut Wocheneintrag, Woche ab ' + g.lastWeek.split('-').reverse().join('.') : 'diesen Monat noch kein Eintrag'}</div></div>`;
+      <div class="mv-cc-d">${!g.hasCc ? 'diesen Monat noch kein Eintrag' : g.src ? g.src + (g.globalCc != null ? ' · Global ' + n(g.globalCc) + ' CC' : '') : 'laut Wocheneintrag, Woche ab ' + g.lastWeek.split('-').reverse().join('.')}</div></div>`;
     const goal = g.none
       ? `<div class="mv-goal"><div class="lbl"><span>Monatsziel</span><b style="color:var(--amber)">keine Planung</b></div></div>`
       : `<div class="mv-goal"><div class="lbl"><span>Monatsziel ${n(g.planCc)} CC</span><b>${g.pct} %</b></div><div class="mv-bar ${g.behind ? 'behind' : ''}"><span style="width:${Math.min(100, g.pct)}%"></span></div></div>`;
