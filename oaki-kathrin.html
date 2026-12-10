@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Oaki & Kathrin · Schön, dass du da bist</title>
+<meta name="description" content="Zwei Freundinnen, ein Team und eine Community, die zusammenhält. Schau dir unsere kurzen Videos an und lern uns kennen.">
+<meta property="og:title" content="Oaki & Kathrin · Schön, dass du da bist">
+<meta property="og:description" content="Zwei Freundinnen, ein Team und eine Community, die zusammenhält. Zwei kurze Videos, ganz unverbindlich.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coach Oaki Team">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF8F2; --card:#FFFFFF; --ink:#15261E; --muted:#5D6B64; --line:#E8E1D3;
+    --green:#1F5A43; --green-deep:#0D2A21; --green-soft:#E6F0EA; --gold:#D9AE5C; --gold-deep:#A87A2B; --gold-soft:#F6ECD7;
+    --cream:#F7F2E7; --wa:#25D366;
+    --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 22px; }
+
+  /* Hero */
+  .hero{ background:radial-gradient(120% 80% at 85% 0%, rgba(217,174,92,.22), transparent 60%), linear-gradient(170deg, #16443A, var(--green-deep) 80%); color:var(--cream); padding:28px 0 64px; }
+  .brand{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:rgba(247,242,231,.7); padding-bottom:14px; border-bottom:1px solid rgba(247,242,231,.16); }
+  .brand b{ color:var(--cream); }
+  .duo{ display:flex; margin:40px 0 18px; }
+  .avatar{ width:84px; height:84px; border-radius:50%; border:3px solid var(--green-deep); background:var(--gold-soft) center/cover no-repeat; display:grid; place-items:center; font:700 28px var(--serif); color:var(--gold-deep); box-shadow:0 0 0 2px var(--gold); }
+  .avatar + .avatar{ margin-left:-16px; }
+  .eyebrow{ font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:clamp(38px, 7.5vw, 62px); line-height:1.04; margin:10px 0 16px; text-wrap:balance; }
+  h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .lede{ font-size:18.5px; color:rgba(247,242,231,.86); max-width:52ch; margin:0 0 26px; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 24px; border-radius:14px; border:0; background:var(--gold); color:#21170A; font:700 16px var(--sans); text-decoration:none; cursor:pointer; }
+  .btn.ghost{ background:transparent; color:var(--cream); border:1.5px solid rgba(247,242,231,.5); }
+  .btn.wa{ background:var(--wa); color:#06200F; }
+  .btn:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:12px; }
+
+  section{ padding:64px 0; }
+  section + section{ border-top:1px solid var(--line); }
+  .sec-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  h2{ font-family:var(--serif); font-weight:700; font-size:clamp(28px, 4.6vw, 38px); line-height:1.12; margin:6px 0 10px; text-wrap:balance; }
+  h2 em{ font-style:italic; font-weight:500; color:var(--green); }
+  .sub{ color:var(--muted); margin:0 0 28px; max-width:58ch; font-size:17px; }
+
+  /* Videos */
+  .videos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:22px; }
+  .vcard{ background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .vframe{ position:relative; aspect-ratio:9/16; background:linear-gradient(170deg, #16443A, var(--green-deep)); }
+  .vframe video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+  .vcover{ position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:22px; color:var(--cream); border:0; width:100%; text-align:left; cursor:pointer; background:linear-gradient(180deg, rgba(13,42,33,0) 35%, rgba(13,42,33,.85)); font:inherit; }
+  .vcover .play{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; background:var(--gold); display:grid; place-items:center; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+  .vcover .play svg{ margin-left:5px; }
+  .vcover b{ font:700 22px var(--serif); line-height:1.2; }
+  .vcover span{ font-size:13.5px; color:rgba(247,242,231,.8); }
+  .vcover.soon{ cursor:default; }
+  .vcover.soon .play{ background:rgba(247,242,231,.18); }
+  .vmeta{ padding:16px 20px 20px; }
+  .tag{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; padding:4px 10px; border-radius:999px; background:var(--green-soft); color:var(--green); }
+  .vmeta p{ margin:8px 0 0; color:var(--muted); font-size:15px; }
+
+  /* About */
+  .people{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; }
+  .person{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
+  .person .avatar{ width:72px; height:72px; font-size:24px; border-color:#fff; }
+  .person h3{ font:700 24px var(--serif); margin:14px 0 2px; }
+  .person .role{ font-size:13.5px; color:var(--gold-deep); font-weight:600; }
+  .person p{ margin:10px 0 0; color:var(--muted); }
+
+  /* Company */
+  .facts{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; }
+  .fact{ background:var(--gold-soft); border-radius:16px; padding:18px; }
+  .fact b{ display:block; font:700 26px var(--serif); color:var(--gold-deep); line-height:1.1; }
+  .fact span{ font-size:14.5px; }
+
+  /* Community */
+  .community{ background:var(--green-deep); color:var(--cream); border-radius:28px; padding:44px 30px; position:relative; overflow:hidden; }
+  .community::after{ content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(217,174,92,.35), transparent 70%); }
+  .community h2{ color:var(--cream); }
+  .community h2 em{ color:var(--gold); }
+  .community .sub{ color:rgba(247,242,231,.82); }
+  .values{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; position:relative; z-index:1; }
+  .values div{ border:1px solid rgba(247,242,231,.18); border-radius:16px; padding:18px; }
+  .values b{ display:block; font-size:16.5px; margin-bottom:4px; color:var(--gold); }
+  .values span{ font-size:15px; color:rgba(247,242,231,.85); }
+  .thanks{ margin:28px 0 0; font:500 italic 21px/1.4 var(--serif); position:relative; z-index:1; }
+
+  /* CTA */
+  .cta{ text-align:center; }
+  .cta .sub{ margin-left:auto; margin-right:auto; }
+  .cta .btns{ justify-content:center; }
+  .small{ font-size:13px; color:var(--muted); margin-top:18px; }
+
+  footer{ padding:28px 0 40px; text-align:center; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>Oaki & Kathrin</b> · Coach Oaki Team</div>
+    <div class="duo" aria-hidden="true">
+      <div class="avatar" id="av-oaki-hero">O</div>
+      <div class="avatar" id="av-kathrin-hero">K</div>
+    </div>
+    <div class="eyebrow">Schön, dass du da bist</div>
+    <h1>Zwei Freundinnen, ein Team und <em>eine Community</em>, die zusammenhält.</h1>
+    <p class="lede">Wir sind Oaki und Kathrin. Hier erzählen wir dir in zwei kurzen Videos, was wir machen und warum es uns so viel Freude macht. Ganz entspannt und unverbindlich.</p>
+    <div class="btns">
+      <a class="btn" href="#videos">Videos anschauen</a>
+      <a class="btn ghost" href="#kontakt">Schreib uns</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="videos">
+    <div class="wrap">
+      <div class="sec-eyebrow">Zwei Videos, ein paar Minuten</div>
+      <h2>Hör einfach mal <em>rein</em></h2>
+      <p class="sub">Such dir aus, womit du anfangen magst. Danach weißt du, ob dich das neugierig macht.</p>
+      <div class="videos" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <section id="wir">
+    <div class="wrap">
+      <div class="sec-eyebrow">Über uns</div>
+      <h2>Wer wir <em>sind</em></h2>
+      <p class="sub">Aus einer Freundschaft ist ein gemeinsames Herzensprojekt geworden.</p>
+      <div class="people">
+        <article class="person">
+          <div class="avatar" id="av-oaki">O</div>
+          <h3>Oaki</h3>
+          <div class="role">Coach · Teamleiterin</div>
+          <p>Ich liebe es, Menschen zu begleiten und zu sehen, wie sie Schritt für Schritt ihren eigenen Weg finden. Am liebsten mit einem Lachen und einer guten Portion Leichtigkeit.</p>
+        </article>
+        <article class="person">
+          <div class="avatar" id="av-kathrin">K</div>
+          <h3>Kathrin</h3>
+          <div class="role">Leaderin · Geschäftspartnerin</div>
+          <p>Ich bin die mit dem offenen Ohr. Mir ist wichtig, dass sich jede bei uns willkommen fühlt, egal ob sie nur reinschnuppert oder richtig loslegt.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="firma">
+    <div class="wrap">
+      <div class="sec-eyebrow">Die Firma dahinter</div>
+      <h2>Forever Living, <em>kurz gesagt</em></h2>
+      <p class="sub">Wir arbeiten mit Forever Living, einem Familienunternehmen rund um Aloe Vera. Mehr musst du für den Anfang gar nicht wissen.</p>
+      <div class="facts">
+        <div class="fact"><b>Seit 1978</b><span>am Markt, gegründet in den USA</span></div>
+        <div class="fact"><b>Eigene Plantagen</b><span>Aloe Vera vom Feld bis ins Produkt</span></div>
+        <div class="fact"><b>Weltweit</b><span>in über 160 Ländern vertreten</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="wrap">
+      <div class="community">
+        <div class="eyebrow">Unser Herzstück</div>
+        <h2>Niemand macht das <em>allein</em></h2>
+        <p class="sub">Das Schönste an unserem Weg sind die Menschen rundherum. Unsere Community in Österreich, Deutschland und der Schweiz trägt uns, inspiriert uns und macht jede Woche besonders.</p>
+        <div class="values">
+          <div><b>Miteinander</b><span>Wir feiern kleine und große Schritte gemeinsam.</span></div>
+          <div><b>Ehrlich</b><span>Kein Druck, keine Verkaufsshow. Jede entscheidet für sich.</span></div>
+          <div><b>Füreinander da</b><span>Fragen sind immer willkommen, auch die kleinen.</span></div>
+        </div>
+        <p class="thanks">Danke an alle, die diesen Weg mit uns gehen. Ohne euch wäre das alles nur halb so schön.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="cta">
+    <div class="wrap">
+      <div class="sec-eyebrow">Neugierig geworden?</div>
+      <h2>Schreib uns <em>einfach</em></h2>
+      <p class="sub">Du musst nichts vorbereiten. Ein kurzes „Hallo“ reicht, und wir melden uns persönlich bei dir.</p>
+      <div class="btns" id="ctaBtns"></div>
+      <p class="small">Unverbindlich. Wir melden uns nur, wenn du uns schreibst.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Oaki & Kathrin · unabhängige Forever-Living-Partnerinnen · Coach Oaki Team</footer>
+
+<script>
+  // ---- Hier pflegen ----
+  // Videos: Datei nach img/oaki-kathrin/ legen und src eintragen. Leeres src = Karte zeigt "Video folgt in Kürze".
+  const VIDEOS = [
+    { src: '', title: 'Was wir machen', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
+    { src: '', title: 'Für Mamas', hint: 'Mama sein und trotzdem etwas Eigenes', tag: 'Hochdeutsch', text: 'Für alle Mamas, die neben dem Familienalltag ein Stück für sich selbst suchen.' },
+  ];
+  // Fotos (optional): Pfad eintragen, sonst wird die Initiale gezeigt.
+  const PHOTOS = { oaki: '', kathrin: '' };
+  // WhatsApp-Nummern ohne + und ohne Leerzeichen. Leer = Knopf wird nicht angezeigt.
+  const CONTACTS = [
+    { name: 'Oaki', wa: '436601284643' },
+    { name: 'Kathrin', wa: '' },
+  ];
+  const WA_TEXT = 'Hallo {name}, ich hab eure Seite gesehen und würde gern mehr erfahren 😊';
+  // ----------------------
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const playIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#21170A" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+
+  document.getElementById('videoGrid').innerHTML = VIDEOS.map((v, i) => `
+    <article class="vcard">
+      <div class="vframe" id="vf${i}">
+        <button class="vcover${v.src ? '' : ' soon'}" ${v.src ? `data-i="${i}" aria-label="Video ${esc(v.title)} abspielen"` : 'disabled'}>
+          <span class="play">${v.src ? playIcon : ''}</span>
+          <b>${esc(v.title)}</b>
+          <span>${v.src ? esc(v.hint) : 'Video folgt in Kürze'}</span>
+        </button>
+      </div>
+      <div class="vmeta"><span class="tag">${esc(v.tag)}</span><p>${esc(v.text)}</p></div>
+    </article>`).join('');
+
+  document.getElementById('videoGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.vcover[data-i]');
+    if (!btn) return;
+    const v = VIDEOS[btn.dataset.i];
+    const frame = btn.parentElement;
+    frame.innerHTML = `<video controls playsinline autoplay src="${esc(v.src)}"></video>`;
+    document.querySelectorAll('video').forEach(o => { if (!frame.contains(o)) o.pause(); });
+  });
+
+  for (const [who, url] of Object.entries(PHOTOS)) {
+    if (!url) continue;
+    for (const id of ['av-' + who, 'av-' + who + '-hero']) {
+      const el = document.getElementById(id);
+      if (el) { el.style.backgroundImage = `url("${url}")`; el.textContent = ''; }
+    }
+  }
+
+  document.getElementById('ctaBtns').innerHTML = CONTACTS.filter(c => c.wa).map(c =>
+    `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(c.wa)}?text=${encodeURIComponent(WA_TEXT.replace('{name}', c.name))}">WhatsApp an ${esc(c.name)}</a>`
+  ).join('');
+</script>
+</body>
+</html>
