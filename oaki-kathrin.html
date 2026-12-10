@@ -264,9 +264,9 @@
   // ---- Hier pflegen ----
   // YouTube-IDs der Videos.
   const VIDEOS = [
-    { yt: 'ONAnW4uLv3M', for: 'Für alle · Im Dialekt', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
-    { yt: '8CZs_ITJDJU', cover: 'ONAnW4uLv3M', for: 'Für alle · Hochdeutsch', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Das gleiche Video auf Hochdeutsch', tag: 'Hochdeutsch', text: 'Der gleiche Inhalt auf Hochdeutsch, ideal für Deutschland und die Schweiz.' },
-    { yt: 'SvC2vM5iQm0', for: 'Speziell für Mamas', head: 'Das Mama Business', kind: 'mama', title: '1hour Mama Business', hint: 'Familie und etwas Eigenes', tag: 'Hochdeutsch · Für Mamas', text: 'Für alle Mamas, die neben dem Familienalltag ein Stück für sich selbst suchen.' },
+    { key: 'info-dialekt', yt: 'ONAnW4uLv3M', for: 'Für alle · Im Dialekt', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
+    { key: 'info-hochdeutsch', yt: '8CZs_ITJDJU', cover: 'ONAnW4uLv3M', for: 'Für alle · Hochdeutsch', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Das gleiche Video auf Hochdeutsch', tag: 'Hochdeutsch', text: 'Der gleiche Inhalt auf Hochdeutsch, ideal für Deutschland und die Schweiz.' },
+    { key: 'mama', yt: 'SvC2vM5iQm0', for: 'Speziell für Mamas', head: 'Das Mama Business', kind: 'mama', title: '1hour Mama Business', hint: 'Familie und etwas Eigenes', tag: 'Hochdeutsch · Für Mamas', text: 'Für alle Mamas, die neben dem Familienalltag ein Stück für sich selbst suchen.' },
   ];
   // Galerie: Dateien in img/oaki-kathrin/ (Name ohne .jpg). big = doppelt breit.
   const GALLERY = [
@@ -311,14 +311,17 @@
     const btn = e.target.closest('.vcover[data-i]');
     if (!btn) return;
     const v = VIDEOS[btn.dataset.i];
-    btn.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const fid = 'yt-' + v.key;
+    btn.parentElement.innerHTML = `<iframe id="${fid}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    track('play', { v: v.key });
+    watchVideo(v.key, fid);
   });
 
   const gal = document.getElementById('gallery');
   gal.innerHTML = GALLERY.map((g, i) => `<button class="${g.big ? 'big' : ''}" data-i="${i}" aria-label="${esc(g.alt)} vergrößern"><img src="img/oaki-kathrin/${esc(g.f)}-s.jpg" alt="${esc(g.alt)}" loading="lazy"></button>`).join('');
   const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
   let cur = 0;
-  const show = i => { cur = (i + GALLERY.length) % GALLERY.length; lbImg.src = `img/oaki-kathrin/${GALLERY[cur].f}.jpg`; lbImg.alt = GALLERY[cur].alt; };
+  const show = i => { cur = (i + GALLERY.length) % GALLERY.length; lbImg.src = `img/oaki-kathrin/${GALLERY[cur].f}.jpg`; lbImg.alt = GALLERY[cur].alt; trackImg(GALLERY[cur].f); };
   gal.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; show(+b.dataset.i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); });
   const close = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); };
   lb.addEventListener('click', e => {
@@ -332,6 +335,73 @@
   document.getElementById('ctaBtns').innerHTML = CONTACTS.filter(c => c.wa).map(c =>
     `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(c.wa)}?text=${encodeURIComponent(WA_TEXT.replace('{name}', c.name))}">WhatsApp an ${esc(c.name)}</a>`
   ).join('');
+
+  // ---- Anonyme Statistik (keine Cookies, keine IP, nur eine Zufalls-ID pro Besuch) ----
+  function track(e, d) {
+    try {
+      const body = JSON.stringify({ sid: SID, e, d: d || {} });
+      if (e === 'dwell' || e === 'watch') { if (navigator.sendBeacon && navigator.sendBeacon(TRACK_URL, new Blob([body], { type: 'text/plain' }))) return; }
+      fetch(TRACK_URL, { method: 'POST', body, keepalive: true }).catch(() => {});
+    } catch (err) {}
+  }
+  function trackImg(f) { if (seenImg.has(f)) return; seenImg.add(f); track('img', { f }); }
+  function watchVideo(key, fid) {
+    const st = W[key] = W[key] || { sec: 0, dur: 0, sent: 0 };
+    const start = () => {
+      const p = new YT.Player(fid, { events: {
+        onStateChange: ev => { if (ev.data === 2 || ev.data === 0) flushWatch(); },
+      } });
+      setInterval(() => {
+        try {
+          if (!p.getCurrentTime) return;
+          st.sec = Math.max(st.sec, Math.round(p.getCurrentTime()));
+          st.dur = Math.round(p.getDuration()) || st.dur;
+          if (st.sec - st.sent >= 30) flushWatch();
+        } catch (err) {}
+      }, 1000);
+    };
+    if (window.YT && YT.Player) start();
+    else {
+      ytQueue.push(start);
+      if (!document.getElementById('ytapi')) {
+        const sc = document.createElement('script'); sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+        window.onYouTubeIframeAPIReady = () => { ytQueue.splice(0).forEach(f => f()); };
+      }
+    }
+  }
+  function flushWatch() {
+    for (const [v, st] of Object.entries(W)) if (st.sec > st.sent) { st.sent = st.sec; track('watch', { v, sec: st.sec, dur: st.dur }); }
+  }
+  const TRACK_URL = '/.netlify/functions/lp-track';
+  const SID = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  const seenImg = new Set(), W = {}, ytQueue = [];
+  const T0 = Date.now(), dwell = {}, visible = new Map();
+  let framed = false; try { framed = window.top !== window.self; } catch (err) { framed = true; }
+  track('visit', { via: framed ? 'couple-mission' : 'direkt' });
+  const secs = [['hero', document.querySelector('header')], ...['videos','wir','galerie','firma','community','kontakt'].map(id => [id, document.getElementById(id)])];
+  const seenSec = new Set(['hero']);
+  const io = new IntersectionObserver(entries => {
+    const now = Date.now();
+    entries.forEach(en => {
+      const id = en.target.dataset.sec;
+      if (en.isIntersecting) {
+        visible.set(id, now);
+        if (!seenSec.has(id)) { seenSec.add(id); track('sec', { s: id }); }
+      } else if (visible.has(id)) { dwell[id] = (dwell[id] || 0) + (now - visible.get(id)); visible.delete(id); }
+    });
+  }, { threshold: 0.35 });
+  secs.forEach(([id, el]) => { if (el) { el.dataset.sec = id; io.observe(el); } });
+  document.getElementById('waVideos').addEventListener('click', () => track('wa', { w: 'videos' }));
+  document.getElementById('ctaBtns').addEventListener('click', e => { const a = e.target.closest('a'); if (a) track('wa', { w: 'kontakt-' + (a.textContent.includes('Kathrin') ? 'kathrin' : 'dominik') }); });
+  function sendDwell() {
+    const now = Date.now();
+    visible.forEach((t, id) => { dwell[id] = (dwell[id] || 0) + (now - t); visible.set(id, now); });
+    flushWatch();
+    const t = {}; Object.entries(dwell).forEach(([k, ms]) => { t[k] = Math.round(ms / 1000); });
+    track('dwell', { t, total: Math.round((now - T0) / 1000) });
+  }
+  addEventListener('pagehide', sendDwell);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendDwell(); });
 </script>
 </body>
 </html>

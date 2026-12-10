@@ -399,6 +399,15 @@
       <div id="msTestBody"></div>
     </section>
 
+    <section class="card" id="lpCard" hidden>
+      <h2 class="card-title">Landingpage Kathrin &amp; Dominik · Was Besucher machen</h2>
+      <p class="card-sub">Anonyme Zahlen von /1h-methode-couple-mission (ohne Cookies, ohne Namen). Ein Besuch = ein Seitenaufruf.</p>
+      <select id="lpDays" style="width:100%; padding:10px 12px; border-radius:10px; background: rgba(255,255,255,0.04); border:1.5px solid var(--hairline); color: var(--ink); font-family: var(--sans); font-size:14px; margin-bottom:12px;">
+        <option value="0">Gesamter Zeitraum</option><option value="7">Letzte 7 Tage</option><option value="30">Letzte 30 Tage</option>
+      </select>
+      <div id="lpBody"></div>
+    </section>
+
     <section class="card" id="geschenkCard" hidden>
       <h2 class="card-title">Geschenk Türchen 6 · Feedback</h2>
       <p class="card-sub">Antworten von deiner Geschenk-Seite (QR-Code im Kuvert, /geschenk). Jede neue Antwort kommt auch per E-Mail.</p>
@@ -1191,6 +1200,50 @@
     } catch(e){}
   }
 
+  // ============ Landingpage Kathrin & Dominik (anonyme Nutzung) ============
+  async function loadLp(){
+    try {
+      const days = document.getElementById('lpDays').value;
+      const q = new URLSearchParams({ days }); if(adminKey) q.set('key', adminKey);
+      const res = await fetch('/.netlify/functions/admin-lp-stats?' + q, { credentials: 'same-origin' });
+      if(!res.ok) return;
+      const d = await res.json();
+      document.getElementById('lpCard').hidden = false;
+      const body = document.getElementById('lpBody');
+      if(d.missing){ body.innerHTML = '<p class="card-sub">Statistik gerade nicht erreichbar.</p>'; return; }
+      const n = d.visits || 0;
+      const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+      const mmss = s => { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      const bar = (label, right, p) => `<div class="rk-row" style="display:block;"><div style="display:flex; justify-content:space-between; gap:10px;"><span>${label}</span><b>${right}</b></div><div style="height:5px; border-radius:3px; background:rgba(255,255,255,0.06); margin-top:5px; overflow:hidden;"><span style="display:block; height:100%; width:${Math.min(100, p)}%; background:linear-gradient(90deg, var(--gold), var(--gold-light));"></span></div></div>`;
+      const tile = (l, v, sub) => `<div class="rk-row" style="display:block; text-align:center;"><small style="color:var(--ink-muted);">${l}</small><div style="font-size:22px; font-weight:700;">${v}</div><small style="color:var(--ink-muted);">${sub}</small></div>`;
+      const waTotal = Object.values(d.wa || {}).reduce((a, b) => a + b, 0);
+      let html = `<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:6px 0 4px;">${[
+        tile('Besuche', n, (d.visits7 || 0) + ' in 7 Tagen'),
+        tile('Ø Zeit auf der Seite', mmss(d.avgTime), 'Minuten'),
+        tile('WhatsApp geklickt', d.waVisitors || 0, pct(d.waVisitors || 0, n) + ' % der Besuche'),
+      ].join('')}</div>`;
+      if(!n){ body.innerHTML = html + '<p class="card-sub">Noch keine Besuche. Sobald jemand die Seite öffnet, erscheinen hier die Zahlen.</p>'; return; }
+      const NAMES = { hero: 'Start (Begrüßung)', videos: 'Videos', wir: 'Über uns', galerie: 'Galerie', firma: 'Die Firma', community: 'Community', kontakt: 'Kontakt (ganz unten)' };
+      html += `<h3 style="margin:14px 0 6px; font-size:14px;">Wie weit sie scrollen</h3>` + d.sections.map(s => bar(esc(NAMES[s] || s), `${pct(d.reached[s] || 0, n)} % <small style="color:var(--ink-muted); font-weight:400;">(${d.reached[s] || 0} · Ø ${mmss(d.avgDwell[s])} min)</small>`, pct(d.reached[s] || 0, n))).join('');
+      const stops = d.sections.map(s => ({ s, c: d.lastStop[s] || 0 })).filter(x => x.c).sort((a, b) => b.c - a.c).slice(0, 3);
+      html += `<p class="card-sub" style="margin-top:6px;">Hier hören die meisten auf: ${stops.map(x => `<b>${esc(NAMES[x.s] || x.s)}</b> (${pct(x.c, n)} %)`).join(', ')}.</p>`;
+      const VN = { 'info-dialekt': 'Info-Video Dialekt', 'info-hochdeutsch': 'Info-Video Hochdeutsch', 'mama': 'Mama Business' };
+      html += `<h3 style="margin:14px 0 6px; font-size:14px;">Videos</h3>` + Object.keys(VN).map(k => {
+        const v = (d.videos || {})[k] || { plays: 0 };
+        const info = v.plays ? `Ø ${mmss(v.avgSec)}${v.dur ? ' von ' + mmss(v.dur) : ''} · ${v.half} über die Hälfte · ${v.full} bis zum Ende` : 'noch nicht angeklickt';
+        return bar(`${VN[k]}<br><small style="color:var(--ink-muted);">${info}</small>`, `${v.plays} <small style="color:var(--ink-muted); font-weight:400;">(${pct(v.plays, n)} %)</small>`, pct(v.plays, n));
+      }).join('');
+      const imgs = Object.entries(d.imgs || {}).sort((a, b) => b[1] - a[1]);
+      const maxImg = imgs.length ? imgs[0][1] : 1;
+      html += `<h3 style="margin:14px 0 6px; font-size:14px;">Galerie · ${d.imgVisitors || 0} Besucher haben Bilder geöffnet</h3>` + (imgs.length ? `<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px;">${imgs.map(([f, c]) => `<div style="position:relative; border-radius:10px; overflow:hidden; aspect-ratio:1;"><img src="/img/oaki-kathrin/${esc(f)}-s.jpg" alt="" style="width:100%; height:100%; object-fit:cover; opacity:${0.45 + 0.55 * c / maxImg};"><b style="position:absolute; right:6px; bottom:4px; font-size:15px; text-shadow:0 1px 4px #000;">${c}×</b></div>`).join('')}</div>` : '<p class="card-sub">Noch kein Bild geöffnet.</p>');
+      const WN = { videos: 'Knopf nach den Videos', 'kontakt-dominik': 'Kontakt unten · Dominik', 'kontakt-kathrin': 'Kontakt unten · Kathrin' };
+      if(waTotal) html += `<h3 style="margin:14px 0 6px; font-size:14px;">Welcher WhatsApp-Knopf</h3>` + Object.entries(d.wa).map(([k, c]) => bar(esc(WN[k] || k), c, pct(c, waTotal))).join('');
+      html += `<p class="card-sub" style="margin-top:10px;">${d.viaCouple || 0} Besuche kamen über 1h-methode-couple-mission.netlify.app. Videozeit zählt erst ab jetzt und nur, solange jemand auf der Seite bleibt.</p>`;
+      body.innerHTML = html;
+    } catch(e){}
+  }
+  document.getElementById('lpDays').addEventListener('change', loadLp);
+
   // ============ Geschenk Türchen 6 (Umfrage im Kuvert) ============
   async function loadGeschenk(){
     try {
@@ -1587,6 +1640,7 @@
       loadR200();
       loadRankings();
       loadMsTest();
+      loadLp();
       loadGeschenk();
       loadBooksAdmin();
 

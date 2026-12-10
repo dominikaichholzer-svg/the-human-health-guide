@@ -15,7 +15,7 @@ exports.handler = async function (event) {
     let total = 0, last7 = 0, visits = 0, visits7 = 0, opens = 0, opens7 = 0, offset = 0;
     const since = Date.now() - 7 * 86400000;
     for (;;) {
-      const rows = (await pgrest('ms_test_answers', { query: `select=answers,source,created_at&order=id.asc&limit=1000&offset=${offset}` })) || [];
+      const rows = (await pgrest('ms_test_answers', { query: `source=like.feiertags-tief*&select=answers,source,created_at&order=id.asc&limit=1000&offset=${offset}` })) || [];
       for (const r of rows) {
         const recent = Date.parse(r.created_at) >= since;
         if (r.source === 'feiertags-tief:visit') { visits++; if (recent) visits7++; continue; }
