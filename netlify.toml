@@ -162,3 +162,9 @@
   from = "/jahresplanung"
   to = "/jahresplanung.html"
   status = 200
+
+# Landingpage Kathrin & Dominik unter Wunschadresse
+[[redirects]]
+  from = "/1h-methode-couple-mission"
+  to = "/oaki-kathrin.html"
+  status = 200
