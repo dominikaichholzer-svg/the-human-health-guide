@@ -131,6 +131,7 @@
   .moments{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:6px 0 26px; position:relative; z-index:1; }
   .moments > *{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; display:block; background:#0a211a; }
   .moments .m-big{ grid-column:1 / -1; aspect-ratio:16/9; }
+  .moments .m-tall{ grid-row:span 2; aspect-ratio:auto; height:100%; }
   footer{ padding:28px 0 40px; text-align:center; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); }
 </style>
 </head>
@@ -208,7 +209,7 @@
         <h2>Niemand macht das <em>allein</em></h2>
         <p class="sub">Das Schönste an unserem Weg sind die Menschen rundherum. Unsere Community in Österreich, der Schweiz und Deutschland trägt uns, inspiriert uns und macht jede Woche besonders.</p>
         <div class="moments">
-          <video class="m-big" src="img/oaki-kathrin/event.mp4?v=2" poster="img/oaki-kathrin/event-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Stimmung bei einem unserer Events"></video>
+          <video class="m-tall" src="img/oaki-kathrin/outdoor.mp4" poster="img/oaki-kathrin/outdoor-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Gemeinsames Outdoor-Training"></video>
           <video src="img/oaki-kathrin/gruppe.mp4" poster="img/oaki-kathrin/gruppe-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Unsere Community jubelt gemeinsam"></video>
           <video src="img/oaki-kathrin/team-clip.mp4" poster="img/oaki-kathrin/team-clip-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Kurzes Video vom Team-Shooting"></video>
           <img src="img/oaki-kathrin/team-shooting-s.jpg?v=2" alt="Unser Team beim gemeinsamen Fotoshooting" loading="lazy">
