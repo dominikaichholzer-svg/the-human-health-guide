@@ -132,6 +132,8 @@
   .moments > *{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; display:block; background:#0a211a; }
   .moments .m-big{ grid-column:1 / -1; aspect-ratio:16/9; }
   .moments .m-tall{ grid-row:span 2; aspect-ratio:auto; height:100%; }
+  .after-videos{ margin-top:34px; text-align:center; background:var(--green-soft); border-radius:20px; padding:24px 20px; }
+  .after-videos p{ margin:0 0 14px; font:600 19px var(--serif); }
   footer{ padding:28px 0 40px; text-align:center; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); }
 </style>
 </head>
@@ -162,6 +164,10 @@
       <h2>Hör einfach mal <em>rein</em></h2>
       <p class="sub">Such dir aus, womit du anfangen magst. Danach weißt du, ob dich das neugierig macht.</p>
       <div class="videos" id="videoGrid"></div>
+      <div class="after-videos">
+        <p>Neugierig geworden oder noch Fragen?</p>
+        <a class="btn wa" id="waVideos" target="_blank" rel="noopener" href="https://wa.me/436601284643">Melde dich bei uns</a>
+      </div>
     </div>
   </section>
 
@@ -259,12 +265,14 @@
     { f:'buehne-kathrin', alt:'Kathrin auf der Bühne' },
     { f:'schaukel', alt:'Kathrin und Dominik auf der Schaukel' },
     { f:'event', alt:'Gemeinsam auf einem Event' },
-    { f:'safari', alt:'Auf Safari', big:true },
+    { f:'safari', alt:'Auf Safari' },
     { f:'see', alt:'Am See' },
     { f:'dschungel', alt:'Unterwegs im Grünen' },
     { f:'reise', alt:'Am Flughafen' },
     { f:'training', alt:'Im Gym' },
-    { f:'hund', alt:'Kathrin und Dominik mit Nero', big:true },
+    { f:'gym', alt:'Training mit Freunden' },
+    { f:'spiegel', alt:'Unterwegs am Strand' },
+    { f:'hund', alt:'Kathrin und Dominik mit Nero' },
   ];
   // WhatsApp-Nummern ohne + und ohne Leerzeichen. Leer = Knopf wird nicht angezeigt.
   const CONTACTS = [
@@ -313,6 +321,7 @@
   });
   document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
 
+  document.getElementById('waVideos').href = 'https://wa.me/436601284643?text=' + encodeURIComponent('Hallo Dominik, ich hab mir eure Videos angeschaut und finde es interessant. Ich hätte noch 1-2 Fragen dazu 😊');
   document.getElementById('ctaBtns').innerHTML = CONTACTS.filter(c => c.wa).map(c =>
     `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(c.wa)}?text=${encodeURIComponent(WA_TEXT.replace('{name}', c.name))}">WhatsApp an ${esc(c.name)}</a>`
   ).join('');
