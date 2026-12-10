@@ -57,7 +57,10 @@
   /* Videos */
   .videos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:40px 28px; }
   .vhead{ margin:0 0 14px; padding-left:14px; border-left:4px solid var(--green); }
-  .vhead h3{ font:700 clamp(24px, 3.6vw, 30px)/1.15 var(--serif); margin:4px 0 0; }
+  .vcol{ display:flex; flex-direction:column; }
+  .vcol .vcard{ flex:1; }
+  .vhead{ min-height:62px; }
+  .vhead h3{ font:700 clamp(21px, 2.4vw, 26px)/1.15 var(--serif); margin:4px 0 0; white-space:nowrap; }
   .vfor{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
   .vcol.mama .vhead{ border-left-color:#C77D8A; }
   .vcol.mama .vfor{ color:#A8566A; }
@@ -296,10 +299,8 @@
     <div class="vhead"><span class="vfor">${esc(v.for || '')}</span><h3>${esc(v.head || v.title)}</h3></div>
     <article class="vcard">
       <div class="vframe wide">
-        <button class="vcover thumb" data-i="${i}" aria-label="Video ${esc(v.title)} abspielen" style="background-image:linear-gradient(180deg, rgba(13,42,33,.05) 30%, rgba(13,42,33,.88)), url('https://i.ytimg.com/vi/${esc(v.cover || v.yt)}/hqdefault.jpg')">
+        <button class="vcover thumb" data-i="${i}" aria-label="Video ${esc(v.title)} abspielen" style="background-image:linear-gradient(rgba(13,42,33,.18), rgba(13,42,33,.18)), url('https://i.ytimg.com/vi/${esc(v.cover || v.yt)}/hqdefault.jpg')">
           <span class="play">${playIcon}</span>
-          <b>${esc(v.title)}</b>
-          <span>${esc(v.hint)}</span>
         </button>
       </div>
       <div class="vmeta"><span class="tag">${esc(v.tag)}</span><p>${esc(v.text)}</p></div>
