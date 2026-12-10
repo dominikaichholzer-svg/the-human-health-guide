@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kathrin & Dominik · Schön, dass du da bist</title>
+<meta name="description" content="Ein Team und eine Community, die trägt. Schau dir unsere zwei kurzen Videos an und lern uns kennen.">
+<meta property="og:title" content="Kathrin & Dominik · Schön, dass du da bist">
+<meta property="og:description" content="Ein Team und eine Community, die trägt. Zwei kurze Videos, ganz unverbindlich.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coach Oaki Team">
+<meta property="og:image" content="https://mein-quiz-health.netlify.app/img/oaki-kathrin/hund.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF8F2; --card:#FFFFFF; --ink:#15261E; --muted:#5D6B64; --line:#E8E1D3;
+    --green:#1F5A43; --green-deep:#0D2A21; --green-soft:#E6F0EA; --gold:#D9AE5C; --gold-deep:#A87A2B; --gold-soft:#F6ECD7;
+    --cream:#F7F2E7; --wa:#25D366;
+    --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 22px; }
+
+  /* Hero */
+  .hero{ background:radial-gradient(120% 80% at 85% 0%, rgba(217,174,92,.22), transparent 60%), linear-gradient(170deg, #16443A, var(--green-deep) 80%); color:var(--cream); padding:28px 0 64px; }
+  .brand{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:rgba(247,242,231,.7); padding-bottom:14px; border-bottom:1px solid rgba(247,242,231,.16); }
+  .brand b{ color:var(--cream); }
+  .duo{ display:flex; margin:40px 0 18px; }
+  .avatar{ width:84px; height:84px; border-radius:50%; border:3px solid var(--green-deep); background:var(--gold-soft) center/cover no-repeat; display:grid; place-items:center; font:700 28px var(--serif); color:var(--gold-deep); box-shadow:0 0 0 2px var(--gold); }
+  .avatar + .avatar{ margin-left:-16px; }
+  .eyebrow{ font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  h1{ font-family:var(--serif); font-weight:700; font-size:clamp(38px, 7.5vw, 62px); line-height:1.04; margin:10px 0 16px; text-wrap:balance; }
+  h1 em{ font-style:italic; font-weight:500; color:var(--gold); }
+  .lede{ font-size:18.5px; color:rgba(247,242,231,.86); max-width:52ch; margin:0 0 26px; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 24px; border-radius:14px; border:0; background:var(--gold); color:#21170A; font:700 16px var(--sans); text-decoration:none; cursor:pointer; }
+  .btn.ghost{ background:transparent; color:var(--cream); border:1.5px solid rgba(247,242,231,.5); }
+  .btn.wa{ background:var(--wa); color:#06200F; }
+  .btn:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  .btns{ display:flex; flex-wrap:wrap; gap:12px; }
+
+  section{ padding:64px 0; }
+  section + section{ border-top:1px solid var(--line); }
+  .sec-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  h2{ font-family:var(--serif); font-weight:700; font-size:clamp(28px, 4.6vw, 38px); line-height:1.12; margin:6px 0 10px; text-wrap:balance; }
+  h2 em{ font-style:italic; font-weight:500; color:var(--green); }
+  .sub{ color:var(--muted); margin:0 0 28px; max-width:58ch; font-size:17px; }
+
+  /* Videos */
+  .videos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:40px 28px; }
+  .vhead{ margin:0 0 14px; padding-left:14px; border-left:4px solid var(--green); }
+  .vhead h3{ font:700 clamp(24px, 3.6vw, 30px)/1.15 var(--serif); margin:4px 0 0; }
+  .vfor{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+  .vcol.mama .vhead{ border-left-color:#C77D8A; }
+  .vcol.mama .vfor{ color:#A8566A; }
+  .vcol.mama .tag{ background:#F7E6EA; color:#8E3F53; }
+  .vcol.mama .vcard{ border-color:#EBCBD3; }
+  .vcard{ background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .vframe{ position:relative; aspect-ratio:9/16; background:linear-gradient(170deg, #16443A, var(--green-deep)); }
+  .vframe video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+  .vcover{ position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:22px; color:var(--cream); border:0; width:100%; text-align:left; cursor:pointer; background:linear-gradient(180deg, rgba(13,42,33,0) 35%, rgba(13,42,33,.85)); font:inherit; }
+  .vcover .play{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; background:var(--gold); display:grid; place-items:center; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+  .vcover .play svg{ margin-left:5px; }
+  .vcover b{ font:700 22px var(--serif); line-height:1.2; }
+  .vcover span{ font-size:13.5px; color:rgba(247,242,231,.8); }
+  .vcover.soon{ cursor:default; }
+  .vcover.soon .play{ background:rgba(247,242,231,.18); }
+  .vmeta{ padding:16px 20px 20px; }
+  .tag{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; padding:4px 10px; border-radius:999px; background:var(--green-soft); color:var(--green); }
+  .vmeta p{ margin:8px 0 0; color:var(--muted); font-size:15px; }
+
+  /* About */
+  .people{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; }
+  .person{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
+  .person .avatar{ width:72px; height:72px; font-size:24px; border-color:#fff; }
+  .person h3{ font:700 24px var(--serif); margin:14px 0 2px; }
+  .person .role{ font-size:13.5px; color:var(--gold-deep); font-weight:600; }
+  .person p{ margin:10px 0 0; color:var(--muted); }
+
+  /* Company */
+  .facts{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; }
+  .fact{ background:var(--gold-soft); border-radius:16px; padding:18px; }
+  .fact b{ display:block; font:700 26px var(--serif); color:var(--gold-deep); line-height:1.1; }
+  .fact span{ font-size:14.5px; }
+
+  /* Community */
+  .community{ background:var(--green-deep); color:var(--cream); border-radius:28px; padding:44px 30px; position:relative; overflow:hidden; }
+  .community::after{ content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(217,174,92,.35), transparent 70%); }
+  .community h2{ color:var(--cream); }
+  .community h2 em{ color:var(--gold); }
+  .community .sub{ color:rgba(247,242,231,.82); }
+  .values{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; position:relative; z-index:1; }
+  .values div{ border:1px solid rgba(247,242,231,.18); border-radius:16px; padding:18px; }
+  .values b{ display:block; font-size:16.5px; margin-bottom:4px; color:var(--gold); }
+  .values span{ font-size:15px; color:rgba(247,242,231,.85); }
+  .thanks{ margin:28px 0 0; font:500 italic 21px/1.4 var(--serif); position:relative; z-index:1; }
+
+  /* CTA */
+  .cta{ text-align:center; }
+  .cta .sub{ margin-left:auto; margin-right:auto; }
+  .cta .btns{ justify-content:center; }
+  .small{ font-size:13px; color:var(--muted); margin-top:18px; }
+
+
+  .hero-photo{ width:100%; max-width:420px; aspect-ratio:4/5; border-radius:200px 200px 24px 24px; background:center/cover no-repeat; border:3px solid rgba(217,174,92,.6); margin:34px 0 26px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+  @media (min-width:820px){ .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; } .hero-photo{ margin:40px 0 0; } }
+  .vframe.wide{ aspect-ratio:16/9; }
+  .vcover.thumb{ background-size:cover; background-position:center; }
+  .vframe iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .about{ display:grid; gap:26px; align-items:center; }
+  @media (min-width:760px){ .about{ grid-template-columns:.9fr 1.1fr; } }
+  .about img{ width:100%; border-radius:24px; display:block; }
+  .about p{ margin:0 0 14px; font-size:17px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .chips span{ font-size:13.5px; font-weight:600; padding:6px 12px; border-radius:999px; background:var(--green-soft); color:var(--green); }
+  .gallery{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+  @media (min-width:700px){ .gallery{ grid-template-columns:repeat(4, 1fr); } }
+  .gallery button{ padding:0; border:0; border-radius:16px; overflow:hidden; aspect-ratio:1; cursor:zoom-in; background:var(--line); }
+  .gallery img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+  .gallery button:hover img{ transform:scale(1.05); }
+  .gallery button.big{ grid-column:span 2; aspect-ratio:2/1; }
+  .lightbox{ position:fixed; inset:0; background:rgba(8,20,16,.92); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:88vh; border-radius:14px; }
+  .lightbox button{ position:absolute; background:rgba(247,242,231,.14); color:#fff; border:0; width:48px; height:48px; border-radius:50%; font-size:24px; cursor:pointer; }
+  .lb-close{ top:16px; right:16px; } .lb-prev{ left:12px; top:50%; } .lb-next{ right:12px; top:50%; }
+  .community-photo{ width:100%; border-radius:18px; margin:6px 0 24px; display:block; position:relative; z-index:1; }
+  .moments{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:6px 0 26px; position:relative; z-index:1; }
+  .moments > *{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; display:block; background:#0a211a; }
+  .moments .m-big{ grid-column:1 / -1; aspect-ratio:16/9; }
+  .moments .m-tall{ grid-row:span 2; aspect-ratio:auto; height:100%; }
+  .after-videos{ margin-top:34px; text-align:center; background:var(--green-soft); border-radius:20px; padding:24px 20px; }
+  .after-videos p{ margin:0 0 14px; font:600 19px var(--serif); }
+  footer{ padding:28px 0 40px; text-align:center; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>Kathrin & Dominik</b> · Coach Oaki Team</div>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" style="margin-top:36px">Schön, dass du da bist</div>
+        <h1>Eine Stunde am Tag, ein Team und <em>eine Community</em>, die trägt.</h1>
+        <p class="lede">Wir sind Kathrin und Dominik, viele kennen uns als Couple Mission. Unsere Base ist in Vorarlberg, und die Welt ist unser Zuhause: Wir sind gern und viel auf Reisen. Hier zeigen wir dir in zwei kurzen Videos, was wir machen. Ganz entspannt und unverbindlich.</p>
+        <div class="btns">
+          <a class="btn" href="#videos">Videos anschauen</a>
+          <a class="btn ghost" href="#kontakt">Schreib uns</a>
+        </div>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Kathrin und Dominik" style="background-image:url('img/oaki-kathrin/wir.jpg')"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="videos">
+    <div class="wrap">
+      <div class="sec-eyebrow">Zwei Videos, ein paar Minuten</div>
+      <h2>Hör einfach mal <em>rein</em></h2>
+      <p class="sub">Such dir aus, womit du anfangen magst. Danach weißt du, ob dich das neugierig macht.</p>
+      <div class="videos" id="videoGrid"></div>
+      <div class="after-videos">
+        <p>Neugierig geworden oder noch Fragen?</p>
+        <a class="btn wa" id="waVideos" target="_blank" rel="noopener" href="https://wa.me/436601284643">Melde dich bei uns</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="wir">
+    <div class="wrap">
+      <div class="about">
+        <img src="img/oaki-kathrin/hund.jpg" alt="Kathrin und Dominik mit Nero" loading="lazy">
+        <div>
+          <div class="sec-eyebrow">Über uns</div>
+          <h2>Kathrin & <em>Dominik</em></h2>
+          <p>Wir haben uns bewusst für eine Veränderung entschieden: mehr Zeit für das, was uns wichtig ist, und ein Weg, den wir gemeinsam gehen.</p>
+          <p>Dominik ist seit 2021 dabei, Kathrin seit 2023. Heute bauen wir alles gemeinsam auf, als Team auf Augenhöhe, und zeigen anderen Schritt für Schritt, wie das gehen kann. Ehrlich, persönlich und ohne Druck.</p>
+          <div class="chips"><span>Base in Vorarlberg</span><span>Bewegung & Gesundheit</span><span>Viel auf Reisen</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="wrap">
+      <div class="sec-eyebrow">Ein paar Einblicke</div>
+      <h2>Das sind <em>wir</em></h2>
+      <p class="sub">Auf der Bühne, auf Reisen und zu dritt mit unserem Nero.</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section id="firma">
+    <div class="wrap">
+      <div class="sec-eyebrow">Die Idee dahinter</div>
+      <h2>Die 1-Stunden-Methode, <em>kurz gesagt</em></h2>
+      <p class="sub">Wir arbeiten mit den Produkten von Forever Living rund um Aloe Vera, Gesundheit und Wohlbefinden. Mit einem klaren Plan, eine Stunde am Tag, wann und wo es zu deinem Leben passt.</p>
+      <div class="facts">
+        <div class="fact"><b>1 Stunde</b><span>am Tag, du bestimmst Ort und Zeit</span></div>
+        <div class="fact"><b>Klarer Plan</b><span>Schritt für Schritt, kein Vorwissen nötig</span></div>
+        <div class="fact"><b>Seit 1978</b><span>Forever Living, eigene Aloe-Plantagen, über 160 Länder</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="wrap">
+      <div class="community">
+        <div class="eyebrow">Unser Herzstück</div>
+        <h2>Niemand macht das <em>allein</em></h2>
+        <p class="sub">Das Schönste an unserem Weg sind die Menschen rundherum. Unsere Community in Österreich, der Schweiz und Deutschland trägt uns, inspiriert uns und macht jede Woche besonders.</p>
+        <div class="moments">
+          <video class="m-tall" src="img/oaki-kathrin/outdoor.mp4" poster="img/oaki-kathrin/outdoor-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Gemeinsames Outdoor-Training"></video>
+          <video src="img/oaki-kathrin/gruppe.mp4" poster="img/oaki-kathrin/gruppe-poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="Unsere Community jubelt gemeinsam"></video>
+          <video src="img/oaki-kathrin/team-clip.mp4" poster="img/oaki-kathrin/team-clip-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Kurzes Video vom Team-Shooting"></video>
+          <img src="img/oaki-kathrin/team-shooting-s.jpg?v=2" alt="Unser Team beim gemeinsamen Fotoshooting" loading="lazy">
+          <img src="img/oaki-kathrin/abend-s.jpg?v=2" alt="Gemeinsamer Abend mit dem Team" loading="lazy">
+          <img class="m-big" src="img/oaki-kathrin/messe.jpg?v=2" alt="Gemeinsam am Forever-Stand" loading="lazy">
+        </div>
+        <div class="values">
+          <div><b>Miteinander</b><span>Wir feiern kleine und große Schritte gemeinsam.</span></div>
+          <div><b>Ehrlich</b><span>Kein Druck, keine leeren Floskeln. Jede und jeder entscheidet selbst.</span></div>
+          <div><b>Füreinander da</b><span>Wöchentliche Live-Schulungen, Austausch und Fragen, die immer willkommen sind.</span></div>
+        </div>
+        <p class="thanks">Danke an alle, die diesen Weg mit uns gehen. Ohne euch wäre das alles nur halb so schön.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="cta">
+    <div class="wrap">
+      <div class="sec-eyebrow">Neugierig geworden?</div>
+      <h2>Schreib uns <em>einfach</em></h2>
+      <p class="sub">Du musst nichts vorbereiten. Ein kurzes „Hallo“ reicht, und wir nehmen uns persönlich Zeit für dich und deine Fragen.</p>
+      <div class="btns" id="ctaBtns"></div>
+      <p class="small">Völlig unverbindlich. Wir melden uns nur, wenn du uns schreibst.</p>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lb" aria-hidden="true">
+  <img id="lbImg" alt="">
+  <button class="lb-close" aria-label="Schließen">×</button>
+  <button class="lb-prev" aria-label="Vorheriges Bild">‹</button>
+  <button class="lb-next" aria-label="Nächstes Bild">›</button>
+</div>
+
+<footer>Kathrin & Dominik · unabhängige Forever-Living-Partner · Coach Oaki Team</footer>
+
+<script>
+  // ---- Hier pflegen ----
+  // YouTube-IDs der Videos.
+  const VIDEOS = [
+    { yt: 'ONAnW4uLv3M', for: 'Für alle', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
+    { yt: 'SvC2vM5iQm0', for: 'Speziell für Mamas', head: 'Das Mama Business', kind: 'mama', title: '1hour Mama Business', hint: 'Familie und etwas Eigenes', tag: 'Hochdeutsch · Für Mamas', text: 'Für alle Mamas, die neben dem Familienalltag ein Stück für sich selbst suchen.' },
+  ];
+  // Galerie: Dateien in img/oaki-kathrin/ (Name ohne .jpg). big = doppelt breit.
+  const GALLERY = [
+    { f:'buehne-dominik', alt:'Dominik auf der Bühne' },
+    { f:'buehne-kathrin', alt:'Kathrin auf der Bühne' },
+    { f:'schaukel', alt:'Kathrin und Dominik auf der Schaukel' },
+    { f:'event', alt:'Gemeinsam auf einem Event' },
+    { f:'safari', alt:'Auf Safari' },
+    { f:'see', alt:'Am See' },
+    { f:'dschungel', alt:'Unterwegs im Grünen' },
+    { f:'reise', alt:'Am Flughafen' },
+    { f:'training', alt:'Im Gym' },
+    { f:'gym', alt:'Training mit Freunden' },
+    { f:'spiegel', alt:'Unterwegs am Strand' },
+    { f:'hund', alt:'Kathrin und Dominik mit Nero' },
+  ];
+  // WhatsApp-Nummern ohne + und ohne Leerzeichen. Leer = Knopf wird nicht angezeigt.
+  const CONTACTS = [
+    { name: 'Dominik', wa: '436601284643' },
+    { name: 'Kathrin', wa: '' },
+  ];
+  const WA_TEXT = 'Hallo {name}, ich hab mir eure Seite angeschaut und finde es interessant. Ich hätte noch 1-2 Fragen dazu 😊';
+  // ----------------------
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const playIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#21170A" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+
+  document.getElementById('videoGrid').innerHTML = VIDEOS.map((v, i) => `
+    <div class="vcol ${esc(v.kind || '')}">
+    <div class="vhead"><span class="vfor">${esc(v.for || '')}</span><h3>${esc(v.head || v.title)}</h3></div>
+    <article class="vcard">
+      <div class="vframe wide">
+        <button class="vcover thumb" data-i="${i}" aria-label="Video ${esc(v.title)} abspielen" style="background-image:linear-gradient(180deg, rgba(13,42,33,.05) 30%, rgba(13,42,33,.88)), url('https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg')">
+          <span class="play">${playIcon}</span>
+          <b>${esc(v.title)}</b>
+          <span>${esc(v.hint)}</span>
+        </button>
+      </div>
+      <div class="vmeta"><span class="tag">${esc(v.tag)}</span><p>${esc(v.text)}</p></div>
+    </article>
+    </div>`).join('');
+
+  document.getElementById('videoGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.vcover[data-i]');
+    if (!btn) return;
+    const v = VIDEOS[btn.dataset.i];
+    btn.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+
+  const gal = document.getElementById('gallery');
+  gal.innerHTML = GALLERY.map((g, i) => `<button class="${g.big ? 'big' : ''}" data-i="${i}" aria-label="${esc(g.alt)} vergrößern"><img src="img/oaki-kathrin/${esc(g.f)}-s.jpg" alt="${esc(g.alt)}" loading="lazy"></button>`).join('');
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+  let cur = 0;
+  const show = i => { cur = (i + GALLERY.length) % GALLERY.length; lbImg.src = `img/oaki-kathrin/${GALLERY[cur].f}.jpg`; lbImg.alt = GALLERY[cur].alt; };
+  gal.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; show(+b.dataset.i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); });
+  const close = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); };
+  lb.addEventListener('click', e => {
+    if (e.target.classList.contains('lb-prev')) show(cur - 1);
+    else if (e.target.classList.contains('lb-next')) show(cur + 1);
+    else if (e.target !== lbImg) close();
+  });
+  document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+
+  document.getElementById('waVideos').href = 'https://wa.me/436601284643?text=' + encodeURIComponent('Hallo Dominik, ich hab mir eure Videos angeschaut und finde es interessant. Ich hätte noch 1-2 Fragen dazu 😊');
+  document.getElementById('ctaBtns').innerHTML = CONTACTS.filter(c => c.wa).map(c =>
+    `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(c.wa)}?text=${encodeURIComponent(WA_TEXT.replace('{name}', c.name))}">WhatsApp an ${esc(c.name)}</a>`
+  ).join('');
+</script>
+</body>
+</html>
