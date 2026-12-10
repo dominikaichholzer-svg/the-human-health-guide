@@ -50,7 +50,14 @@
   .sub{ color:var(--muted); margin:0 0 28px; max-width:58ch; font-size:17px; }
 
   /* Videos */
-  .videos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:22px; }
+  .videos{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:40px 28px; }
+  .vhead{ margin:0 0 14px; padding-left:14px; border-left:4px solid var(--green); }
+  .vhead h3{ font:700 clamp(24px, 3.6vw, 30px)/1.15 var(--serif); margin:4px 0 0; }
+  .vfor{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+  .vcol.mama .vhead{ border-left-color:#C77D8A; }
+  .vcol.mama .vfor{ color:#A8566A; }
+  .vcol.mama .tag{ background:#F7E6EA; color:#8E3F53; }
+  .vcol.mama .vcard{ border-color:#EBCBD3; }
   .vcard{ background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
   .vframe{ position:relative; aspect-ratio:9/16; background:linear-gradient(170deg, #16443A, var(--green-deep)); }
   .vframe video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
@@ -241,8 +248,8 @@
   // ---- Hier pflegen ----
   // YouTube-IDs der Videos.
   const VIDEOS = [
-    { yt: 'ONAnW4uLv3M', title: 'Die 1-Stunden-Methode', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
-    { yt: 'SvC2vM5iQm0', title: '1hour Mama Business', hint: 'Familie und etwas Eigenes', tag: 'Hochdeutsch · Für Mamas', text: 'Für alle Mamas, die neben dem Familienalltag ein Stück für sich selbst suchen.' },
+    { yt: 'ONAnW4uLv3M', for: 'Für alle', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
+    { yt: 'SvC2vM5iQm0', for: 'Speziell für Mamas', head: 'Das Mama Business', kind: 'mama', title: '1hour Mama Business', hint: 'Familie und etwas Eigenes', tag: 'Hochdeutsch · Für Mamas', text: 'Für alle Mamas, die neben dem Familienalltag ein Stück für sich selbst suchen.' },
   ];
   // Galerie: Dateien in img/oaki-kathrin/ (Name ohne .jpg). big = doppelt breit.
   const GALLERY = [
@@ -271,6 +278,8 @@
   const playIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#21170A" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 
   document.getElementById('videoGrid').innerHTML = VIDEOS.map((v, i) => `
+    <div class="vcol ${esc(v.kind || '')}">
+    <div class="vhead"><span class="vfor">${esc(v.for || '')}</span><h3>${esc(v.head || v.title)}</h3></div>
     <article class="vcard">
       <div class="vframe wide">
         <button class="vcover thumb" data-i="${i}" aria-label="Video ${esc(v.title)} abspielen" style="background-image:linear-gradient(180deg, rgba(13,42,33,.05) 30%, rgba(13,42,33,.88)), url('https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg')">
@@ -280,7 +289,8 @@
         </button>
       </div>
       <div class="vmeta"><span class="tag">${esc(v.tag)}</span><p>${esc(v.text)}</p></div>
-    </article>`).join('');
+    </article>
+    </div>`).join('');
 
   document.getElementById('videoGrid').addEventListener('click', e => {
     const btn = e.target.closest('.vcover[data-i]');
