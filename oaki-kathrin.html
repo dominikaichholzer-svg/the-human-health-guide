@@ -10,7 +10,12 @@
 <meta property="og:description" content="Ein Team und eine Community, die trägt. Zwei kurze Videos, ganz unverbindlich.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coach Oaki Team">
-<meta property="og:image" content="https://mein-quiz-health.netlify.app/img/oaki-kathrin/hund.jpg">
+<meta property="og:image" content="https://mein-quiz-health.netlify.app/og/oaki-kathrin.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kathrin & Dominik: Eine Stunde am Tag, ein Team und eine Community, die trägt.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mein-quiz-health.netlify.app/og/oaki-kathrin.jpg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -146,7 +151,7 @@
       <div>
         <div class="eyebrow" style="margin-top:36px">Schön, dass du da bist</div>
         <h1>Eine Stunde am Tag, ein Team und <em>eine Community</em>, die trägt.</h1>
-        <p class="lede">Wir sind Kathrin und Dominik, viele kennen uns als Couple Mission. Unsere Base ist in Vorarlberg, und die Welt ist unser Zuhause: Wir sind gern und viel auf Reisen. Hier zeigen wir dir in zwei kurzen Videos, was wir machen. Ganz entspannt und unverbindlich.</p>
+        <p class="lede">Wir sind Kathrin und Dominik, viele kennen uns als Couple Mission. Unsere Base ist in Vorarlberg, und die Welt ist unser Zuhause: Wir sind gern und viel auf Reisen. Hier zeigen wir dir in kurzen Videos, was wir machen. Ganz entspannt und unverbindlich.</p>
         <div class="btns">
           <a class="btn" href="#videos">Videos anschauen</a>
           <a class="btn ghost" href="#kontakt">Schreib uns</a>
@@ -160,7 +165,7 @@
 <main>
   <section id="videos">
     <div class="wrap">
-      <div class="sec-eyebrow">Zwei Videos, ein paar Minuten</div>
+      <div class="sec-eyebrow">Ein paar Minuten, ganz entspannt</div>
       <h2>Hör einfach mal <em>rein</em></h2>
       <p class="sub">Such dir aus, womit du anfangen magst. Danach weißt du, ob dich das neugierig macht.</p>
       <div class="videos" id="videoGrid"></div>
@@ -256,7 +261,8 @@
   // ---- Hier pflegen ----
   // YouTube-IDs der Videos.
   const VIDEOS = [
-    { yt: 'ONAnW4uLv3M', for: 'Für alle', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
+    { yt: 'ONAnW4uLv3M', for: 'Für alle · Im Dialekt', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Oaki erzählt, auf gut Österreichisch', tag: 'Im Dialekt', text: 'Kurz und ehrlich: was wir eigentlich machen und warum wir dabei sind.' },
+    { yt: '8CZs_ITJDJU', cover: 'ONAnW4uLv3M', for: 'Für alle · Hochdeutsch', head: 'Das Info-Video', kind: 'info', title: 'Die 1-Stunden-Methode', hint: 'Das gleiche Video auf Hochdeutsch', tag: 'Hochdeutsch', text: 'Der gleiche Inhalt auf Hochdeutsch, ideal für Deutschland und die Schweiz.' },
     { yt: 'SvC2vM5iQm0', for: 'Speziell für Mamas', head: 'Das Mama Business', kind: 'mama', title: '1hour Mama Business', hint: 'Familie und etwas Eigenes', tag: 'Hochdeutsch · Für Mamas', text: 'Für alle Mamas, die neben dem Familienalltag ein Stück für sich selbst suchen.' },
   ];
   // Galerie: Dateien in img/oaki-kathrin/ (Name ohne .jpg). big = doppelt breit.
@@ -290,7 +296,7 @@
     <div class="vhead"><span class="vfor">${esc(v.for || '')}</span><h3>${esc(v.head || v.title)}</h3></div>
     <article class="vcard">
       <div class="vframe wide">
-        <button class="vcover thumb" data-i="${i}" aria-label="Video ${esc(v.title)} abspielen" style="background-image:linear-gradient(180deg, rgba(13,42,33,.05) 30%, rgba(13,42,33,.88)), url('https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg')">
+        <button class="vcover thumb" data-i="${i}" aria-label="Video ${esc(v.title)} abspielen" style="background-image:linear-gradient(180deg, rgba(13,42,33,.05) 30%, rgba(13,42,33,.88)), url('https://i.ytimg.com/vi/${esc(v.cover || v.yt)}/hqdefault.jpg')">
           <span class="play">${playIcon}</span>
           <b>${esc(v.title)}</b>
           <span>${esc(v.hint)}</span>
