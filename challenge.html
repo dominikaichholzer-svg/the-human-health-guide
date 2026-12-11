@@ -664,7 +664,10 @@
   .plogo{ background:#fff; display:flex; align-items:center; justify-content:center; padding:34px 28px 26px; border-bottom:1px solid var(--line, #e6e3da); }
   .plogo img{ width:min(78%, 300px); height:auto; display:block; }
   .pteam{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:14px 0 4px; }
-  .pteam button{ aspect-ratio:2/3; border:0; padding:0; border-radius:14px; background:#eee center 20%/cover no-repeat; cursor:zoom-in; }
+  .pteam > div{ display:flex; flex-direction:column; gap:2px; text-align:center; }
+  .pteam b{ font:600 13px/1.25 var(--sans); color:var(--forest); margin-top:6px; }
+  .pteam small{ font-size:11.5px; line-height:1.3; color:var(--muted); } .pteam small.o{ color:var(--forest2); font-weight:600; }
+  .pteam button{ width:100%; aspect-ratio:2/3; border:0; padding:0; border-radius:14px; background:#eee center 20%/cover no-repeat; cursor:zoom-in; }
 </style>
 </head>
 <body>
@@ -974,8 +977,12 @@
       wa:{ phone:'+436766357957', text:'Hallo Nico, ich mache gerade die C9 Neujahrs-Challenge und würde gern bei deinem Outdoor-Training mitmachen!' } },
     { cat:'physio', place:'Wolfurt · Dornbirn', name:'Dreivital', sub:'Physiotherapie & Massage', img:'/img/challenge/partner/dreivital/vero.jpg', pos:'50% 25%',
       logo:'/img/challenge/partner/dreivital/logo.svg',
-      team:['/img/challenge/partner/dreivital/vero.jpg', '/img/challenge/partner/dreivital/team-1.jpg', '/img/challenge/partner/dreivital/team-2.jpg'],
-      text:'Dein Zentrum für Physiotherapie und Gesundheit. Das Dreivital-Team arbeitet nach der FOI-Methode und schaut sich deinen Körper als Ganzes an, mit sanften Techniken und Übungen für mehr Beweglichkeit im Alltag.',
+      team:[
+        { img:'/img/challenge/partner/dreivital/vero.jpg', n:'Veronica Rummer', r:'Physiotherapeutin & Mentalcoachin', o:'Dornbirn & Wolfurt' },
+        { img:'/img/challenge/partner/dreivital/kai.jpg', n:'Kai Neunhäuserer', r:'Physiotherapeut', o:'Wolfurt' },
+        { img:'/img/challenge/partner/dreivital/felix.jpg', n:'Felix Kruijen', r:'Physiotherapeut', o:'Wolfurt' },
+      ],
+      text:'Dein Zentrum für Physiotherapie und Gesundheit in Vorarlberg. Das Team rund um Veronica, Kai und Felix arbeitet nach der FOI-Methode und schaut sich deinen Körper als Ganzes an, mit sanften Techniken und Übungen für mehr Beweglichkeit im Alltag. Ihr Anspruch: ein echtes Miteinander auf Augenhöhe.',
       offer:['Physiotherapie mit ärztlicher Verordnung oder privat','Massage','Kinesio-Taping-Workshops zum Selberlernen'],
       addresses:[{ t:'Wolfurt', a:'Achstraße 46, 6922 Wolfurt' }, { t:'Dornbirn', a:'Bildgasse 18, 6850 Dornbirn' }],
       phone:'+43 699 14416655', email:'v.rummer@dreivital.at', website:'https://dreivital.at', instagram:'dreivital.at' },
@@ -1409,8 +1416,8 @@
       : `<div class="pph pph-${esc(p.cat)} big"><span class="mono">${esc(p.name.replace(/[^A-Za-zÄÖÜ]/g, '').slice(0, 1))}</span><small>${esc(p.sub || c.t || '')}</small></div>`;
     $('sheetBody').innerHTML = `${head}
       <div class="bd"><span class="tag">${c.icon || ''} ${esc(c.t || 'Partner')}${p.place ? ` · ${esc(p.place)}` : ''}</span><h2>${esc(p.name)}</h2>${p.org ? `<p class="mini" style="margin-top:-4px">${esc(p.org)}</p>` : ''}<p>${esc(p.text)}</p>
-      ${p.team ? `<div class="pteam">${p.team.map(t => `<button type="button" data-flyer="${esc(t)}" style="background-image:url('${esc(t)}')" aria-label="Foto vergrößern"></button>`).join('')}</div>` : ''}
       <div class="pbtns">${btns.join('')}</div>
+      ${p.team ? `<h4>Das Team</h4><div class="pteam">${p.team.map(t => `<div><button type="button" data-flyer="${esc(t.img)}" style="background-image:url('${esc(t.img)}')" aria-label="Foto von ${esc(t.n)} vergrößern"></button><b>${esc(t.n)}</b><small>${esc(t.r)}</small><small class="o">${esc(t.o)}</small></div>`).join('')}</div>` : ''}
       ${p.offer ? `<h4>Das Angebot</h4><ul class="offer">${p.offer.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
       ${rows.length ? `<h4>Kontakt & Infos</h4><ul class="pinfo">${rows.join('')}</ul>` : ''}</div>`;
     $('sheet').classList.add('open'); $('sheet').querySelector('.modal').scrollTop = 0;
