@@ -163,6 +163,12 @@
   to = "/jahresplanung.html"
   status = 200
 
+# Infoseite Laura Rissi
+[[redirects]]
+  from = "/laura"
+  to = "/laura.html"
+  status = 200
+
 # Landingpage Kathrin & Dominik unter Wunschadresse
 [[redirects]]
   from = "/sandra"
