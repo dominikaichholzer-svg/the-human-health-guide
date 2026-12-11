@@ -661,6 +661,10 @@
   .yt .tx{ display:flex; flex-direction:column; gap:3px; min-width:0; }
   .yt b{ font:600 15px/1.25 var(--sans); }
   .yt small{ font-size:12px; color:var(--muted); }
+  .plogo{ background:#fff; display:flex; align-items:center; justify-content:center; padding:34px 28px 26px; border-bottom:1px solid var(--line, #e6e3da); }
+  .plogo img{ width:min(78%, 300px); height:auto; display:block; }
+  .pteam{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:14px 0 4px; }
+  .pteam button{ aspect-ratio:2/3; border:0; padding:0; border-radius:14px; background:#eee center 20%/cover no-repeat; cursor:zoom-in; }
 </style>
 </head>
 <body>
@@ -968,12 +972,13 @@
       flyer:'/img/advent/nico-outdoor-training.jpg',
       times:'Dienstag und Donnerstag 18 Uhr, Freitag 13:30 Uhr', addresses:[{ t:'Wolfurt', a:'Kreuzstraße 4, 6922 Wolfurt' }], phone:'+43 676 6357957',
       wa:{ phone:'+436766357957', text:'Hallo Nico, ich mache gerade die C9 Neujahrs-Challenge und würde gern bei deinem Outdoor-Training mitmachen!' } },
-    { cat:'physio', place:'Wolfurt · Dornbirn', name:'Dreivital', sub:'Physiotherapie & Massage',
+    { cat:'physio', place:'Wolfurt · Dornbirn', name:'Dreivital', sub:'Physiotherapie & Massage', img:'/img/challenge/partner/dreivital/vero.jpg', pos:'50% 25%',
+      logo:'/img/challenge/partner/dreivital/logo.svg',
+      team:['/img/challenge/partner/dreivital/vero.jpg', '/img/challenge/partner/dreivital/team-1.jpg', '/img/challenge/partner/dreivital/team-2.jpg'],
       text:'Dein Zentrum für Physiotherapie und Gesundheit. Das Dreivital-Team arbeitet nach der FOI-Methode und schaut sich deinen Körper als Ganzes an, mit sanften Techniken und Übungen für mehr Beweglichkeit im Alltag.',
       offer:['Physiotherapie mit ärztlicher Verordnung oder privat','Massage','Kinesio-Taping-Workshops zum Selberlernen'],
-      times:'Terminvereinbarung Montag bis Freitag 8 bis 12 Uhr',
       addresses:[{ t:'Wolfurt', a:'Achstraße 46, 6922 Wolfurt' }, { t:'Dornbirn', a:'Bildgasse 18, 6850 Dornbirn' }],
-      phone:'+43 5522 31027', email:'office@dreivital.at', website:'https://dreivital.at', instagram:'dreivital.at' },
+      phone:'+43 699 14416655', email:'v.rummer@dreivital.at', website:'https://dreivital.at', instagram:'dreivital.at' },
     { cat:'yoga', place:'Vorarlberg', name:'Sarah Blenke · pranAmore', sub:'Yoga & Face Yoga', img:'/img/challenge/partner/sarah-blenke.jpg', pos:'52% 30%',
       text:'Sarah ist zertifizierte Yoga-, Meditations- und Achtsamkeitstrainerin. Mit pranAmore möchte sie dich inspirieren, gut mit deiner eigenen Energie umzugehen und in Balance zu kommen.',
       offer:['Prana Flow Yoga und Inside Flow','Face Yoga: Übungen für die Gesichtsmuskulatur','Yoga Trance Dance','Achtsamkeit und Meditation'],
@@ -1400,10 +1405,11 @@
     (p.addresses || []).forEach(x => rows.push(`<li>${ico('pin')}<span>${esc(x.a)}</span></li>`));
     if(p.phone) rows.push(`<li>${ico('phone')}<span>${esc(p.phone)}</span></li>`);
     if(p.email) rows.push(`<li>${ico('mail')}<span>${esc(p.email)}</span></li>`);
-    const head = p.img ? `<div class="img" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>`
+    const head = p.logo ? `<div class="plogo"><img src="${esc(p.logo)}" alt="${esc(p.name)}"></div>` : p.img ? `<div class="img" style="background-image:url('${esc(p.img)}')${p.pos ? `;background-position:${esc(p.pos)}` : ''}"></div>`
       : `<div class="pph pph-${esc(p.cat)} big"><span class="mono">${esc(p.name.replace(/[^A-Za-zÄÖÜ]/g, '').slice(0, 1))}</span><small>${esc(p.sub || c.t || '')}</small></div>`;
     $('sheetBody').innerHTML = `${head}
       <div class="bd"><span class="tag">${c.icon || ''} ${esc(c.t || 'Partner')}${p.place ? ` · ${esc(p.place)}` : ''}</span><h2>${esc(p.name)}</h2>${p.org ? `<p class="mini" style="margin-top:-4px">${esc(p.org)}</p>` : ''}<p>${esc(p.text)}</p>
+      ${p.team ? `<div class="pteam">${p.team.map(t => `<button type="button" data-flyer="${esc(t)}" style="background-image:url('${esc(t)}')" aria-label="Foto vergrößern"></button>`).join('')}</div>` : ''}
       <div class="pbtns">${btns.join('')}</div>
       ${p.offer ? `<h4>Das Angebot</h4><ul class="offer">${p.offer.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
       ${rows.length ? `<h4>Kontakt & Infos</h4><ul class="pinfo">${rows.join('')}</ul>` : ''}</div>`;
