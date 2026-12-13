@@ -746,7 +746,14 @@
   'use strict';
   // ================= EINSTELLUNGEN =================
   // Starttag der Gruppe (Tag 1). Tag 2 öffnet am Tag danach usw. Gerechnet wird in Wiener Zeit.
-  const START = '2027-01-30';
+  // Eigener Start für einzelne Kundinnen: Link mit ?start=JJJJ-MM-TT (z. B. ?start=2026-12-14).
+  // Der Start wird am Handy gemerkt, falls sie die Seite später ohne ?start öffnet.
+  const START = (() => {
+    const ok = (v) => /^20\d\d-\d\d-\d\d$/.test(v || '') && !isNaN(Date.parse(v + 'T12:00:00Z'));
+    const q = new URLSearchParams(location.search).get('start');
+    try { if(ok(q)) localStorage.setItem('c9:start', q); const m = localStorage.getItem('c9:start'); if(ok(m) && Date.now() - Date.parse(m + 'T12:00:00Z') < 20 * 86400000) return m; } catch(e) { if(ok(q)) return q; }
+    return '2027-01-30';
+  })();
   // Ab diesem Tag kommt einmal am Tag das F15-Pop-up (bis Tag 9).
   const F15_FROM = 4;
 
