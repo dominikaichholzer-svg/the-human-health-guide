@@ -685,7 +685,7 @@
     }
     if(d.share){
       const url = location.origin + getfitUrl();
-      acts.push(`<a class="btn" data-track="webinar" data-day="${day}" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Hey du 😊 ich bin gerade über etwas gestolpert und hab gleich an dich gedacht: Am 28.12. um 20:00 Uhr gibt es ein kostenloses Online-Webinar, wie man leichter ins neue Jahr startet. Klingt spannend, oder? Schau mal rein: ${url}`)}">📲 Webinar-Link weiterleiten</a>`);
+      acts.push(`<a class="btn" data-track="webinar" data-day="${day}" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Hey du 😊 ich mach gerade bei einem Online-Adventskalender mit, der echt spannend ist. Heute ging es darum, wie ich ins neue Jahr starten möchte. Dazu gibt es eine Infoseite, die ich mir angeschaut hab und sehr spannend finde. Darum wollte ich sie dir mal schicken. Was hältst du davon? ${url}`)}">📲 Webinar-Link weiterleiten</a>`);
       acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Screenshot zum C9-Gewinnspiel aus Türchen 17: Ich hab den Webinar-Link an 5 Menschen weitergeleitet.`)}">📸 Screenshot an ${esc(partner.name)} schicken</a>`);
       acts.push(`<a class="btn ghost" data-track="webinar" data-day="${day}" href="${getfitUrl()}" target="_blank" rel="noopener">👀 Webinarseite ansehen</a>`);
     }
