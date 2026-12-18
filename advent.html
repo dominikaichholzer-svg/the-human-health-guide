@@ -477,7 +477,7 @@
       <ol class="how"><li>Tipp unten auf <b>„Loswort an {name} schicken“</b>.</li><li>Das Loswort lautet <b>ÖLE</b>.</li><li><b>Die ersten 4</b>, die das Loswort schicken, gewinnen je ein Produkt von Elain.</li></ol>
       <div class="chance">🌿 Schnell sein lohnt sich: die ersten 4 gewinnen<span>Gezählt wird über alle Adventskalender zusammen, nach der Uhrzeit deiner WhatsApp-Nachricht. Dieses Gewinnspiel ist extra und zählt nicht zu deinen Losen für Geschenkboxen und Städtetrip.</span></div>
       <p>Schau dich gern auf Elains Webseite um, dort findest du ihren Shop und ihre Aromawelt.</p>`,
-      loswort:'ÖLE', flyer:{ src:'/img/advent/nature-by-elain.jpg', alt:'Webseite Nature by Elain', note:'Bild antippen zum Vergrößern' }, link:{ href:'https://naturebyelain.at/', label:'🌿 Zur Webseite von Nature by Elain' },
+      loswort:'ÖLE', hero:{ img:'/img/advent/nature-by-elain-logo.jpg', name:'Nature by Elain' }, link:{ href:'https://naturebyelain.at/', label:'🌿 Zur Webseite von Nature by Elain' },
       tease:'Noch <b>4 Mal schlafen</b> bis Türchen 24, dem größten Geschenk 🎁 Und denk an deine Lose: Einsendeschluss fürs Gewinnspiel ist der 24.12.' },
     { t:'rabatt', prod:'gel', title:'Für einen frischen Start in den Tag', body:`<p>Das Aloe Vera Gel zum Trinken, pur oder mit Frucht, als kleines Morgenritual. Ein Glas am Morgen, mehr braucht es nicht.</p>`,
       clip:{ n:4, src:'/img/advent/c9-teaser-4.mp4', poster:'/img/advent/c9-teaser-4.jpg', text:'Sie sucht nach einem Weg. Was sie wohl eintippt? Morgen geht es weiter.' },
@@ -639,7 +639,7 @@
     renderGrid();
     const P = d.prod ? PRODUCTS[d.prod] : null;
     // Bild oben: Produktfoto (beim Quiz und Mini-Test erst nach der Antwort), sonst ein Motiv
-    const heroImg = (d.t !== 'quiz' && d.t !== 'raten' && P && P.img) ? P : (d.img ? PRODUCTS[d.img] : null);
+    const heroImg = d.hero || ((d.t !== 'quiz' && d.t !== 'raten' && P && P.img) ? P : (d.img ? PRODUCTS[d.img] : null));
     const kind = d.t === 'special' ? 'Geschenk-Türchen' : d.t === 'rabatt' ? 'Angebot' : LABEL[d.t];
     const num = `<div class="num"><b>${day}</b><span>${wdOf(day)} ${day}.12. · ${kind}</span></div>`;
     const badge = (d.t === 'special' || d.share) ? '' : hasProducts(d) ? `<span class="badge">−15 %</span>` : '';
