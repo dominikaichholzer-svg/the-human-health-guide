@@ -477,7 +477,7 @@
       <ol class="how"><li>Tipp unten auf <b>„Loswort an {name} schicken“</b>.</li><li>Das Loswort lautet <b>ÖLE</b>.</li><li><b>Die ersten 4</b>, die das Loswort schicken, gewinnen je ein Produkt von Elain.</li></ol>
       <div class="chance">🌿 Schnell sein lohnt sich: die ersten 4 gewinnen<span>Gezählt wird über alle Adventskalender zusammen, nach der Uhrzeit deiner WhatsApp-Nachricht. Dieses Gewinnspiel ist extra und zählt nicht zu deinen Losen für Geschenkboxen und Städtetrip.</span></div>
       <p>Schau dich gern auf Elains Webseite um, dort findest du ihren Shop und ihre Aromawelt.</p>`,
-      loswort:'ÖLE', link:{ href:'https://naturebyelain.at/', label:'🌿 Zur Webseite von Nature by Elain' },
+      loswort:'ÖLE', flyer:{ src:'/img/advent/nature-by-elain.jpg', alt:'Webseite Nature by Elain', note:'Bild antippen zum Vergrößern' }, link:{ href:'https://naturebyelain.at/', label:'🌿 Zur Webseite von Nature by Elain' },
       tease:'Noch <b>4 Mal schlafen</b> bis Türchen 24, dem größten Geschenk 🎁 Und denk an deine Lose: Einsendeschluss fürs Gewinnspiel ist der 24.12.' },
     { t:'rabatt', prod:'gel', title:'Für einen frischen Start in den Tag', body:`<p>Das Aloe Vera Gel zum Trinken, pur oder mit Frucht, als kleines Morgenritual. Ein Glas am Morgen, mehr braucht es nicht.</p>`,
       clip:{ n:4, src:'/img/advent/c9-teaser-4.mp4', poster:'/img/advent/c9-teaser-4.jpg', text:'Sie sucht nach einem Weg. Was sie wohl eintippt? Morgen geht es weiter.' },
@@ -663,7 +663,7 @@
       if(d.gift === 'haut') html += `<div id="hautBox"></div>`;
       if(d.tool) html += `<div class="tool">${d.tool}</div>`;
       if(d.webinar) html += webinarInvite(true);
-      if(d.flyer) html += `<a class="flyer" href="${d.flyer.src}" target="_blank" rel="noopener"><img src="${d.flyer.src}" alt="${esc(d.flyer.alt)}" loading="lazy"></a><p class="note" style="text-align:center; margin-top:6px;">🔍 Flyer antippen zum Vergrößern</p>`;
+      if(d.flyer) html += `<a class="flyer" href="${d.flyer.src}" target="_blank" rel="noopener"><img src="${d.flyer.src}" alt="${esc(d.flyer.alt)}" loading="lazy"></a><p class="note" style="text-align:center; margin-top:6px;">🔍 ${d.flyer.note || 'Flyer antippen zum Vergrößern'}</p>`;
       if(d.gift === 'gutschein') html += voucherHtml() + fill(d.after || '');
       if(d.clip && d.clip.full) html += clipHtml(d.clip);
       if(d.c9) html += c9Html();
