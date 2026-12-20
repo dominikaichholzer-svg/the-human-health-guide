@@ -163,6 +163,12 @@
   .chance span{ font-size:13.5px; font-weight:600; }
   .scratch{ position:relative; height:130px; margin:14px 0 4px; border-radius:18px; overflow:hidden; background:var(--cream); color:#1F3A2F; display:flex; align-items:center; justify-content:center; text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.3); }
   .scratch .sw small{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#A8322A; }
+  .game{ position:relative; height:380px; margin:14px 0 4px; border-radius:18px; overflow:hidden; background:linear-gradient(180deg,#0E2E3B 0%,#1B4A5A 60%,#2C6170 100%); box-shadow:0 10px 26px rgba(0,0,0,.3); touch-action:none; user-select:none; -webkit-user-select:none; }
+  .game canvas{ position:absolute; inset:0; width:100%; height:100%; }
+  .game .ghud{ position:absolute; top:10px; left:12px; right:12px; display:flex; justify-content:space-between; font-family:var(--mono); font-size:13px; color:var(--cream); pointer-events:none; }
+  .game .gstart{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(11,38,32,.55); }
+  .game .gstart[hidden]{ display:none; }
+  .game .gstart small{ color:var(--muted); font-size:13px; }
   .scratch .sw b{ font-family:var(--serif); font-size:30px; font-weight:600; }
   .scratch canvas{ position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
   ol.hints{ list-style:none; padding:0; margin:8px 0 10px; }
@@ -329,9 +335,9 @@
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   // Typen: tipp, ritual, quiz, typ, foto, rabatt, rezept, geschenk, neustart, gewinn, wunsch, special
-  const LABEL = { tipp:'Tipp', ritual:'Ritual', quiz:'Quiz', typ:'Mini-Test', foto:'Foto', rabatt:'−15 %', rezept:'Rezept', beratung:'Beratung', geschenk:'Geschenk', neustart:'Neustart', gewinn:'Gewinn', wunsch:'Wunsch', special:'Geschenk', danke:'Danke', rubbel:'Rubbel-Los', raten:'Rätsel' };
+  const LABEL = { tipp:'Tipp', ritual:'Ritual', quiz:'Quiz', typ:'Mini-Test', foto:'Foto', rabatt:'−15 %', rezept:'Rezept', beratung:'Beratung', geschenk:'Geschenk', neustart:'Neustart', gewinn:'Gewinn', wunsch:'Wunsch', special:'Geschenk', danke:'Danke', rubbel:'Rubbel-Los', raten:'Rätsel', spiel:'Spiel' };
   // Motiv oben im Türchen, wenn es kein Produktbild gibt
-  const ICON = { tipp:'💡', ritual:'🕯️', quiz:'🧩', typ:'✨', foto:'📸', rabatt:'🛍️', rezept:'🍪', beratung:'💬', geschenk:'🎀', neustart:'✨', gewinn:'🏆', wunsch:'🌟', special:'🎁', danke:'❤️', rubbel:'🎟️', raten:'🔍' };
+  const ICON = { tipp:'💡', ritual:'🕯️', quiz:'🧩', typ:'✨', foto:'📸', rabatt:'🛍️', rezept:'🍪', beratung:'💬', geschenk:'🎀', neustart:'✨', gewinn:'🏆', wunsch:'🌟', special:'🎁', danke:'❤️', rubbel:'🎟️', raten:'🔍', spiel:'❄️' };
   const VOUCHER_UNTIL = '23.01.2027';
 
   // Produkte mit Bild, Infos und Anwendung (Angaben laut Forever Living Products)
@@ -479,7 +485,7 @@
       <p>Schau dich gern auf Elains Webseite um, dort findest du ihren Shop und ihre Aromawelt.</p>`,
       loswort:'ÖLE', hero:{ img:'/img/advent/nature-by-elain-logo.jpg', name:'Nature by Elain' }, link:{ href:'https://naturebyelain.at/', label:'🌿 Zur Webseite von Nature by Elain' },
       tease:'Noch <b>4 Mal schlafen</b> bis Türchen 24, dem größten Geschenk 🎁 Und denk an deine Lose: Einsendeschluss fürs Gewinnspiel ist der 24.12.' },
-    { t:'rabatt', prod:'gel', title:'Für einen frischen Start in den Tag', body:`<p>Das Aloe Vera Gel zum Trinken, pur oder mit Frucht, als kleines Morgenritual. Ein Glas am Morgen, mehr braucht es nicht.</p>`,
+    { t:'spiel', icon:'❄️', title:'Fang die Schneeflocken!', body:`<p>Heute ist Wintersonnwende, der kürzeste Tag des Jahres. Ab morgen werden die Tage wieder länger ☀️</p><p>Zeit für ein kleines Spiel: Du hast <b>30 Sekunden</b>. Tipp so viele Schneeflocken an, wie du erwischst. <b>Goldene Sterne</b> zählen 3 Punkte. Du kannst so oft spielen, wie du willst.</p><p>Schaffst du <b>55 Punkte oder mehr</b>, bekommst du <b>1 Los</b> für den Lostopf 🎟️</p>`,
       clip:{ n:4, src:'/img/advent/c9-teaser-4.mp4', poster:'/img/advent/c9-teaser-4.jpg', text:'Sie sucht nach einem Weg. Was sie wohl eintippt? Morgen geht es weiter.' },
       tease:'Noch <b>3 Mal schlafen</b>: Hinter Türchen 24 wartet ein Dankeschön, das sich richtig lohnt.' },
     { t:'wunsch', title:'Dein Wunsch für 2027', body:`<p>Was wünschst du dir für das neue Jahr, ganz für dich? Mehr Ruhe, mehr Energie, mehr Zeit mit Menschen, die dir guttun?</p><p>Schreib deinen Wunsch an {name}. Wer ihn aufschreibt, nimmt ihn ernster. Und er ist ein Los im Gewinnspiel.</p>`,
@@ -591,7 +597,7 @@
     6:'Der Nikolaus hat etwas für dich 🎅', 7:'Morgen bist du dran: Zeig deinen Winter 📸', 8:'Geschenkideen, die wirklich ankommen 🎀', 9:'Etwas für Bewegung … und gratis 🏋️',
     10:'Dein Wohlfühl-Abend wartet 🛁', 11:'Eine Frage zu deiner Haut ✨', 12:'Halbzeit! Ein Geschenk, passend zu dir 🎁', 13:'Morgen will {name} etwas von dir sehen 🎄',
     14:'Etwas zum Backen, mit viel Eiweiß 🍪', 15:'Morgen startet ein kleiner Film 🎬', 16:'Was steckt eigentlich hinter C9? 💡', 17:'Ein Gewinnspiel mit großem Preis, und Teil 2 vom Film 🎁',
-    18:'Etwas für deinen Bauch vor den Feiertagen 🎄', 19:'Ein Rätsel mit drei Hinweisen, und Teil 3 vom Film 🔍', 20:'Ein Duft-Gewinnspiel aus Vorarlberg 🌿', 21:'Ein Glas am Morgen, und Teil 4 vom Film 🥤',
+    18:'Etwas für deinen Bauch vor den Feiertagen 🎄', 19:'Ein Rätsel mit drei Hinweisen, und Teil 3 vom Film 🔍', 20:'Ein Duft-Gewinnspiel aus Vorarlberg 🌿', 21:'Ein Spiel zum kürzesten Tag, und Teil 4 vom Film ❄️',
     22:'Dein Wunsch für 2027, und Teil 5 vom Film 🌟', 23:'Das Ende vom Film 🎬', 24:'Dein größtes Geschenk ⭐' };
   function nextImg(d){
     if(d.t === 'special' || d.t === 'raten' || d.c9) return null;
@@ -655,6 +661,8 @@
       html += fill(d.intro || '') + `<p><b>${esc(d.q)}</b></p><div class="opts" id="typOpts">${d.opts.map((o, i) => `<button type="button" data-opt="${i}">${esc(o.a)}</button>`).join('')}</div><div id="typAfter"></div>`;
     } else if(d.t === 'rubbel'){
       html += fill(d.body || '') + `<div class="scratch" id="scratch"><div class="sw"><small>Dein Glückswort</small><b>${esc(luckyWord(d))}</b></div><canvas id="scratchCv"></canvas></div><div id="rubAfter"></div>`;
+    } else if(d.t === 'spiel'){
+      html += fill(d.body || '') + `<div class="game" id="game"><canvas id="gameCv"></canvas><div class="ghud"><span>⏱ <b id="gTime">30</b> s</span><span>❄️ <b id="gScore">0</b> Punkte</span></div><div class="gstart" id="gStart"><button class="btn" type="button" id="gGo">❄️ Spiel starten</button><small id="gBest"></small></div></div><div id="gameAfter"></div>`;
     } else if(d.t === 'raten'){
       html += fill(d.body || '') + `<ol class="hints" id="hints">${d.hints.map((h, i) => `<li${i ? ' hidden' : ''}>${esc(h)}</li>`).join('')}</ol><button type="button" class="pill" id="nextHint">🔍 Nächster Hinweis</button>
         <p style="margin-top:14px;"><b>Was bin ich?</b></p><div class="opts" id="ratOpts">${d.opts.map((o, i) => `<button type="button" data-opt="${i}">${esc(o)}</button>`).join('')}</div><div id="ratAfter"></div>`;
@@ -706,7 +714,7 @@
 
     // Unten immer: Rabatt-Hinweis (bei Produkten) und Shop-Knopf
     let foot = '';
-    if(d.gift !== 'halbzeit' && d.gift !== 'haut' && !d.share && !d.noShop && !['quiz', 'typ', 'rubbel', 'raten'].includes(d.t)){
+    if(d.gift !== 'halbzeit' && d.gift !== 'haut' && !d.share && !d.noShop && !['quiz', 'typ', 'rubbel', 'raten', 'spiel'].includes(d.t)){
       const main = hasProducts(d);
       if(main && d.gift !== 'gutschein' && !d.c9) foot += dealHtml();
       const sb = shopBtn(day, main);
@@ -773,6 +781,7 @@
     }
     if(d.t === 'rubbel') setupScratch(d, day);
     if(d.t === 'raten') setupRaten(d, day, P);
+    if(d.t === 'spiel') setupGame(d, day);
     if(d.gift === 'haut') renderHaut(day);
   }
 
@@ -831,6 +840,65 @@
     cv.addEventListener('pointermove', rub);
     cv.addEventListener('pointerup', () => { down = false; if(!done) check(); });
     cv.addEventListener('pointercancel', () => { down = false; });
+  }
+
+  // ---------- Türchen 21: Schneeflocken fangen ----------
+  function setupGame(d, day){
+    const box = $('game'), cv = $('gameCv'), BEST = 'advent2026-spiel-' + slug;
+    const w = box.clientWidth, h = box.clientHeight, r = window.devicePixelRatio || 1;
+    cv.width = w * r; cv.height = h * r;
+    const c = cv.getContext('2d'); c.scale(r, r);
+    let best = 0; try { best = Number(localStorage.getItem(BEST)) || 0; } catch(e){}
+    const showBest = () => { $('gBest').textContent = best ? `Dein bester Punktestand: ${best}` : ''; };
+    showBest();
+    let items = [], pops = [], score = 0, running = false, t0 = 0, last = 0, spawn = 0, raf = 0;
+    const DUR = 30000;
+    function add(now){
+      const star = Math.random() < .12, size = star ? 30 : 24 + Math.random() * 14;
+      const prog = (now - t0) / DUR;
+      items.push({ x: 20 + Math.random() * (w - 40), y: -30, s: size, star, v: (star ? 120 : 70) + Math.random() * 60 + prog * 110, drift: (Math.random() - .5) * 40, a: Math.random() * 6 });
+    }
+    function draw(now){
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const left = Math.max(0, DUR - (now - t0));
+      $('gTime').textContent = Math.ceil(left / 1000);
+      spawn -= dt;
+      if(spawn <= 0){ add(now); spawn = Math.max(.22, .6 - (now - t0) / DUR * .35); }
+      c.clearRect(0, 0, w, h);
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      items.forEach(o => { o.y += o.v * dt; o.a += dt * 2; o.x += Math.sin(o.a) * o.drift * dt; c.font = `${o.s}px serif`; c.fillText(o.star ? '⭐' : '❄️', o.x, o.y); });
+      items = items.filter(o => o.y < h + 30);
+      pops.forEach(p => { p.t += dt; c.globalAlpha = Math.max(0, 1 - p.t * 2); c.fillStyle = '#E8C26A'; c.font = '700 18px Inter, sans-serif'; c.fillText('+' + p.n, p.x, p.y - p.t * 40); });
+      c.globalAlpha = 1; pops = pops.filter(p => p.t < .5);
+      if(left <= 0) return end();
+      raf = requestAnimationFrame(draw);
+    }
+    function start(){
+      items = []; pops = []; score = 0; spawn = 0; running = true;
+      $('gScore').textContent = '0'; $('gStart').hidden = true; $('gameAfter').innerHTML = '';
+      t0 = last = performance.now(); raf = requestAnimationFrame(draw);
+    }
+    function end(){
+      running = false; cancelAnimationFrame(raf); c.clearRect(0, 0, w, h);
+      const isBest = score > best;
+      if(isBest){ best = score; try { localStorage.setItem(BEST, String(best)); } catch(e){} }
+      showBest(); $('gGo').textContent = '🔁 Nochmal spielen'; $('gStart').hidden = false;
+      const ok = best >= 55;
+      $('gameAfter').innerHTML = `<div class="result"><div class="rk">Zeit ist um!</div><div class="rn">${score} Punkte</div><p>${isBest ? 'Neuer Bestwert! ' : ''}${ok ? `Geschafft, 55 Punkte oder mehr! Schick deinen besten Punktestand (${best}) an ${esc(partner.name)}, dann bist du mit einem Los dabei.` : `Für ein Los brauchst du 55 Punkte. Dir fehlen noch ${55 - best}. Probier's gleich nochmal!`}</p></div>
+        ${ok ? `<div class="actions"><a class="btn wa" data-track="quiz" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, mein Punktestand beim Schneeflocken-Spiel (Türchen ${day}): ${best} Punkte ❄️`)}">❄️ Punktestand an ${esc(partner.name)} schicken (1 Los)</a></div>` : ''}`;
+    }
+    cv.addEventListener('pointerdown', e => {
+      if(!running) return; e.preventDefault();
+      const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      for(let i = items.length - 1; i >= 0; i--){
+        const o = items[i];
+        if(Math.hypot(o.x - x, o.y - y) < o.s * .5 + 16){
+          const n = o.star ? 3 : 1; score += n; $('gScore').textContent = score;
+          pops.push({ x: o.x, y: o.y, n, t: 0 }); items.splice(i, 1); break;
+        }
+      }
+    });
+    $('gGo').addEventListener('click', start);
   }
 
   // ---------- Türchen 19: Errate das Produkt ----------
@@ -928,6 +996,7 @@
   $('howBtn').addEventListener('click', () => showSheet(`<h2>So kommst du in den Lostopf</h2>
     <ol class="how"><li><b>Rubbel-Los und Rätsel:</b> In Türchen 3 rubbelst du dein Glückswort frei, in Türchen 19 errätst du aus 3 Antworten ein Produkt und bekommst dafür ein Lösungswort. Glückswort und Lösungswort schickst du an ${esc(partner.name)}.</li>
     <li><b>Fotos:</b> In den Türchen 7 und 13 schickst du ein Foto an ${esc(partner.name)}. In Türchen 13 zählt ein Selfie mit Christbaum und einem Forever-Produkt in der Hand doppelt (2 Lose).</li>
+    <li><b>Schneeflocken-Spiel:</b> In Türchen 21 schickst du deinen Punktestand an ${esc(partner.name)}. Ab 55 Punkten bekommst du ein Los.</li>
     <li><b>Wunsch:</b> In Türchen 22 schickst du deinen Wunsch für 2027.</li>
     <li><b>Detektiv-Aufgabe:</b> Die Uhrzeit auf dem Handy im Film (Türchen 15 bis 23) schickst du an ${esc(partner.name)}.</li></ol>
     <p>Jede Einsendung ist ein Los, das Christbaum-Selfie mit Produkt zählt doppelt. So kommst du auf bis zu 7 Lose. Beim Rätsel bekommst du das Lösungswort, sobald du richtig getippt hast. Mitmachen bis 24.12.</p>
@@ -936,7 +1005,7 @@
     <p><b>Hauptpreis Städtetrip:</b> Wer bei ${esc(partner.name)} die meisten Lose hat, kommt ins Finale. Unter allen Finalistinnen und Finalisten aus allen Adventskalendern wird ein 2-tägiger Städtetrip für 2 Personen verlost. Teilnahme kostenlos und ohne Kauf.</p>`));
   $('termsBtn').addEventListener('click', () => showSheet(`<h2>Teilnahmebedingungen</h2>
     <p><b>Veranstaltet</b> wird die Verlosung der Geschenkboxen von der Person, die dir diesen Kalender geschickt hat (${esc(partner.name)}), der Hauptpreis vom Coach Oaki Team, jeweils als unabhängige Forever-Partnerinnen und -Partner. Das Gewinnspiel steht in keiner Verbindung zu Meta, WhatsApp oder Forever Living Products.</p>
-    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jedes Lösungswort aus dem Rätsel (Türchen 19), jedes eigene Foto (Türchen 7, 13; ein Selfie mit Christbaum und einem Forever-Produkt in der Hand in Türchen 13 zählt als 2 Lose), den Wunsch für 2027 (Türchen 22) und die Uhrzeit aus dem Film (Türchen 15 bis 23), höchstens 7 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr.</p>
+    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jedes Lösungswort aus dem Rätsel (Türchen 19), jedes eigene Foto (Türchen 7, 13; ein Selfie mit Christbaum und einem Forever-Produkt in der Hand in Türchen 13 zählt als 2 Lose), den Punktestand aus dem Schneeflocken-Spiel ab 55 Punkten (Türchen 21), den Wunsch für 2027 (Türchen 22) und die Uhrzeit aus dem Film (Türchen 15 bis 23), höchstens 7 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr.</p>
     <p><b>Geschenkboxen:</b> Die Auslosung findet am 27.12.${YEAR} unter allen Losen bei ${esc(partner.name)} statt. Zu gewinnen sind ${esc(PRIZE)} von ${esc(partner.name)}.</p>
     <p><b>Hauptpreis:</b> Ein 2-tägiger Städtetrip für 2 Personen. Jede Partnerin, die einen Adventskalender verschickt hat, benennt die Person mit den meisten Losen bei ihr für das Finale (bei Gleichstand entscheidet das Los). Unter allen Finalistinnen und Finalisten lost das Coach Oaki Team bis 31.12.${YEAR} den Städtetrip aus. Reiseziel und Termin werden mit der Gewinnerin oder dem Gewinner abgestimmt.</p>
     <p><b>C9-Gewinnspiel (Türchen 17):</b> eigenes Gewinnspiel, unabhängig von den Losen oben. Teilnahme: Den Link zum kostenlosen Webinar vom 28.12.${YEAR} an 5 Personen weiterleiten und einen Screenshot davon bis 27.12.${YEAR}, 23:59 Uhr, per WhatsApp an ${esc(partner.name)} schicken. Eine Teilnahme pro Person, kostenlos und ohne Kauf. Das C9-Paket stellt das Coach Oaki Team. Die Ziehung findet am 28.12.${YEAR} direkt nach dem Webinar unter allen gültigen Einsendungen aus allen Adventskalendern statt; jede Partnerin meldet dafür ihre Einsendungen an das Coach Oaki Team. Bitte leite den Link nur an Menschen weiter, die sich darüber freuen.</p>
