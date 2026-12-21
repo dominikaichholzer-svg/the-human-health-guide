@@ -130,6 +130,12 @@
   status = 200
 
 # Geschenk aus Türchen 6 (QR-Code im Kuvert), nur Dominiks Seite
+# Weihnachtsgeschenk für Adventskalender-Kunden (Aloe Lips, Alofa, Body Lotion)
+[[redirects]]
+  from = "/weihnachtsgeschenk"
+  to = "/weihnachtsgeschenk.html"
+  status = 200
+
 [[redirects]]
   from = "/geschenk"
   to = "/geschenk.html"
