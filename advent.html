@@ -252,6 +252,7 @@
   .door.extra .n::before{ font-size:64px; right:0; bottom:auto; top:0; }
   .door.extra.opened .xt{ color:#1F3A2F; }
   .trip{ margin:26px 0 14px; padding:22px 18px; border-radius:20px; text-align:center; color:#fff; background:linear-gradient(160deg, #C8453B, #8E2620); border:2px solid var(--gold); box-shadow:0 10px 28px rgba(200,69,59,.4); }
+  .tripline{ margin:12px 0 16px; padding:12px 14px; border-radius:14px; border:2px solid var(--gold); background:#A8322A; color:#fff; font-size:16px; line-height:1.4; } .tripline b{ color:#FFE7A8; }
   .trip .te{ display:block; font-size:52px; line-height:1; margin-bottom:10px; }
   .trip > b{ display:block; font-family:var(--serif); font-size:30px; line-height:1.15; color:#FFE7A8; }
   .trip p{ margin:12px 0 0; color:#fff; } .trip strong{ display:block; margin:8px 0 4px; font-family:var(--serif); font-size:36px; line-height:1.1; color:#FFE7A8; }
@@ -502,13 +503,14 @@
       tease:'<b>Morgen ist Heiligabend</b>: In Türchen 24 warten Weihnachtspost und das Ende vom Film ⭐' },
     { t:'special', noShop:true, title:'Frohe Weihnachten! ❤️', body:`<p>24 Türchen, 24 Mal ein paar Minuten nur für dich. {name} sagt <b>Danke</b>: für jede Nachricht, jedes Foto und jeden Wunsch. Schön, dass du dabei warst!</p>
       <div class="chance">👼 Psst … halt die Augen offen!<span>In den nächsten Tagen kommt das Christkind bei dir vorbei und bringt dir ein kleines Dankeschön von {name}.</span></div>`,
-      clip:{ full:true, src:'/img/advent/c9-video.mp4', poster:'/img/advent/c9-video.jpg', text:'Und so geht der Film aus! Jetzt weißt du, was sie gefunden hat. Ton an! 🔊 Hast du die Uhrzeit auf dem Handy entdeckt? Schick sie <b>noch heute</b> an {name}, das ist 1 Los mehr.' }, uhrzeit:true,
+      clip:{ full:true, src:'/img/advent/c9-video.mp4', poster:'/img/advent/c9-video.jpg', text:'Und so geht der Film aus! Jetzt weißt du, was sie gefunden hat. Ton an! 🔊' },
       after:`<p>Und jetzt: Handy weglegen, Kerzen anzünden und die Zeit mit deinen Liebsten genießen. {name} wünscht dir und deiner Familie <b>wunderschöne Weihnachtstage</b> 🎄</p>
       <p>Am 27.12. lost {name} die Geschenkboxen aus, und hier geht noch ein großes Türchen auf. Wer ins Finale um den Städtetrip kommt, steht nach dem Webinar am 28.12. fest.</p>` },
   ];
   // Extra-Türchen nach Weihnachten: großes Feld ganz unten im Kalender
   const EXTRA_DAY = 27;
-  const EXTRA = { t:'special', icon:'🎁', share:true, webinar:true, dabei:true, title:'Gewinne 1 von 2 C9-Paketen', body:`<p>Hattest du schöne Weihnachten? <b>Heute ist der letzte Tag</b> für das C9-Gewinnspiel:</p>
+  const EXTRA = { t:'special', icon:'🎁', share:true, webinar:true, dabei:true, title:'Gewinne 1 von 2 C9-Paketen', body:`<div class="tripline">✈️ <b>+1 Extra-Los für den Städtetrip</b>, wenn du morgen live beim Webinar dabei bist</div>
+      <p>Hattest du schöne Weihnachten? <b>Heute ist der letzte Tag</b> für das C9-Gewinnspiel:</p>
       <ol class="how"><li>Tipp unten auf <b>„Webinar-Link weiterleiten“</b>.</li><li>Schick den Link an <b>5 Menschen</b>, die sich darüber freuen.</li><li>Mach einen <b>Screenshot</b> und schick ihn <b>heute bis 23:59 Uhr</b> an {name}.</li></ol>
       <p>Coach Oaki verlost die 2 C9-Pakete morgen direkt nach dem Webinar. Du hast deinen Screenshot schon bei Türchen 17 geschickt? Dann bist du bereits im Lostopf.</p>`,
     body2:`<div class="trip"><span class="te">✈️</span><b>Mehr Chance auf den Städtetrip!</b><p>Sei morgen, <b>Mo, 28.12. um 20:00 Uhr</b>, live beim kostenlosen Webinar dabei und hol dir <strong>+1 Extra-Los</strong> für den Städtetrip für 2 Personen.</p></div>
@@ -579,7 +581,7 @@
       if(opened.includes(day)) cls.push('opened');
       if(day === EXTRA_DAY){
         cls.push('extra');
-        return `<button type="button" class="${cls.join(' ')}" data-day="${day}" aria-label="Extra-Türchen ${day}"><span class="t">Extra-Türchen</span><span class="n">${day}</span><span class="xt">${isOpenable(day) ? 'Deine Chance auf 1 von 2 C9-Paketen' : 'Nach Weihnachten wartet noch eine große Überraschung'}</span><span class="d">${wdOf(day)} ${day}.12.</span></button>`;
+        return `<button type="button" class="${cls.join(' ')}" data-day="${day}" aria-label="Extra-Türchen ${day}"><span class="t">Extra-Türchen</span><span class="n">${day}</span><span class="xt">${isOpenable(day) ? '2 C9-Pakete gewinnen und +1 Extra-Los für den Städtetrip' : 'Nach Weihnachten wartet noch eine große Überraschung'}</span><span class="d">${wdOf(day)} ${day}.12.</span></button>`;
       }
       return `<button type="button" class="${cls.join(' ')}" data-day="${day}" aria-label="Türchen ${day}"><span class="t">${LABEL[d.t]}</span><span class="n">${day}</span><span class="d">${wdOf(day)} ${day}.12.</span></button>`;
     }).join('');
@@ -718,7 +720,6 @@
       acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich hab heute über deinen Shop bestellt und hätte gern meinen gratis Aloe Lips aus Türchen 12.`)}">💬 Bestellt? Kurz ${esc(partner.name)} Bescheid geben</a>`);
     }
     if(d.share && !d.body2) acts.push(...shareActs(d, day));
-    if(d.uhrzeit) acts.push(`<a class="btn wa" data-track="quiz" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, die Uhrzeit auf dem Handy im Film ist: `)}">🔎 Uhrzeit an ${esc(partner.name)} schicken (1 Los)</a>`);
     const items = d.items || (d.img && PRODUCTS[d.img] && PRODUCTS[d.img].items);
     if(items) acts.push(`<button class="btn ghost" type="button" data-info="${items.join(',')}" data-back="${day}">ℹ️ Infos zu den Produkten ansehen</button>`);
     if(d.t === 'foto' && d.foto2) acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Selfie mit Christbaum und Forever-Produkt zu Türchen ${day} für das Gewinnspiel (2 Lose):`)}">🤳 Selfie mit Produkt schicken (2 Lose)</a>`);
