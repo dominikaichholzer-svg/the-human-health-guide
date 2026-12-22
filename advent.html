@@ -503,7 +503,7 @@
       after:`<p>Und jetzt: Handy weglegen, Kerzen anzünden und die Zeit mit deinen Liebsten genießen. {name} wünscht dir und deiner Familie <b>wunderschöne Weihnachtstage</b> 🎄</p>
       <p>Am 27.12. lost {name} die Geschenkboxen aus und schickt die aktivste Teilnehmerin ins Finale um den Städtetrip. Und am selben Tag geht hier noch ein großes Türchen auf.</p>` },
   ];
-  // Extra-Türchen nach Weihnachten: großes Feld über dem Kalender
+  // Extra-Türchen nach Weihnachten: großes Feld ganz unten im Kalender
   const EXTRA_DAY = 27;
   const EXTRA = { t:'special', icon:'🎁', share:true, webinar:true, dabei:true, title:'Morgen ist es so weit!', body:`<p>Hattest du schöne Weihnachten? Morgen, <b>Mo, 28.12. um 20:00 Uhr</b>, geht es weiter mit dem kostenlosen Webinar.</p>
       <div class="chance">🎁 Direkt nach dem Webinar: eine Geschenks-Aktion, die es noch nie gegeben hat!<span>Was es ist, erfährst du nur live. Sei dabei und bleib bis zum Schluss.</span></div>`,
@@ -568,7 +568,7 @@
   const fill = (html) => html.replace(/\{name\}/g, esc(partner.name));
 
   function renderGrid(){
-    $('grid').innerHTML = [EXTRA_DAY, ...DOORS.map((_, i) => i + 1)].map(day => {
+    $('grid').innerHTML = [...DOORS.map((_, i) => i + 1), EXTRA_DAY].map(day => {
       const d = doorOf(day), iso = isoOf(day);
       const cls = ['door', 'type-' + d.t];
       if(!isOpenable(day)) cls.push('locked');
