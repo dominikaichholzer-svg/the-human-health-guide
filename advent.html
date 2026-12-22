@@ -200,6 +200,9 @@
   .clip p{ margin:6px 0 12px; font-size:15px; line-height:1.45; }
   .clip video{ display:block; width:100%; max-width:300px; margin:0 auto; aspect-ratio:9/16; border-radius:14px; background:#000; object-fit:cover; }
   .clip.full video{ max-width:340px; }
+  .clip + p{ margin-top:18px; }
+  .clip .doc b{ display:block; padding:9px 12px; border-radius:12px; background:var(--gold); color:#2A1D05; font-size:18px; line-height:1.25; }
+  .clip .doc span{ display:block; margin-top:8px; font-size:20px; font-weight:700; }
   .tease p{ margin:0; font-size:14.5px; line-height:1.5; }
 
   /* Ergebnis Mini-Test */
@@ -491,9 +494,9 @@
     { t:'wunsch', title:'Dein Wunsch für 2027', body:`<p>Was wünschst du dir für das neue Jahr, ganz für dich? Mehr Ruhe, mehr Energie, mehr Zeit mit Menschen, die dir guttun?</p><p>Schreib deinen Wunsch an {name}. Wer ihn aufschreibt, nimmt ihn ernster. Und er ist ein Los im Gewinnspiel.</p>`,
       clip:{ n:5, src:'/img/advent/c9-teaser-5.mp4', poster:'/img/advent/c9-teaser-5.jpg', text:'Drei Fragen, drei Häkchen. Und das Ergebnis? Zeigt dir {name} <b>übermorgen in Türchen 24</b>. 👀' },
       tease:'<b>Übermorgen</b> öffnest du das letzte und größte Geschenk-Türchen ⭐' },
-    { t:'neustart', prod:'c9', c9:true, webinar:true, dabei:true, title:'Gemeinsam leicht ins neue Jahr', body:`<p>Die Feiertage genießen und danach wieder gut in Schwung kommen: Das geht leichter mit einer Gruppe. {name} lädt dich zu zwei Terminen ein:</p>
+    { t:'neustart', prod:'c9', noShop:true, webinar:true, dabei:true, icon:'👩‍⚕️', title:'Eine Ärztin hat eine Nachricht für dich', body:`<p>Die Feiertage genießen und danach wieder gut in Schwung kommen: Das geht leichter mit einer Gruppe. {name} lädt dich zu zwei Terminen ein:</p>
       <ul class="kit"><li><b>Mo, 28.12. um 20:00 Uhr: kostenloses Webinar.</b> Online, mit 4 Expertinnen und Experten und Platz für deine Fragen.</li><li><b>Sa, 30.01.: gemeinsamer Gruppenstart.</b> 9 Tage C9 Neujahrs-Challenge mit klarem Tagesplan, WhatsApp-Gruppe, persönlicher Begleitung und Rezeptbuch.</li></ul>`, survey:true,
-      clip:{ expert:'Rahel · Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', poster:'/img/advent/rahel-webinar.jpg', text:'Rahel ist eine der 4 Expertinnen und Experten im Webinar. Hier hat sie eine Nachricht für dich. Ton an! 🔊' },
+      clip:{ expert:'Rahel', role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', poster:'/img/advent/rahel-webinar.jpg', text:'Sie ist eine der 4 Expertinnen und Experten im Webinar am 28.12. Ton an! 🔊' },
       tease:'<b>Morgen ist Heiligabend</b>: In Türchen 24 warten dein Dankeschön-Gutschein und das Ende vom Film ⭐' },
     { t:'special', gift:'gutschein', title:'Danke, dass du dabei warst ❤️', body:`<p>24 Türchen, 24 Mal Zeit für dich. Als Dankeschön hat {name} hier dein größtes Geschenk:</p>`,
       clip:{ full:true, src:'/img/advent/c9-video.mp4', poster:'/img/advent/c9-video.jpg', text:'Und so geht der Film aus! Jetzt weißt du, was sie gefunden hat. Ton an! 🔊 Hast du die Uhrzeit auf dem Handy entdeckt? Schick sie <b>noch heute</b> an {name}, das ist 1 Los mehr.' }, uhrzeit:true,
@@ -591,7 +594,7 @@
     const v = c.full || c.expert
       ? `<video src="${c.src}" poster="${c.poster}" controls playsinline preload="none"></video>`
       : `<video src="${c.src}" poster="${c.poster}" autoplay muted loop playsinline preload="metadata"></video>`;
-    if(c.expert) return `<div class="clip full"><div class="ck">🎬 ${esc(c.expert)}</div><p>${fill(c.text)}</p>${v}</div>`;
+    if(c.expert) return `<div class="clip full"><div class="doc"><b>👩‍⚕️ ${esc(c.role)}</b><span>${esc(c.expert)}</span></div><p>${fill(c.text)}</p>${v}</div>`;
     const hunt = c.hunt ? `<div class="chance" style="text-align:left; margin:14px 0 0;">🔎 <b>Detektiv-Aufgabe:</b> Schau in allen Teilen genau hin! <b>Welche Uhrzeit zeigt das Handy im Film?</b> Schick sie bis 24.12. an ${esc(partner.name)} = <b>1 Los mehr</b><span>Ein Tipp: Ab Teil 4 (Türchen 21) hast du eine gute Chance.</span></div>` : '';
     return hunt ? `<div class="clip"><div class="ck">🎬 Teil 1 von 6</div><p>${fill(c.text)}</p>${v}${hunt}${webinarInvite(false)}</div>` : `<div class="clip${c.full ? ' full' : ''}"><div class="ck">${c.full ? '🎬 Teil 6 von 6 · Das ganze Video' : '🎬 Teil ' + c.n + ' von 6'}</div><p>${fill(c.text)}</p>${v}${webinarInvite(!!c.full)}</div>`;
   }
@@ -603,7 +606,7 @@
     18:'Etwas für deinen Bauch vor den Feiertagen 🎄', 19:'Ein Rätsel mit drei Hinweisen, und Teil 3 vom Film 🔍', 20:'Ein Duft-Gewinnspiel aus Vorarlberg 🌿', 21:'Ein Spiel zum kürzesten Tag, und Teil 4 vom Film ❄️',
     22:'Dein Wunsch für 2027, und Teil 5 vom Film 🌟', 23:'Eine Ärztin hat eine Nachricht für dich 👩‍⚕️', 24:'Dein größtes Geschenk, und das Ende vom Film ⭐' };
   function nextImg(d){
-    if(d.t === 'special' || d.t === 'raten' || d.c9) return null;
+    if(d.t === 'special' || d.t === 'raten' || (d.clip && d.clip.expert)) return null;
     const P = d.prod ? PRODUCTS[d.prod] : (d.img ? PRODUCTS[d.img] : null);
     return P && P.img ? P.img : null;
   }
@@ -631,11 +634,6 @@
   }
   const teaseHtml = (d) => d.tease ?`<div class="tease"><span>⏳</span><p>${fill(d.tease)}</p></div>` : '';
 
-  function c9Html(){
-    return `<div class="save"><div class="big">Du sparst <b>15 %</b></div><div class="plus">+ <b>Surprise Starter-Set</b> geschenkt</div><div class="till">bei Bestellung bis 31.12. über den Link von ${esc(partner.name)}</div></div>
-      <div class="friend"><div class="fh">👯 Bring a Friend</div><div class="fb">Ihr beide <b>20 %</b></div><p>Bestellst du gemeinsam mit einer Freundin, bekommt ihr beide 20 % statt 15 % und jede ihr Starter-Set. Und ihr macht die 9 Tage zusammen.</p>
-      <a class="btn wa" data-track="angebot" data-day="23" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, wir sind zu zweit und hätten gern das C9 mit Bring a Friend (je 20 %) aus Türchen 23.`)}">👯 Mit Freundin bei ${esc(partner.name)} melden</a></div>`;
-  }
   function voucherHtml(){
     return `<div class="voucher"><div class="vk">Gutschein</div><div class="vp">−30 %</div><div class="vt">auf deine nächste Bestellung ab 100&nbsp;€</div><div class="vu">gültig bis ${VOUCHER_UNTIL} · bei ${esc(partner.name)}</div></div>
       <p class="note" style="text-align:center;">So löst du ihn ein: Mach einen Screenshot von diesem Gutschein und schick ihn ${esc(partner.name)} vor deiner Bestellung. Einmal pro Person, nicht mit anderen Rabatten kombinierbar.</p>`;
@@ -648,10 +646,10 @@
     renderGrid();
     const P = d.prod ? PRODUCTS[d.prod] : null;
     // Bild oben: Produktfoto (beim Quiz und Mini-Test erst nach der Antwort), sonst ein Motiv
-    const heroImg = d.hero || ((d.t !== 'quiz' && d.t !== 'raten' && P && P.img) ? P : (d.img ? PRODUCTS[d.img] : null));
+    const heroImg = (d.clip && d.clip.expert) ? null : d.hero || ((d.t !== 'quiz' && d.t !== 'raten' && P && P.img) ? P : (d.img ? PRODUCTS[d.img] : null));
     const kind = d.t === 'special' ? 'Geschenk-Türchen' : d.t === 'rabatt' ? 'Angebot' : LABEL[d.t];
     const num = `<div class="num"><b>${day}</b><span>${wdOf(day)} ${day}.12. · ${kind}</span></div>`;
-    const badge = (d.t === 'special' || d.share) ? '' : hasProducts(d) ? `<span class="badge">−15 %</span>` : '';
+    const badge = (d.t === 'special' || d.share || d.noShop) ? '' : hasProducts(d) ? `<span class="badge">−15 %</span>` : '';
     const close = `<button class="x" type="button" data-close aria-label="Schließen">×</button>`;
     let html = heroImg
       ? `<div class="hero${heroImg.contain ? ' contain' : ' full'}"><img src="${heroImg.img}" alt="${esc(heroImg.name)}">${num}${badge}${close}</div>`
@@ -670,15 +668,14 @@
       html += fill(d.body || '') + `<ol class="hints" id="hints">${d.hints.map((h, i) => `<li${i ? ' hidden' : ''}>${esc(h)}</li>`).join('')}</ol><button type="button" class="pill" id="nextHint">🔍 Nächster Hinweis</button>
         <p style="margin-top:14px;"><b>Was bin ich?</b></p><div class="opts" id="ratOpts">${d.opts.map((o, i) => `<button type="button" data-opt="${i}">${esc(o)}</button>`).join('')}</div><div id="ratAfter"></div>`;
     } else {
+      if(d.clip && d.clip.expert) html += clipHtml(d.clip);
       html += fill(d.body || '');
       if(d.gift === 'haut') html += `<div id="hautBox"></div>`;
       if(d.tool) html += `<div class="tool">${d.tool}</div>`;
-      if(d.clip && d.clip.expert) html += clipHtml(d.clip);
       if(d.webinar) html += webinarInvite(true);
       if(d.dabei) html += `<div class="actions"><a class="btn wa" data-track="webinar" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, DABEI! Ich möchte beim kostenlosen Webinar am 28.12. um 20:00 Uhr dabei sein und mehr über den Gruppenstart am 30.01. erfahren. Schickst du mir bitte den Zugangslink?`)}">🙋‍♀️ Ich bin beim Webinar dabei</a></div>`;
       if(d.flyer) html += `<a class="flyer" href="${d.flyer.src}" target="_blank" rel="noopener"><img src="${d.flyer.src}" alt="${esc(d.flyer.alt)}" loading="lazy"></a><p class="note" style="text-align:center; margin-top:6px;">🔍 ${d.flyer.note || 'Flyer antippen zum Vergrößern'}</p>`;
       if(d.gift === 'gutschein') html += voucherHtml() + clipHtml(d.clip) + fill(d.after || '');
-      if(d.c9) html += c9Html();
       if(d.gal) html += galHtml(d);
       if(P && d.t !== 'special') html += prodHtml(P);
     }
@@ -720,7 +717,7 @@
     let foot = '';
     if(d.gift !== 'halbzeit' && d.gift !== 'haut' && !d.share && !d.noShop && !['quiz', 'typ', 'rubbel', 'raten', 'spiel'].includes(d.t)){
       const main = hasProducts(d);
-      if(main && d.gift !== 'gutschein' && !d.c9) foot += dealHtml();
+      if(main && d.gift !== 'gutschein') foot += dealHtml();
       const sb = shopBtn(day, main);
       if(sb) acts[main ? 'unshift' : 'push'](sb);
     }
@@ -939,7 +936,6 @@
     const k = [];
     if(d.prod) k.push(d.prod);
     if(d.img && PRODUCTS[d.img]) k.push(...(PRODUCTS[d.img].items || [d.img]));
-    if(d.c9) k.push('c9');
     return k.filter(x => PRODUCTS[x] && PRODUCTS[x].facts);
   }
   function unlockedKeys(){
