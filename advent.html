@@ -234,15 +234,6 @@
   .friend p{ font-size:14.5px; }
   .friend .btn{ width:100%; }
 
-  /* Gutschein Türchen 24 */
-  .voucher{ position:relative; text-align:center; margin:16px 0 10px; padding:24px 16px; border-radius:20px; color:#2A1D05;
-    background: radial-gradient(260px 120px at 50% 0, rgba(255,255,255,.5), transparent 70%), linear-gradient(135deg, #F2D488, var(--gold) 55%, #C99A3E); box-shadow:0 14px 34px rgba(0,0,0,.35); }
-  .voucher::before, .voucher::after{ content:''; position:absolute; top:50%; width:26px; height:26px; margin-top:-13px; border-radius:50%; background:var(--bg); }
-  .voucher::before{ left:-13px; } .voucher::after{ right:-13px; }
-  .voucher .vk{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
-  .voucher .vp{ font-family:var(--serif); font-weight:600; font-size:76px; line-height:1; margin:6px 0; color:#7A1E18; }
-  .voucher .vt{ font-weight:700; font-size:17px; }
-  .voucher .vu{ font-size:12.5px; margin-top:8px; opacity:.8; border-top:1.5px dashed rgba(42,29,5,.35); padding-top:8px; }
 
   /* Geschenk-Türchen im Raster und im Kopf */
   .door.type-special{ border:1.5px solid var(--gold); background: linear-gradient(160deg, #C8453B, #8E2620); }
@@ -252,6 +243,19 @@
   .door.type-special .n::before{ content:'🎁'; position:absolute; right:8px; bottom:8px; font-size:22px; }
   .door.type-special.locked{ opacity:.9; }
   .door > span{ position:relative; z-index:1; }
+  /* Extra-Türchen 27: über die ganze Breite */
+  .door.extra{ grid-column:1 / -1; aspect-ratio:auto; min-height:176px; padding:16px 18px; gap:8px; }
+  .door.extra .t{ font-size:12px; }
+  .door.extra .n{ font-size:64px; }
+  .door.extra .xt{ font-family:var(--serif); font-size:21px; line-height:1.25; padding-right:76px; color:var(--cream); }
+  .door.extra .d{ font-size:13px; }
+  .door.extra .n::before{ font-size:64px; right:0; bottom:auto; top:0; }
+  .door.extra.opened .xt{ color:#1F3A2F; }
+  .trip{ margin:26px 0 14px; padding:22px 18px; border-radius:20px; text-align:center; color:#fff; background:linear-gradient(160deg, #C8453B, #8E2620); border:2px solid var(--gold); box-shadow:0 10px 28px rgba(200,69,59,.4); }
+  .tripline{ margin:12px 0 16px; padding:12px 14px; border-radius:14px; border:2px solid var(--gold); background:#A8322A; color:#fff; font-size:16px; line-height:1.4; } .tripline b{ color:#FFE7A8; }
+  .trip .te{ display:block; font-size:52px; line-height:1; margin-bottom:10px; }
+  .trip > b{ display:block; font-family:var(--serif); font-size:30px; line-height:1.15; color:#FFE7A8; }
+  .trip p{ margin:12px 0 0; color:#fff; } .trip strong{ display:block; margin:8px 0 4px; font-family:var(--serif); font-size:36px; line-height:1.1; color:#FFE7A8; }
   .hero.motif.gift{ background: radial-gradient(260px 160px at 50% 40%, rgba(255,231,168,.35), transparent 70%), linear-gradient(160deg, #C8453B, #7E211B); }
   .badge.gift{ background:var(--gold); color:#2A1D05; }
   .gal figcaption{ font-size:11.5px; font-weight:600; color:#1F3A2F; padding:7px 8px 8px; line-height:1.3; }
@@ -280,7 +284,7 @@
   <div class="eyebrow">1. bis 24. Dezember 2026</div>
   <h1>Dein <em>Adventskalender</em></h1>
   <div class="sub">24 Tage Zeit für dich 🎄</div>
-  <p class="lede">Jeden Tag ein Türchen und ein paar Minuten nur für dich: Quiz, Pflege-Tipps, Rezepte und Angebote. <b>3 Türchen sind Geschenk-Türchen</b> (6, 12 und 24), die solltest du nicht verpassen. In der zweiten Hälfte schaust du mit <span class="pname">…</span> aufs neue Jahr.</p>
+  <p class="lede">Jeden Tag ein Türchen und ein paar Minuten nur für dich: Quiz, Pflege-Tipps, Rezepte und Angebote. <b>3 Türchen sind Geschenk-Türchen</b> (6, 12 und 24), die solltest du nicht verpassen. In der zweiten Hälfte schaust du mit <span class="pname">…</span> aufs neue Jahr. <b>Und am 27.12. geht noch ein großes Extra-Türchen auf.</b></p>
 
   <div class="from">
     <div><small>Dein Kalender von</small><b class="pname">…</b></div>
@@ -314,7 +318,7 @@
   <div class="grid" id="grid"></div>
 
   <div class="legal">
-    #werbung · Coach Oaki Team, unabhängige Forever-Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Alle Angebote gelten nur bei der Person, die dir diesen Kalender geschickt hat: 15 % über ihren Shop-Link, Mindestbestellwert 30 €. Nikolaus-Überraschung (Türchen 6) und Halbzeit-Geschenk (Türchen 12) kostenlos und ohne Kauf, solange der Vorrat reicht. C9-Angebot aus Türchen 23 bis 31.12., bei gemeinsamer Bestellung mit einer Freundin 20 %. Gutschein aus Türchen 24: 30 % auf eine Bestellung ab 100 €, einmal pro Person, gültig bis 23.01.2027, nicht mit anderen Rabatten kombinierbar. Gewinnspiel: Teilnahme kostenlos und ohne Kauf, <button type="button" id="termsBtn">Teilnahmebedingungen</button>. Der Kalender speichert nur in deinem Browser, welche Türchen du schon geöffnet hast. Gezählt wird anonym, wie oft Türchen geöffnet und Knöpfe angetippt werden, ohne Name, Nummer oder Geräte-Kennung.
+    #werbung · Coach Oaki Team, unabhängige Forever-Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Alle Angebote gelten nur bei der Person, die dir diesen Kalender geschickt hat: 15 % über ihren Shop-Link, Mindestbestellwert 30 €. Nikolaus-Überraschung (Türchen 6) und Halbzeit-Geschenk (Türchen 12) kostenlos und ohne Kauf, solange der Vorrat reicht. Gewinnspiel: Teilnahme kostenlos und ohne Kauf, <button type="button" id="termsBtn">Teilnahmebedingungen</button>. Der Kalender speichert nur in deinem Browser, welche Türchen du schon geöffnet hast. Gezählt wird anonym, wie oft Türchen geöffnet und Knöpfe angetippt werden, ohne Name, Nummer oder Geräte-Kennung.
   </div>
 </div>
 
@@ -341,7 +345,6 @@
   const LABEL = { tipp:'Tipp', ritual:'Ritual', quiz:'Quiz', typ:'Mini-Test', foto:'Foto', rabatt:'−15 %', rezept:'Rezept', beratung:'Beratung', geschenk:'Geschenk', neustart:'Neustart', gewinn:'Gewinn', wunsch:'Wunsch', special:'Geschenk', danke:'Danke', rubbel:'Rubbel-Los', raten:'Rätsel', spiel:'Spiel' };
   // Motiv oben im Türchen, wenn es kein Produktbild gibt
   const ICON = { tipp:'💡', ritual:'🕯️', quiz:'🧩', typ:'✨', foto:'📸', rabatt:'🛍️', rezept:'🍪', beratung:'💬', geschenk:'🎀', neustart:'✨', gewinn:'🏆', wunsch:'🌟', special:'🎁', danke:'❤️', rubbel:'🎟️', raten:'🔍', spiel:'❄️' };
-  const VOUCHER_UNTIL = '23.01.2027';
 
   // Produkte mit Bild, Infos und Anwendung (Angaben laut Forever Living Products)
   const PRODUCTS = {
@@ -474,7 +477,7 @@
       <div class="chance">💡 Schau dir heute schon die Webinarseite an<span>Dort erzählen 4 Expertinnen und Experten, worum es geht. Und morgen in Türchen 17 brauchst du genau diesen Link.</span></div>` },
     { t:'gewinn', img:'c9', share:true, title:'Gewinne ein C9-Paket!', body:`<p>Heute kannst du das <b>ganze C9-Paket</b> gewinnen, das 9-Tage-Programm aus Türchen 16. So geht's:</p>
       <ol class="how"><li>Tipp unten auf <b>„Webinar-Link weiterleiten“</b>.</li><li>Schick den Link an <b>5 Menschen</b>, denen ein leichter Start ins neue Jahr guttun würde.</li><li>Mach einen <b>Screenshot</b> davon und schick ihn bis <b>27.12.</b> an {name}.</li></ol>
-      <div class="chance">🎁 5 Mal weitergeleitet + Screenshot = <b>im Topf für ein C9-Paket</b><span>Coach Oaki verlost das C9-Paket am 28.12. direkt nach dem Webinar unter allen Teilnehmerinnen und Teilnehmern aus allen Adventskalendern. Dieses Gewinnspiel ist extra und zählt nicht zu deinen Losen für Geschenkboxen und Städtetrip.</span></div>`,
+      <div class="chance">🎁 5 Mal weitergeleitet + Screenshot = <b>im Topf für eines von 2 C9-Paketen</b><span>Coach Oaki verlost die 2 C9-Pakete am 28.12. direkt nach dem Webinar unter allen Teilnehmerinnen und Teilnehmern aus allen Adventskalendern. Dieses Gewinnspiel ist extra und zählt nicht zu deinen Losen für Geschenkboxen und Städtetrip.</span></div>`,
       clip:{ n:2, src:'/img/advent/c9-teaser-2.mp4', poster:'/img/advent/c9-teaser-2.jpg', text:'Und danach? Müde auf der Couch. Und ein Gedanke, der bleibt … Weiter geht es in Türchen 19.' } },
     { t:'rabatt', prod:'fusion', title:'Bereite deinen Bauch auf die Feiertage vor', body:`<p>Kekse, Raclette, Festessen: An den Feiertagen hat dein Bauch viel zu tun. Und ausgerechnet dann kommen Gemüse und Vollkorn oft zu kurz.</p><p>Die Deutsche Gesellschaft für Ernährung empfiehlt <b>mindestens 30 g Ballaststoffe am Tag</b>. Die meisten schaffen das nicht. Forever Fiber Fusion ist eine einfache Ergänzung: ein Stick ins Glas, umrühren, fertig.</p>
       <ul class="kit"><li><b>Vor dem Festessen:</b> ein großes Glas Wasser mit Fiber Fusion</li><li><b>Beim Essen:</b> mit Gemüse oder Salat anfangen</li><li><b>Danach:</b> 10 Minuten an die frische Luft</li></ul>` },
@@ -493,15 +496,26 @@
       tease:'Noch <b>3 Mal schlafen</b>: Hinter Türchen 24 wartet ein Dankeschön, das sich richtig lohnt.' },
     { t:'wunsch', title:'Dein Wunsch für 2027', body:`<p>Was wünschst du dir für das neue Jahr, ganz für dich? Mehr Ruhe, mehr Energie, mehr Zeit mit Menschen, die dir guttun?</p><p>Schreib deinen Wunsch an {name}. Wer ihn aufschreibt, nimmt ihn ernster. Und er ist ein Los im Gewinnspiel.</p>`,
       clip:{ n:5, src:'/img/advent/c9-teaser-5.mp4', poster:'/img/advent/c9-teaser-5.jpg', text:'Drei Fragen, drei Häkchen. Und das Ergebnis? Zeigt dir {name} <b>übermorgen in Türchen 24</b>. 👀' },
-      tease:'<b>Übermorgen</b> öffnest du das letzte und größte Geschenk-Türchen ⭐' },
+      tease:'<b>Übermorgen ist Heiligabend</b>, und Türchen 24 hat eine besondere Überraschung für dich ⭐' },
     { t:'neustart', prod:'c9', noShop:true, webinar:true, dabei:true, icon:'👩‍⚕️', title:'Eine Ärztin hat eine Nachricht für dich', body:`<p>Die Feiertage genießen und danach wieder gut in Schwung kommen: Das geht leichter mit einer Gruppe. {name} lädt dich zu zwei Terminen ein:</p>
       <ul class="kit"><li><b>Mo, 28.12. um 20:00 Uhr: kostenloses Webinar.</b> Online, mit 4 Expertinnen und Experten und Platz für deine Fragen.</li><li><b>Sa, 30.01.: gemeinsamer Gruppenstart.</b> 9 Tage C9 Neujahrs-Challenge mit klarem Tagesplan, WhatsApp-Gruppe, persönlicher Begleitung und Rezeptbuch.</li></ul>`, survey:true,
       clip:{ expert:'Rahel', role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', poster:'/img/advent/rahel-webinar.jpg', text:'Sie ist eine der 4 Expertinnen und Experten im Webinar am 28.12. Ton an! 🔊' },
-      tease:'<b>Morgen ist Heiligabend</b>: In Türchen 24 warten dein Dankeschön-Gutschein und das Ende vom Film ⭐' },
-    { t:'special', gift:'gutschein', title:'Danke, dass du dabei warst ❤️', body:`<p>24 Türchen, 24 Mal Zeit für dich. Als Dankeschön hat {name} hier dein größtes Geschenk:</p>`,
-      clip:{ full:true, src:'/img/advent/c9-video.mp4', poster:'/img/advent/c9-video.jpg', text:'Und so geht der Film aus! Jetzt weißt du, was sie gefunden hat. Ton an! 🔊 Hast du die Uhrzeit auf dem Handy entdeckt? Schick sie <b>noch heute</b> an {name}, das ist 1 Los mehr.' }, uhrzeit:true,
-      after:`<p>Frohe Weihnachten von {name} und dem ganzen Team. Am 27.12. lost {name} die Geschenkboxen aus und schickt die aktivste Teilnehmerin ins Finale um den Städtetrip, und am 30.01. seht ihr euch hoffentlich bei der Neujahrs-Challenge.</p>` },
+      tease:'<b>Morgen ist Heiligabend</b>: In Türchen 24 warten Weihnachtspost und das Ende vom Film ⭐' },
+    { t:'special', noShop:true, title:'Frohe Weihnachten! ❤️', body:`<p>24 Türchen, 24 Mal ein paar Minuten nur für dich. {name} sagt <b>Danke</b>: für jede Nachricht, jedes Foto und jeden Wunsch. Schön, dass du dabei warst!</p>
+      <div class="chance">👼 Psst … halt die Augen offen!<span>In den nächsten Tagen kommt das Christkind bei dir vorbei und bringt dir ein kleines Dankeschön von {name}.</span></div>`,
+      clip:{ full:true, src:'/img/advent/c9-video.mp4', poster:'/img/advent/c9-video.jpg', text:'Und so geht der Film aus! Jetzt weißt du, was sie gefunden hat. Ton an! 🔊' },
+      after:`<p>Und jetzt: Handy weglegen, Kerzen anzünden und die Zeit mit deinen Liebsten genießen. {name} wünscht dir und deiner Familie <b>wunderschöne Weihnachtstage</b> 🎄</p>
+      <p>Am 27.12. lost {name} die Geschenkboxen aus, und hier geht noch ein großes Türchen auf. Wer ins Finale um den Städtetrip kommt, steht nach dem Webinar am 28.12. fest.</p>` },
   ];
+  // Extra-Türchen nach Weihnachten: großes Feld ganz unten im Kalender
+  const EXTRA_DAY = 27;
+  const EXTRA = { t:'special', icon:'🎁', share:true, webinar:true, dabei:true, title:'Gewinne 1 von 2 C9-Paketen', body:`<div class="tripline">✈️ <b>+3 Extra-Lose für den Städtetrip</b>, wenn du morgen live beim Webinar dabei bist</div>
+      <p>Hattest du schöne Weihnachten? <b>Heute ist der letzte Tag</b> für das C9-Gewinnspiel:</p>
+      <ol class="how"><li>Tipp unten auf <b>„Webinar-Link weiterleiten“</b>.</li><li>Schick den Link an <b>5 Menschen</b>, die sich darüber freuen.</li><li>Mach einen <b>Screenshot</b> und schick ihn <b>heute bis 23:59 Uhr</b> an {name}.</li></ol>
+      <p>Coach Oaki verlost die 2 C9-Pakete morgen direkt nach dem Webinar. Du hast deinen Screenshot schon bei Türchen 17 geschickt? Dann bist du bereits im Lostopf.</p>`,
+    body2:`<div class="trip"><span class="te">✈️</span><b>Mehr Chance auf den Städtetrip!</b><p>Sei morgen, <b>Mo, 28.12. um 20:00 Uhr</b>, live beim kostenlosen Webinar dabei und hol dir <strong>+3 Extra-Lose</strong> für den Städtetrip für 2 Personen.</p></div>
+      <div class="chance">🎁 Direkt nach dem Webinar: eine Geschenks-Aktion, die es noch nie gegeben hat!<span>Was es ist, erfährst du nur live. Bleib also bis zum Schluss dabei.</span></div>` };
+  const doorOf = (day) => day === EXTRA_DAY ? EXTRA : DOORS[day - 1];
 
   // ---------- Datum (Wiener Zeit) ----------
   function viennaToday(){
@@ -549,7 +563,7 @@
     sent.push(k);
     try { localStorage.setItem(SENT, JSON.stringify(sent)); } catch(e){}
     fetch('/.netlify/functions/c9-neujahr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-      body: JSON.stringify({ advent: true, p: slug, ev, day: day || null }) }).catch(() => {});
+      body: JSON.stringify({ advent: true, p: slug, ev, day: day && day <= 24 ? day : null }) /* Datenbank kennt nur Tag 1 bis 24 */ }).catch(() => {});
   }
 
   function waLink(text){
@@ -559,12 +573,16 @@
   const fill = (html) => html.replace(/\{name\}/g, esc(partner.name));
 
   function renderGrid(){
-    $('grid').innerHTML = DOORS.map((d, i) => {
-      const day = i + 1, iso = isoOf(day);
+    $('grid').innerHTML = [...DOORS.map((_, i) => i + 1), EXTRA_DAY].map(day => {
+      const d = doorOf(day), iso = isoOf(day);
       const cls = ['door', 'type-' + d.t];
       if(!isOpenable(day)) cls.push('locked');
       if(iso === today) cls.push('today');
       if(opened.includes(day)) cls.push('opened');
+      if(day === EXTRA_DAY){
+        cls.push('extra');
+        return `<button type="button" class="${cls.join(' ')}" data-day="${day}" aria-label="Extra-Türchen ${day}"><span class="t">Extra-Türchen</span><span class="n">${day}</span><span class="xt">${isOpenable(day) ? '2 C9-Pakete gewinnen und +3 Extra-Lose für den Städtetrip' : 'Nach Weihnachten wartet noch eine große Überraschung'}</span><span class="d">${wdOf(day)} ${day}.12.</span></button>`;
+      }
       return `<button type="button" class="${cls.join(' ')}" data-day="${day}" aria-label="Türchen ${day}"><span class="t">${LABEL[d.t]}</span><span class="n">${day}</span><span class="d">${wdOf(day)} ${day}.12.</span></button>`;
     }).join('');
   }
@@ -604,7 +622,8 @@
     10:'Dein Wohlfühl-Abend wartet 🛁', 11:'Eine Frage zu deiner Haut ✨', 12:'Halbzeit! Ein Geschenk, passend zu dir 🎁', 13:'Morgen will {name} etwas von dir sehen 🎄',
     14:'Etwas zum Backen, mit viel Eiweiß 🍪', 15:'Morgen startet ein kleiner Film 🎬', 16:'Was steckt eigentlich hinter C9? 💡', 17:'Ein Gewinnspiel mit großem Preis, und Teil 2 vom Film 🎁',
     18:'Etwas für deinen Bauch vor den Feiertagen 🎄', 19:'Ein Rätsel mit drei Hinweisen, und Teil 3 vom Film 🔍', 20:'Ein Duft-Gewinnspiel aus Vorarlberg 🌿', 21:'Ein Spiel zum kürzesten Tag, und Teil 4 vom Film ❄️',
-    22:'Dein Wunsch für 2027, und Teil 5 vom Film 🌟', 23:'Eine Ärztin hat eine Nachricht für dich 👩‍⚕️', 24:'Dein größtes Geschenk, und das Ende vom Film ⭐' };
+    22:'Dein Wunsch für 2027, und Teil 5 vom Film 🌟', 23:'Eine Ärztin hat eine Nachricht für dich 👩‍⚕️', 24:'Weihnachtspost für dich, und das Ende vom Film ⭐',
+    27:'Eine große Überraschung, und deine Chance auf eines von 2 C9-Paketen 🎁' };
   function nextImg(d){
     if(d.t === 'special' || d.t === 'raten' || (d.clip && d.clip.expert)) return null;
     const P = d.prod ? PRODUCTS[d.prod] : (d.img ? PRODUCTS[d.img] : null);
@@ -617,11 +636,11 @@
     return h >= 24 ? `in ${Math.ceil(ms / 86400000)} Tagen` : `noch ${h} Std. ${String(m).padStart(2, '0')} Min.`;
   }
   function nextHtml(day){
-    if(day >= 24) return '';
-    const n = day + 1, d = DOORS[n - 1], img = nextImg(d);
+    if(day >= EXTRA_DAY) return '';
+    const n = day === 24 ? EXTRA_DAY : day + 1, d = doorOf(n), img = nextImg(d);
     const icon = d.t === 'special' ? '🎁' : (d.clip ? '🎬' : (d.icon || ICON[d.t] || '🎄'));
     const open = isOpenable(n);
-    return `<div class="next"><div class="nk">${open ? 'Das nächste Türchen' : 'Morgen hinter Türchen ' + n}</div>
+    return `<div class="next"><div class="nk">${open ? 'Das nächste Türchen' : (n === EXTRA_DAY ? 'Am 27.12. hinter Türchen 27' : 'Morgen hinter Türchen ' + n)}</div>
       <div class="nimg">${img ? `<img src="${img}" alt="" aria-hidden="true"><img class="fg" src="${img}" alt="" aria-hidden="true">` : `<span class="ic">${icon}</span>`}
         <div class="lock"><b>${open ? '🔓' : '🔒'}</b><span id="nextCd" data-day="${n}">${open ? 'Schon offen' : countdownText(n)}</span></div></div>
       <p>${fill(NEXT_HINT[n] || '')}${img ? ' Erkennst du es schon?' : ''}</p>
@@ -634,13 +653,18 @@
   }
   const teaseHtml = (d) => d.tease ?`<div class="tease"><span>⏳</span><p>${fill(d.tease)}</p></div>` : '';
 
-  function voucherHtml(){
-    return `<div class="voucher"><div class="vk">Gutschein</div><div class="vp">−30 %</div><div class="vt">auf deine nächste Bestellung ab 100&nbsp;€</div><div class="vu">gültig bis ${VOUCHER_UNTIL} · bei ${esc(partner.name)}</div></div>
-      <p class="note" style="text-align:center;">So löst du ihn ein: Mach einen Screenshot von diesem Gutschein und schick ihn ${esc(partner.name)} vor deiner Bestellung. Einmal pro Person, nicht mit anderen Rabatten kombinierbar.</p>`;
+  // Knöpfe zum C9-Gewinnspiel (Türchen 17 und 27)
+  function shareActs(d, day){
+    const acts = [];
+    const url = location.origin + getfitUrl();
+    acts.push(`<a class="btn" data-track="webinar" data-day="${day}" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Hey du 😊 ich mach gerade bei einem Online-Adventskalender mit, der echt spannend ist. Heute ging es darum, wie gesund ich ins neue Jahr starten möchte. Dazu gibt es eine Infoseite, die ich mir angeschaut hab und sehr spannend finde. Darum wollte ich sie dir mal schicken. Was hältst du davon? ${url}`)}">📲 Webinar-Link weiterleiten</a>`);
+    acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Screenshot zum C9-Gewinnspiel aus Türchen ${day}: Ich hab den Webinar-Link an 5 Menschen weitergeleitet.`)}">📸 Screenshot an ${esc(partner.name)} schicken</a>`);
+    if(!d.webinar) acts.push(`<a class="btn ghost" data-track="webinar" data-day="${day}" href="${getfitUrl()}" target="_blank" rel="noopener">👀 Webinarseite ansehen</a>`);
+    return acts;
   }
 
   function openDoor(day){
-    const d = DOORS[day - 1];
+    const d = doorOf(day);
     markOpened(day);
     track('tuerchen', day);
     renderGrid();
@@ -672,10 +696,12 @@
       html += fill(d.body || '');
       if(d.gift === 'haut') html += `<div id="hautBox"></div>`;
       if(d.tool) html += `<div class="tool">${d.tool}</div>`;
+      if(d.body2) html += `<div class="actions">${shareActs(d, day).join('')}</div>` + fill(d.body2);
       if(d.webinar) html += webinarInvite(true);
       if(d.dabei) html += `<div class="actions"><a class="btn wa" data-track="webinar" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, DABEI! Ich möchte beim kostenlosen Webinar am 28.12. um 20:00 Uhr dabei sein und mehr über den Gruppenstart am 30.01. erfahren. Schickst du mir bitte den Zugangslink?`)}">🙋‍♀️ Ich bin beim Webinar dabei</a></div>`;
       if(d.flyer) html += `<a class="flyer" href="${d.flyer.src}" target="_blank" rel="noopener"><img src="${d.flyer.src}" alt="${esc(d.flyer.alt)}" loading="lazy"></a><p class="note" style="text-align:center; margin-top:6px;">🔍 ${d.flyer.note || 'Flyer antippen zum Vergrößern'}</p>`;
-      if(d.gift === 'gutschein') html += voucherHtml() + clipHtml(d.clip) + fill(d.after || '');
+      if(d.clip && d.clip.full) html += clipHtml(d.clip);
+      html += fill(d.after || '');
       if(d.gal) html += galHtml(d);
       if(P && d.t !== 'special') html += prodHtml(P);
     }
@@ -693,16 +719,7 @@
       acts.push(shopBtn(day, true));
       acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich hab heute über deinen Shop bestellt und hätte gern meinen gratis Aloe Lips aus Türchen 12.`)}">💬 Bestellt? Kurz ${esc(partner.name)} Bescheid geben</a>`);
     }
-    if(d.gift === 'gutschein'){
-      acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, danke für den Adventskalender! Ich möchte meinen −30-%-Gutschein aus Türchen 24 einlösen.`)}">⭐ Gutschein bei ${esc(partner.name)} einlösen</a>`);
-    }
-    if(d.share){
-      const url = location.origin + getfitUrl();
-      acts.push(`<a class="btn" data-track="webinar" data-day="${day}" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Hey du 😊 ich mach gerade bei einem Online-Adventskalender mit, der echt spannend ist. Heute ging es darum, wie gesund ich ins neue Jahr starten möchte. Dazu gibt es eine Infoseite, die ich mir angeschaut hab und sehr spannend finde. Darum wollte ich sie dir mal schicken. Was hältst du davon? ${url}`)}">📲 Webinar-Link weiterleiten</a>`);
-      acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Screenshot zum C9-Gewinnspiel aus Türchen 17: Ich hab den Webinar-Link an 5 Menschen weitergeleitet.`)}">📸 Screenshot an ${esc(partner.name)} schicken</a>`);
-      acts.push(`<a class="btn ghost" data-track="webinar" data-day="${day}" href="${getfitUrl()}" target="_blank" rel="noopener">👀 Webinarseite ansehen</a>`);
-    }
-    if(d.uhrzeit) acts.push(`<a class="btn wa" data-track="quiz" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, die Uhrzeit auf dem Handy im Film ist: `)}">🔎 Uhrzeit an ${esc(partner.name)} schicken (1 Los)</a>`);
+    if(d.share && !d.body2) acts.push(...shareActs(d, day));
     const items = d.items || (d.img && PRODUCTS[d.img] && PRODUCTS[d.img].items);
     if(items) acts.push(`<button class="btn ghost" type="button" data-info="${items.join(',')}" data-back="${day}">ℹ️ Infos zu den Produkten ansehen</button>`);
     if(d.t === 'foto' && d.foto2) acts.push(`<a class="btn wa" data-track="foto" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, hier ist mein Selfie mit Christbaum und Forever-Produkt zu Türchen ${day} für das Gewinnspiel (2 Lose):`)}">🤳 Selfie mit Produkt schicken (2 Lose)</a>`);
@@ -717,7 +734,7 @@
     let foot = '';
     if(d.gift !== 'halbzeit' && d.gift !== 'haut' && !d.share && !d.noShop && !['quiz', 'typ', 'rubbel', 'raten', 'spiel'].includes(d.t)){
       const main = hasProducts(d);
-      if(main && d.gift !== 'gutschein') foot += dealHtml();
+      if(main) foot += dealHtml();
       const sb = shopBtn(day, main);
       if(sb) acts[main ? 'unshift' : 'push'](sb);
     }
@@ -1001,14 +1018,14 @@
     <li><b>Detektiv-Aufgabe:</b> Die Uhrzeit auf dem Handy im Film (Türchen 15 bis 24) schickst du an ${esc(partner.name)}.</li></ol>
     <p>Jede Einsendung ist ein Los, das Christbaum-Selfie mit Produkt zählt doppelt. So kommst du auf bis zu 7 Lose. Beim Rätsel bekommst du das Lösungswort, sobald du richtig getippt hast. Mitmachen bis 24.12.</p>
     <p><b>Geschenkboxen:</b> Am 27.12. lost ${esc(partner.name)} mehrere Geschenkboxen unter allen Losen aus.</p>
-    <p><b>Extra: C9-Gewinnspiel (Türchen 17):</b> Leite den Link zum kostenlosen Webinar an 5 Menschen weiter und schick ${esc(partner.name)} bis 27.12. einen Screenshot. Coach Oaki verlost am 28.12. direkt nach dem Webinar ein C9-Paket unter allen Einsendungen aus allen Adventskalendern.</p>
-    <p><b>Hauptpreis Städtetrip:</b> Wer bei ${esc(partner.name)} die meisten Lose hat, kommt ins Finale. Unter allen Finalistinnen und Finalisten aus allen Adventskalendern wird ein 2-tägiger Städtetrip für 2 Personen verlost. Teilnahme kostenlos und ohne Kauf.</p>`));
+    <p><b>Extra: C9-Gewinnspiel (Türchen 17 und 27):</b> Leite den Link zum kostenlosen Webinar an 5 Menschen weiter und schick ${esc(partner.name)} bis 27.12. einen Screenshot. Coach Oaki verlost am 28.12. direkt nach dem Webinar 2 C9-Pakete unter allen Einsendungen aus allen Adventskalendern.</p>
+    <p><b>Hauptpreis Städtetrip:</b> Wer bei ${esc(partner.name)} die meisten Lose hat, kommt ins Finale. Bist du am 28.12. live beim kostenlosen Webinar dabei, bekommst du dafür <b>3 Extra-Lose</b>. Unter allen Finalistinnen und Finalisten aus allen Adventskalendern wird ein 2-tägiger Städtetrip für 2 Personen verlost. Teilnahme kostenlos und ohne Kauf.</p>`));
   $('termsBtn').addEventListener('click', () => showSheet(`<h2>Teilnahmebedingungen</h2>
     <p><b>Veranstaltet</b> wird die Verlosung der Geschenkboxen von der Person, die dir diesen Kalender geschickt hat (${esc(partner.name)}), der Hauptpreis vom Coach Oaki Team, jeweils als unabhängige Forever-Partnerinnen und -Partner. Das Gewinnspiel steht in keiner Verbindung zu Meta, WhatsApp oder Forever Living Products.</p>
-    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jedes Lösungswort aus dem Rätsel (Türchen 19), jedes eigene Foto (Türchen 7, 13; ein Selfie mit Christbaum und einem Forever-Produkt in der Hand in Türchen 13 zählt als 2 Lose), den Punktestand aus dem Schneeflocken-Spiel ab 55 Punkten (Türchen 21), den Wunsch für 2027 (Türchen 22) und die Uhrzeit aus dem Film (Türchen 15 bis 24), höchstens 7 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr.</p>
+    <p><b>Teilnahme:</b> kostenlos und unabhängig von einem Kauf. Teilnehmen dürfen Personen ab 18 Jahren mit Wohnsitz in Österreich, Deutschland oder der Schweiz. Ein Los gibt es für jede per WhatsApp an ${esc(partner.name)} geschickte Glückswort aus dem Rubbel-Los (Türchen 3), jedes Lösungswort aus dem Rätsel (Türchen 19), jedes eigene Foto (Türchen 7, 13; ein Selfie mit Christbaum und einem Forever-Produkt in der Hand in Türchen 13 zählt als 2 Lose), den Punktestand aus dem Schneeflocken-Spiel ab 55 Punkten (Türchen 21), den Wunsch für 2027 (Türchen 22) und die Uhrzeit aus dem Film (Türchen 15 bis 24), höchstens 7 Lose pro Person. Einsendeschluss: 24.12.${YEAR}, 23:59 Uhr. Wer am 28.12.${YEAR} live beim kostenlosen Webinar dabei ist, bekommt 3 Extra-Lose (dann höchstens 10). Sie zählen nur für den Hauptpreis, nicht für die Geschenkboxen.</p>
     <p><b>Geschenkboxen:</b> Die Auslosung findet am 27.12.${YEAR} unter allen Losen bei ${esc(partner.name)} statt. Zu gewinnen sind ${esc(PRIZE)} von ${esc(partner.name)}.</p>
-    <p><b>Hauptpreis:</b> Ein 2-tägiger Städtetrip für 2 Personen. Jede Partnerin, die einen Adventskalender verschickt hat, benennt die Person mit den meisten Losen bei ihr für das Finale (bei Gleichstand entscheidet das Los). Unter allen Finalistinnen und Finalisten lost das Coach Oaki Team bis 31.12.${YEAR} den Städtetrip aus. Reiseziel und Termin werden mit der Gewinnerin oder dem Gewinner abgestimmt.</p>
-    <p><b>C9-Gewinnspiel (Türchen 17):</b> eigenes Gewinnspiel, unabhängig von den Losen oben. Teilnahme: Den Link zum kostenlosen Webinar vom 28.12.${YEAR} an 5 Personen weiterleiten und einen Screenshot davon bis 27.12.${YEAR}, 23:59 Uhr, per WhatsApp an ${esc(partner.name)} schicken. Eine Teilnahme pro Person, kostenlos und ohne Kauf. Das C9-Paket stellt das Coach Oaki Team. Die Ziehung findet am 28.12.${YEAR} direkt nach dem Webinar unter allen gültigen Einsendungen aus allen Adventskalendern statt; jede Partnerin meldet dafür ihre Einsendungen an das Coach Oaki Team. Bitte leite den Link nur an Menschen weiter, die sich darüber freuen.</p>
+    <p><b>Hauptpreis:</b> Ein 2-tägiger Städtetrip für 2 Personen. Jede Partnerin, die einen Adventskalender verschickt hat, benennt nach dem Webinar am 28.12.${YEAR} die Person mit den meisten Losen bei ihr für das Finale (bei Gleichstand entscheidet das Los). Unter allen Finalistinnen und Finalisten lost das Coach Oaki Team bis 31.12.${YEAR} den Städtetrip aus. Reiseziel und Termin werden mit der Gewinnerin oder dem Gewinner abgestimmt.</p>
+    <p><b>C9-Gewinnspiel (Türchen 17 und 27):</b> eigenes Gewinnspiel, unabhängig von den Losen oben. Teilnahme: Den Link zum kostenlosen Webinar vom 28.12.${YEAR} an 5 Personen weiterleiten und einen Screenshot davon bis 27.12.${YEAR}, 23:59 Uhr, per WhatsApp an ${esc(partner.name)} schicken. Eine Teilnahme pro Person, kostenlos und ohne Kauf. Zu gewinnen sind 2 C9-Pakete, höchstens eines pro Person. Die C9-Pakete stellt das Coach Oaki Team. Die Ziehung findet am 28.12.${YEAR} direkt nach dem Webinar unter allen gültigen Einsendungen aus allen Adventskalendern statt; jede Partnerin meldet dafür ihre Einsendungen an das Coach Oaki Team. Bitte leite den Link nur an Menschen weiter, die sich darüber freuen.</p>
     <p><b>Duft-Gewinnspiel (Türchen 20):</b> eigenes Gewinnspiel, unabhängig von den Losen oben. Die Preise (4 Produkte) stellt Nature by Elain e.U., Nenzing, zur Verfügung. Teilnahme: das Loswort aus Türchen 20 per WhatsApp an ${esc(partner.name)} schicken. Eine Teilnahme pro Person, kostenlos und ohne Kauf. Gewinnen die ersten 4 gültigen Einsendungen aus allen Adventskalendern, entscheidend ist die Uhrzeit der WhatsApp-Nachricht. Jede Partnerin meldet ihre Einsendungen dafür an das Coach Oaki Team.</p>
     <p><b>Benachrichtigung:</b> Gewinnerinnen und Gewinner werden per WhatsApp benachrichtigt. Eine Barauszahlung ist nicht möglich.</p>
     <p><b>Fotos:</b> Bitte nur eigene Fotos schicken, auf denen keine anderen Personen ohne deren Einverständnis zu sehen sind. Fotos werden nur mit deiner ausdrücklichen Zustimmung veröffentlicht.</p>
@@ -1068,7 +1085,7 @@
     track('besuch');
     // Direktlink auf ein Türchen: /advent/<slug>?tuer=6
     const tn = Number(new URLSearchParams(location.search).get('tuer'));
-    if(tn >= 1 && tn <= 24 && isOpenable(tn)) openDoor(tn);
+    if(((tn >= 1 && tn <= 24) || tn === EXTRA_DAY) && isOpenable(tn)) openDoor(tn);
   })();
 </script>
 </body>
