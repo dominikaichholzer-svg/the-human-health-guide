@@ -136,6 +136,12 @@
   to = "/weihnachtsgeschenk.html"
   status = 200
 
+# Weihnachtsgeschenk von Melanie (nur Aloe Lips und Body Lotion)
+[[redirects]]
+  from = "/weihnachtsgeschenk/melanie"
+  to = "/weihnachtsgeschenk-melanie.html"
+  status = 200
+
 [[redirects]]
   from = "/geschenk"
   to = "/geschenk.html"
