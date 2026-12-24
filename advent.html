@@ -243,6 +243,15 @@
   .door.type-special .n::before{ content:'🎁'; position:absolute; right:8px; bottom:8px; font-size:22px; }
   .door.type-special.locked{ opacity:.9; }
   .door > span{ position:relative; z-index:1; }
+  /* Gutschein Türchen 24 (alle Kalender ohne Christkind-Besuch) */
+  .voucher{ position:relative; text-align:center; margin:16px 0 10px; padding:24px 16px; border-radius:20px; color:#2A1D05;
+    background: radial-gradient(260px 120px at 50% 0, rgba(255,255,255,.5), transparent 70%), linear-gradient(135deg, #F2D488, var(--gold) 55%, #C99A3E); box-shadow:0 14px 34px rgba(0,0,0,.35); }
+  .voucher::before, .voucher::after{ content:''; position:absolute; top:50%; width:26px; height:26px; margin-top:-13px; border-radius:50%; background:var(--bg); }
+  .voucher::before{ left:-13px; } .voucher::after{ right:-13px; }
+  .voucher .vk{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
+  .voucher .vp{ font-family:var(--serif); font-weight:600; font-size:76px; line-height:1; margin:6px 0; color:#7A1E18; }
+  .voucher .vt{ font-weight:700; font-size:17px; }
+  .voucher .vu{ font-size:12.5px; margin-top:8px; opacity:.8; border-top:1.5px dashed rgba(42,29,5,.35); padding-top:8px; }
   /* Extra-Türchen 27: über die ganze Breite */
   .door.extra{ grid-column:1 / -1; aspect-ratio:auto; min-height:176px; padding:16px 18px; gap:8px; }
   .door.extra .t{ font-size:12px; }
@@ -318,7 +327,7 @@
   <div class="grid" id="grid"></div>
 
   <div class="legal">
-    #werbung · Coach Oaki Team, unabhängige Forever-Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Alle Angebote gelten nur bei der Person, die dir diesen Kalender geschickt hat: 15 % über ihren Shop-Link, Mindestbestellwert 30 €. Nikolaus-Überraschung (Türchen 6) und Halbzeit-Geschenk (Türchen 12) kostenlos und ohne Kauf, solange der Vorrat reicht. Gewinnspiel: Teilnahme kostenlos und ohne Kauf, <button type="button" id="termsBtn">Teilnahmebedingungen</button>. Der Kalender speichert nur in deinem Browser, welche Türchen du schon geöffnet hast. Gezählt wird anonym, wie oft Türchen geöffnet und Knöpfe angetippt werden, ohne Name, Nummer oder Geräte-Kennung.
+    #werbung · Coach Oaki Team, unabhängige Forever-Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Alle Angebote gelten nur bei der Person, die dir diesen Kalender geschickt hat: 15 % über ihren Shop-Link, Mindestbestellwert 30 €. Nikolaus-Überraschung (Türchen 6) und Halbzeit-Geschenk (Türchen 12) kostenlos und ohne Kauf, solange der Vorrat reicht.<span id="voucherTerms" hidden> Gutschein aus Türchen 24: 30 % auf eine Bestellung ab 100 €, einmal pro Person, gültig bis 23.01.2027, nicht mit anderen Rabatten kombinierbar.</span> Gewinnspiel: Teilnahme kostenlos und ohne Kauf, <button type="button" id="termsBtn">Teilnahmebedingungen</button>. Der Kalender speichert nur in deinem Browser, welche Türchen du schon geöffnet hast. Gezählt wird anonym, wie oft Türchen geöffnet und Knöpfe angetippt werden, ohne Name, Nummer oder Geräte-Kennung.
   </div>
 </div>
 
@@ -415,6 +424,10 @@
     berry:{ img:'/img/advent/berry.jpg', name:'Aloe Berry Nectar' },
   };
 
+  // Türchen 24: Nur diese drei bringen den Leuten persönlich ein Geschenk vorbei
+  // (dominik = Coach Oaki, melanie = Melanie Sinz, sandra = Sandra Riedesser). Alle anderen schenken den Gutschein.
+  const CHRISTKIND = ['dominik', 'melanie', 'sandra'].includes(slug.toLowerCase());
+  const VOUCHER_UNTIL = '23.01.2027';
   // Inhalte der 24 Türchen. {name} = Name der Partnerin.
   // tease = Countdown-Hinweis auf das nächste Geschenk-Türchen (6, 12, 24)
   const DOORS = [
@@ -502,7 +515,8 @@
       clip:{ expert:'Rahel', role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', poster:'/img/advent/rahel-webinar.jpg', text:'Sie ist eine der 4 Expertinnen und Experten im Webinar am 28.12. Ton an! 🔊' },
       tease:'<b>Morgen ist Heiligabend</b>: In Türchen 24 warten Weihnachtspost und das Ende vom Film ⭐' },
     { t:'special', noShop:true, title:'Frohe Weihnachten! ❤️', body:`<p>24 Türchen, 24 Mal ein paar Minuten nur für dich. {name} sagt <b>Danke</b>: für jede Nachricht, jedes Foto und jeden Wunsch. Schön, dass du dabei warst!</p>
-      <div class="chance">👼 Psst … halt die Augen offen!<span>In den nächsten Tagen kommt das Christkind bei dir vorbei und bringt dir ein kleines Dankeschön von {name}.</span></div>`,
+      ${CHRISTKIND ? `<div class="chance">👼 Psst … halt die Augen offen!<span>In den nächsten Tagen kommt das Christkind bei dir vorbei und bringt dir ein kleines Dankeschön von {name}.</span></div>` : `<p>👼 Das Christkind hat dir ein <b>Geschenk von {name}</b> dagelassen:</p>`}`,
+      gift: CHRISTKIND ? '' : 'gutschein',
       clip:{ full:true, src:'/img/advent/c9-video.mp4', poster:'/img/advent/c9-video.jpg', text:'Und so geht der Film aus! Jetzt weißt du, was sie gefunden hat. Ton an! 🔊' },
       after:`<p>Und jetzt: Handy weglegen, Kerzen anzünden und die Zeit mit deinen Liebsten genießen. {name} wünscht dir und deiner Familie <b>wunderschöne Weihnachtstage</b> 🎄</p>
       <p>Am 27.12. lost {name} die Geschenkboxen aus, und hier geht noch ein großes Türchen auf. Wer ins Finale um den Städtetrip kommt, steht nach dem Webinar am 28.12. fest.</p>` },
@@ -653,6 +667,11 @@
   }
   const teaseHtml = (d) => d.tease ?`<div class="tease"><span>⏳</span><p>${fill(d.tease)}</p></div>` : '';
 
+  function voucherHtml(){
+    return `<div class="voucher"><div class="vk">Gutschein</div><div class="vp">−30 %</div><div class="vt">auf deine nächste Bestellung ab 100&nbsp;€</div><div class="vu">gültig bis ${VOUCHER_UNTIL} · bei ${esc(partner.name)}</div></div>
+      <p class="note" style="text-align:center;">So löst du ihn ein: Mach einen Screenshot von diesem Gutschein und schick ihn ${esc(partner.name)} vor deiner Bestellung. Einmal pro Person, nicht mit anderen Rabatten kombinierbar.</p>`;
+  }
+
   // Knöpfe zum C9-Gewinnspiel (Türchen 17 und 27)
   function shareActs(d, day){
     const acts = [];
@@ -700,6 +719,7 @@
       if(d.webinar) html += webinarInvite(true);
       if(d.dabei) html += `<div class="actions"><a class="btn wa" data-track="webinar" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, DABEI! Ich möchte beim kostenlosen Webinar am 28.12. um 20:00 Uhr dabei sein und mehr über den Gruppenstart am 30.01. erfahren. Schickst du mir bitte den Zugangslink?`)}">🙋‍♀️ Ich bin beim Webinar dabei</a></div>`;
       if(d.flyer) html += `<a class="flyer" href="${d.flyer.src}" target="_blank" rel="noopener"><img src="${d.flyer.src}" alt="${esc(d.flyer.alt)}" loading="lazy"></a><p class="note" style="text-align:center; margin-top:6px;">🔍 ${d.flyer.note || 'Flyer antippen zum Vergrößern'}</p>`;
+      if(d.gift === 'gutschein') html += voucherHtml();
       if(d.clip && d.clip.full) html += clipHtml(d.clip);
       html += fill(d.after || '');
       if(d.gal) html += galHtml(d);
@@ -718,6 +738,9 @@
     if(d.gift === 'halbzeit'){
       acts.push(shopBtn(day, true));
       acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, ich hab heute über deinen Shop bestellt und hätte gern meinen gratis Aloe Lips aus Türchen 12.`)}">💬 Bestellt? Kurz ${esc(partner.name)} Bescheid geben</a>`);
+    }
+    if(d.gift === 'gutschein'){
+      acts.push(`<a class="btn wa" data-track="geschenk" data-day="${day}" target="_blank" rel="noopener" href="${waLink(`Hallo ${partner.name}, danke für den Adventskalender! Ich möchte meinen −30-%-Gutschein aus Türchen 24 einlösen.`)}">⭐ Gutschein bei ${esc(partner.name)} einlösen</a>`);
     }
     if(d.share && !d.body2) acts.push(...shareActs(d, day));
     const items = d.items || (d.img && PRODUCTS[d.img] && PRODUCTS[d.img].items);
@@ -1080,6 +1103,7 @@
     // Instagram und Online-Shop der Partnerin (im Admin hinterlegt)
     if(partner.instagram){ $('igPill').href = 'https://instagram.com/' + encodeURIComponent(partner.instagram); $('igPill').hidden = false; }
     if(partner.shop && /^https:\/\//.test(partner.shop)){ $('shopPill').href = partner.shop; $('shopPill').hidden = false; }
+    $('voucherTerms').hidden = CHRISTKIND || !isOpenable(24);
     setupStart();
     renderGrid();
     track('besuch');
