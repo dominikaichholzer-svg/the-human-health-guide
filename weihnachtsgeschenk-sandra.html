@@ -147,7 +147,7 @@
   .way p{ margin:0 0 12px; font-size:15px; color:var(--muted); flex:1; }
   .way .badge{ align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; background:var(--gold); color:#21170A; border-radius:999px; padding:3px 9px; margin-bottom:4px; }
   @media (max-width:560px){ .ways{ grid-template-columns:1fr; } .prod .pic img{ height:auto; aspect-ratio:1/1; } }
-  .prod .pic img{ object-position:55% 50%; }
+  .prod .pic img{ object-position:50% 50% !important; }
   .c9pic{ display:block; width:100%; height:auto; border-radius:20px; margin-bottom:14px; }
   @media (min-width:561px){ .prod{ grid-template-columns:240px minmax(0,1fr); } .c9pic{ max-width:520px; margin-left:auto; margin-right:auto; } }
   .facts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
@@ -188,7 +188,7 @@
     <p class="sub">Was drinsteckt, wie du es verwendest und ein kleiner Tipp dazu.</p>
 
     <div class="prod">
-      <div class="pic"><img src="/img/weihnachtsgeschenk/fiber-fusion.jpg" alt="Drei Sticks Forever Fiber Fusion in einer Hand" loading="lazy"></div>
+      <div class="pic"><picture><source media="(min-width:561px)" srcset="/img/weihnachtsgeschenk/fiber-fusion-hoch.jpg?v=2"><img src="/img/weihnachtsgeschenk/fiber-fusion.jpg?v=2" alt="Drei Sticks Forever Fiber Fusion in einer Hand" loading="lazy"></picture></div>
       <div class="txt">
         <h3>Forever Fiber Fusion</h3>
         <p class="tag">Dein Ballaststoff-Boost</p>
