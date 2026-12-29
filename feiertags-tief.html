@@ -336,7 +336,7 @@
 <script>
   // ===== Hier eintragen =====
   // Aufzeichnung: youtube = Video-ID (z. B. 'ONAnW4uLv3M') ODER src = Pfad/URL zur MP4-Datei. Beides leer = Bereich ausgeblendet
-  const RECORDING = { youtube:'', src:'' };
+  const RECORDING = { youtube:'', src:'/img/webinar/aufzeichnung-c9.mp4?v=1', poster:'/img/webinar/aufzeichnung-c9.jpg?v=1' };
   // Videos: src = Pfad zur MP4-Datei (z. B. '/img/webinar/rahel.mp4?v=3'), poster = Vorschaubild
   const VIDEOS = [
     { name:'Rahel',   role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', poster:'' },
@@ -356,7 +356,7 @@
   if(RECORDING.youtube || RECORDING.src){
     $('recBox').innerHTML = RECORDING.youtube
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(RECORDING.youtube)}?rel=0" title="Aufzeichnung: Alles über das C9" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-      : `<video controls playsinline preload="metadata" src="${esc(RECORDING.src)}"></video>`;
+      : `<video controls playsinline preload="none" ${RECORDING.poster ? `poster="${esc(RECORDING.poster)}"` : ''} src="${esc(RECORDING.src)}"></video>`;
     $('aufzeichnung').hidden = false;
     const hv = $('heroVideo'); hv.href = '#aufzeichnung'; hv.textContent = 'Aufzeichnung ansehen';
   }
