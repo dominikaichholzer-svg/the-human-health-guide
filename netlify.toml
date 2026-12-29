@@ -142,6 +142,12 @@
   to = "/weihnachtsgeschenk-melanie.html"
   status = 200
 
+# Geschenk von Sandra (nur Fiber Fusion und C9-Infos)
+[[redirects]]
+  from = "/weihnachtsgeschenk/sandra"
+  to = "/weihnachtsgeschenk-sandra.html"
+  status = 200
+
 [[redirects]]
   from = "/geschenk"
   to = "/geschenk.html"
