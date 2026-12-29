@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Leicht ins neue Jahr · C9 Neujahrs-Challenge</title>
-<meta name="description" content="Die C9 Neujahrs-Challenge: 9 Tage mit Plan, Gruppe und Begleitung. Alle Infos im kostenlosen Webinar am 28.12. mit 4 Experten.">
+<meta name="description" content="Die C9 Neujahrs-Challenge: 9 Tage mit Plan, Gruppe und Begleitung. 4 Experten erklären dir, wie das C9 funktioniert.">
 <meta property="og:title" content="Leicht ins neue Jahr · C9 Neujahrs-Challenge">
-<meta property="og:description" content="Kostenloses Webinar am 28.12.: 4 Experten erklären dir das C9 und beantworten deine Fragen. Danach gemeinsamer Gruppenstart.">
+<meta property="og:description" content="9 Tage mit klarem Plan, in der Gruppe und mit persönlicher Begleitung. 4 Experten erklären dir das C9.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coach Oaki Team">
-<meta property="og:image" content="https://mein-quiz-health.netlify.app/og/getfit.jpg?v=2">
+<meta property="og:image" content="https://mein-quiz-health.netlify.app/og/getfit.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Leicht ins neue Jahr: kostenloses Webinar am 28.12. mit 4 Experten">
+<meta property="og:image:alt" content="Leicht ins neue Jahr: 4 Experten erklären das C9">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mein-quiz-health.netlify.app/og/getfit.jpg?v=2">
+<meta name="twitter:image" content="https://mein-quiz-health.netlify.app/og/getfit.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -129,14 +129,15 @@
   .vid .meta b{ display:block; font-size:16px; }
   .vid .meta span{ font-size:13px; color:var(--muted); line-height:1.35; display:block; }
 
-  /* Webinar-Band */
+  /* Aufzeichnung */
+  .rec{ position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:var(--night); border:1px solid var(--line); }
+  .rec iframe, .rec video{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+  /* Fragen-Band */
   .band{ background:linear-gradient(160deg, var(--night2), var(--night)); color:var(--snow); border-radius:22px; padding:30px 26px; position:relative; overflow:hidden; }
   .band::after{ content:"✦"; position:absolute; right:22px; bottom:10px; font-size:40px; color:var(--gold); opacity:.5; }
   .band h2{ color:var(--snow); }
   .band h2 em{ color:var(--gold); }
-  .band ul{ list-style:none; padding:0; margin:16px 0 22px; display:grid; gap:10px; }
-  .band li{ display:grid; grid-template-columns:28px 1fr; gap:10px; }
-  .band li i{ font-style:normal; color:var(--gold); font-weight:700; }
   .band .q{ background:rgba(217,174,92,.14); border:1px solid rgba(217,174,92,.4); border-radius:14px; padding:14px 16px; margin-bottom:20px; }
   .band .q b{ color:var(--gold); }
 
@@ -183,26 +184,12 @@
     border:1px solid rgba(217,174,92,.45); padding:26px 24px 20px; box-shadow:0 24px 60px rgba(0,0,0,.35); transform:translateY(10px) scale(.98); transition:transform .25s ease; }
   .overlay.open .modal{ transform:none; }
   .close{ position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:var(--snow); font-size:20px; cursor:pointer; }
-  .modal .garland{ justify-content:flex-start; margin:0 0 14px; gap:14px; }
-  .modal .garland span{ width:9px; height:9px; }
-  .modal .free{ display:inline-block; background:var(--gold); color:#21170A; font-weight:800; font-size:17px; letter-spacing:.02em; text-transform:uppercase; padding:8px 14px; border-radius:10px; box-shadow:0 0 22px rgba(217,174,92,.45); }
   .modal h2{ color:var(--snow); font-size:28px; margin:10px 0 4px; }
   .modal h2 em{ color:var(--gold); }
-  .modal .when{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:16px 0; }
-  .modal .when div{ background:rgba(255,255,255,.07); border:1px solid rgba(217,174,92,.3); border-radius:12px; padding:10px 6px; text-align:center; }
-  .modal .when b{ display:block; font-size:15px; color:var(--gold); }
-  .modal .when span{ font-size:11px; color:rgba(247,242,231,.7); text-transform:uppercase; letter-spacing:.08em; }
   .modal p{ margin:0 0 12px; color:rgba(247,242,231,.88); font-size:15px; }
   .modal ul{ list-style:none; margin:0 0 16px; padding:0; display:grid; gap:5px; font-size:14.5px; }
   .modal ul b{ color:var(--gold); }
-  .modal .how{ font-size:14.5px; background:rgba(217,174,92,.14); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
   .modal .btn{ width:100%; }
-  .zmodal{ text-align:center; }
-  .zmodal .zicon{ font-size:44px; line-height:1; margin:4px 0 8px; }
-  .zmodal h2{ font-size:26px; }
-  .zmodal .zmsg{ font-size:16px; background:rgba(217,174,92,.14); border:1px solid rgba(217,174,92,.35); border-radius:12px; padding:14px; margin:12px 0 14px; color:var(--snow); }
-  .zmodal .zmsg b{ color:var(--gold); }
-  .modal .later{ display:block; width:100%; margin-top:8px; background:none; border:0; color:rgba(247,242,231,.7); font:500 14px var(--sans); padding:8px; cursor:pointer; }
 
   @media (max-width:760px){
     .feel{ grid-template-columns:1fr; }
@@ -226,14 +213,14 @@
     <div class="who" id="partnerLine" hidden></div>
     <div class="eyebrow">C9 Neujahrs-Challenge</div>
     <h1>Leicht ins <em>neue Jahr</em> starten</h1>
-    <p class="lede">9 Tage mit klarem Plan, in einer Gruppe und mit persönlicher Begleitung. Wie das C9 funktioniert und ob es zu dir passt, erfährst du im kostenlosen Webinar mit 4 Experten. Dort kannst du alle deine Fragen stellen.</p>
+    <p class="lede">9 Tage mit klarem Plan, in einer Gruppe und mit persönlicher Begleitung. Wie das C9 funktioniert und ob es zu dir passt, erklären dir hier 4 Experten im Video.</p>
     <div class="dates">
-      <div class="date"><small>Kostenloses Webinar</small><b>Mo, 28.12.</b><span id="dateTime">online · Uhrzeit folgt</span></div>
+      <div class="date"><small>Jetzt ansehen</small><b>4 Experten</b><span>erklären dir das C9</span></div>
       <div class="date"><small>Danach</small><b>Gruppenstart</b><span>9 Tage C9 gemeinsam</span></div>
     </div>
     <div class="btns">
-      <button class="btn" type="button" id="openInfo">Kostenlos zum Webinar</button>
-      <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener" hidden>Zum Webinar anmelden</a>
+      <a class="btn" id="heroVideo" href="#experten">Videos ansehen</a>
+      <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener" hidden>Frag mich per WhatsApp</a>
       <a class="btn ghost" href="#c9">Was ist das C9?</a>
       <a class="btn ghost" id="heroShop" href="#" target="_blank" rel="noopener" hidden>🛍️ Gleich bestellen (−15 %)</a>
     </div>
@@ -280,7 +267,7 @@
         </ul>
       </div>
     </div>
-    <p class="note">Das C9 ist ein Plan für 9 Tage und kein Heilmittel. Bei Erkrankungen, Medikamenten, in der Schwangerschaft oder Stillzeit sprich vorher mit deiner Ärztin oder deinem Arzt. Ob es für dich passt, klären wir gerne im Webinar.</p>
+    <p class="note">Das C9 ist ein Plan für 9 Tage und kein Heilmittel. Bei Erkrankungen, Medikamenten, in der Schwangerschaft oder Stillzeit sprich vorher mit deiner Ärztin oder deinem Arzt. Ob es für dich passt, klären wir gerne persönlich mit dir.</p>
     <div class="testteaser"><div><b>1 Minute, 4 Fragen</b><span id="teaserText">Finde heraus, was dir beim Start ins neue Jahr am meisten hilft. Deine Auswertung siehst nur du.</span></div><button class="btn green" type="button" data-test>Mini-Test starten</button></div>
   </section>
 
@@ -296,81 +283,47 @@
     </div>
   </section>
 
-  <section>
-    <div class="sec-eyebrow">Im Webinar am 28.12.</div>
+  <!-- Aufzeichnung: erscheint, sobald unten bei RECORDING etwas eingetragen ist -->
+  <section id="aufzeichnung" hidden>
+    <div class="sec-eyebrow">Die Aufzeichnung</div>
+    <h2>Alles über das C9 <em>in einem Video</em></h2>
+    <p class="sub">Verpasst oder nochmal ansehen? Hier erklären dir Ärztin, Darm-Expertin, Ernährungsberaterin und Dominik in Ruhe, wie das C9 abläuft.</p>
+    <div class="rec" id="recBox"></div>
+  </section>
+
+  <section id="experten">
+    <div class="sec-eyebrow">Unsere Experten</div>
     <h2>4 Experten, <em>4 Blickwinkel</em> auf das C9</h2>
-    <p class="sub">Schau dir die kurzen Videos an. Im Webinar erzählen alle vier mehr und beantworten deine Fragen.</p>
+    <p class="sub">Schau dir die kurzen Videos an. Jede und jeder von ihnen erklärt dir das C9 aus einer anderen Sicht.</p>
     <div class="videos" id="videos"></div>
   </section>
 
   <section>
     <div class="band">
-      <div class="eyebrow">Kostenlos · online · Mo, 28.12.</div>
-      <h2>Hol dir alle Infos im <em>Webinar</em></h2>
-      <ul>
-        <li><i>1</i><span>Warum wir uns nach den Feiertagen oft voll, müde und träge fühlen</span></li>
-        <li><i>2</i><span>Wie das C9 genau abläuft, Tag für Tag</span></li>
-        <li><i>3</i><span>Was du essen kannst, wie du dich bewegst und wie du danach dranbleibst</span></li>
-        <li><i>4</i><span>Wie die Neujahrs-Challenge in der Gruppe funktioniert</span></li>
-      </ul>
-      <div class="q"><b>Deine Fragen:</b> Unsicher, ob das C9 zu dir passt? Stell deine Fragen live an Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer.</div>
-      <button class="btn" type="button" id="openInfo2">Ich will beim Webinar dabei sein</button>
-      <a class="btn wa" id="bandWa" href="#" target="_blank" rel="noopener" hidden>Ich will beim Webinar dabei sein · WhatsApp</a>
+      <div class="eyebrow">Persönlich für dich da</div>
+      <h2>Hast du noch <em>Fragen?</em></h2>
+      <p>Unsicher, ob das C9 zu dir passt, wie die 9 Tage ablaufen oder wann die nächste Gruppe startet? Melde dich einfach, wir schauen es uns gemeinsam an.</p>
+      <div class="q" id="bandHint">Schreib der <b>Person, die dir diesen Link geschickt hat</b>. Sie beantwortet dir alle Fragen.</div>
+      <a class="btn wa" id="bandWa" href="#" target="_blank" rel="noopener" hidden>Frage stellen · WhatsApp</a>
     </div>
   </section>
 
   <section>
     <div class="sec-eyebrow">Häufige Fragen</div>
     <h2>Kurz <em>beantwortet</em></h2>
-    <details><summary>Muss ich beim C9 hungern?</summary><p>Nein. Die ersten beiden Tage sind bewusst leicht, ab Tag 3 kochst du jeden Tag eine Mahlzeit aus unserem Rezeptbuch. Wie das genau aussieht, zeigen wir dir im Webinar.</p></details>
-    <details><summary>Passt das C9 zu mir?</summary><p>Das hängt von dir ab. Genau dafür ist das Webinar da: Du kannst deine Fragen stellen. Bei Erkrankungen oder Medikamenten sprich bitte vorher mit deiner Ärztin oder deinem Arzt.</p></details>
-    <details><summary>Was kostet das Webinar?</summary><p>Nichts. Das Webinar ist kostenlos und unverbindlich.</p></details>
+    <details><summary>Muss ich beim C9 hungern?</summary><p>Nein. Die ersten beiden Tage sind bewusst leicht, ab Tag 3 kochst du jeden Tag eine Mahlzeit aus unserem Rezeptbuch. Wie das genau aussieht, zeigen wir dir gerne.</p></details>
+    <details><summary>Passt das C9 zu mir?</summary><p>Das hängt von dir ab. Schreib uns deine Fragen, dann schauen wir es gemeinsam an. Bei Erkrankungen oder Medikamenten sprich bitte vorher mit deiner Ärztin oder deinem Arzt.</p></details>
     <details><summary>Lässt sich das C9 in den Alltag integrieren?</summary><p>Ja, ganz einfach. Der Tagesplan zeigt dir genau, was wann dran ist, und die Rezepte sind schnell gemacht. Arbeit, Familie und Termine laufen ganz normal weiter.</p></details>
-    <details><summary>Ist das C9 ein Abnehmprogramm?</summary><p>Nein. Im Mittelpunkt stehen 9 Tage mit leichtem Essen, viel Trinken, Bewegung und neuen Gewohnheiten, damit du dich wieder wohl in deiner Haut fühlst. Wie dein Körper darauf reagiert, ist ganz individuell. Mehr dazu erzählen dir die Experten im Webinar.</p></details>
-    <details><summary>Wann geht die Challenge los?</summary><p>Alle starten gemeinsam am selben Tag. Den Termin für den Gruppenstart erfährst du im Webinar.</p></details>
+    <details><summary>Ist das C9 ein Abnehmprogramm?</summary><p>Nein. Im Mittelpunkt stehen 9 Tage mit leichtem Essen, viel Trinken, Bewegung und neuen Gewohnheiten, damit du dich wieder wohl in deiner Haut fühlst. Wie dein Körper darauf reagiert, ist ganz individuell. Mehr dazu erzählen dir die Experten in den Videos.</p></details>
+    <details><summary>Wann geht die Challenge los?</summary><p>Alle starten gemeinsam am selben Tag. Den Termin für den Gruppenstart erfährst du von der Person, die dir diesen Link geschickt hat.</p></details>
     <div class="btns" style="margin-top:22px;" id="c9Cta"></div>
     <div id="shopBox"></div>
   </section>
 </main>
 
 <footer>
-  <div class="in">#werbung · More Success, unabhängige Forever-Partnerinnen und -Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Das Webinar gibt allgemeine Informationen und ersetzt keine ärztliche Beratung. Gezählt wird anonym, wie oft die Seite aufgerufen und die Umfrage geöffnet wird, ohne Name, Nummer oder Geräte-Kennung.</div>
+  <div class="in">#werbung · More Success, unabhängige Forever-Partnerinnen und -Partner. Produktangaben laut Forever Living Products. Nahrungsergänzungsmittel ersetzen keine ausgewogene, abwechslungsreiche Ernährung und gesunde Lebensweise. Die Videos geben allgemeine Informationen und ersetzen keine ärztliche Beratung. Gezählt wird anonym, wie oft die Seite aufgerufen und die Umfrage geöffnet wird, ohne Name, Nummer oder Geräte-Kennung.</div>
 </footer>
-
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="modal">
-    <button class="close" type="button" id="mClose" aria-label="Schließen">×</button>
-    <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="free">🎁 Kostenloses Webinar</div>
-    <h2 id="mTitle">Raus aus dem <em>Feiertags-Tief</em></h2>
-    <p>4 Experten, 1 Abend. Alles über das C9 und die Neujahrs-Challenge, und du kannst deine Fragen stellen.</p>
-    <div class="when">
-      <div><b>Mo, 28.12.</b><span>Datum</span></div>
-      <div><b id="mTime">folgt</b><span>Uhrzeit</span></div>
-      <div><b>online</b><span>kostenlos</span></div>
-    </div>
-    <ul>
-      <li><b>Rahel</b> · Ärztin für Innere Medizin</li>
-      <li><b>Maria</b> · Darm-Expertin</li>
-      <li><b>Claudia</b> · Ernährungsberaterin</li>
-      <li><b>Dominik</b> · Personal Trainer</li>
-    </ul>
-    <div class="how" id="mHow">So bist du dabei: Schreib einfach <b>„DABEI“</b> an die Person, die dir diesen Link geschickt hat. Du bekommst dann den Zoom-Link.</div>
-    <div id="mCta"></div>
-    <button class="later" type="button" id="mLater">Erst mehr über das C9 lesen</button>
-  </div>
-</div>
-
-<div class="overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-labelledby="zTitle">
-  <div class="modal zmodal">
-    <button class="close" type="button" id="zClose" aria-label="Schließen">×</button>
-    <div class="zicon" aria-hidden="true">🎉</div>
-    <h2 id="zTitle">Schön, dass du <em>dabei</em> bist!</h2>
-    <div class="zmsg">Melde dich jetzt bei der <b>Person, die dir diesen Link geschickt hat</b>, und frag nach dem <b>Zoom-Link</b> für das Webinar.</div>
-    <p>Mo, 28.12. · <span id="zTime">20:00 Uhr</span> · online und kostenlos</p>
-    <button class="btn" type="button" id="zOk">Alles klar</button>
-  </div>
-</div>
 
 <div class="overlay" id="testOverlay" role="dialog" aria-modal="true" aria-label="Mini-Test">
   <div class="modal tmodal">
@@ -381,8 +334,9 @@
 
 <script src="/ms-test-questions.js"></script>
 <script>
-  // ===== Hier eintragen, sobald bekannt =====
-  const WEBINAR_TIME = '20:00 Uhr';
+  // ===== Hier eintragen =====
+  // Aufzeichnung: youtube = Video-ID (z. B. 'ONAnW4uLv3M') ODER src = Pfad/URL zur MP4-Datei. Beides leer = Bereich ausgeblendet
+  const RECORDING = { youtube:'', src:'' };
   // Videos: src = Pfad zur MP4-Datei (z. B. '/img/webinar/rahel.mp4?v=3'), poster = Vorschaubild
   const VIDEOS = [
     { name:'Rahel',   role:'Ärztin für Innere Medizin', src:'/img/webinar/rahel.mp4?v=3', poster:'' },
@@ -399,9 +353,15 @@
   const slug = (pathSlug || new URLSearchParams(location.search).get('p') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
   let partner = null;
 
-  if(WEBINAR_TIME){ $('dateTime').textContent = 'online · ' + WEBINAR_TIME; $('mTime').textContent = WEBINAR_TIME; $('zTime').textContent = WEBINAR_TIME; }
+  if(RECORDING.youtube || RECORDING.src){
+    $('recBox').innerHTML = RECORDING.youtube
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(RECORDING.youtube)}?rel=0" title="Aufzeichnung: Alles über das C9" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : `<video controls playsinline preload="metadata" src="${esc(RECORDING.src)}"></video>`;
+    $('aufzeichnung').hidden = false;
+    const hv = $('heroVideo'); hv.href = '#aufzeichnung'; hv.textContent = 'Aufzeichnung ansehen';
+  }
 
-  const coverInner = (v) => `<span class="ey">Webinar 28.12.</span><span class="ini">${esc(v.name[0])}</span><span class="nm">${esc(v.name)}</span><span class="rl">${esc(v.role)}</span>`;
+  const coverInner = (v) => `<span class="ey">C9 Experten</span><span class="ini">${esc(v.name[0])}</span><span class="nm">${esc(v.name)}</span><span class="rl">${esc(v.role)}</span>`;
   $('videos').innerHTML = VIDEOS.map(v => `<div class="vid"><div class="frame">${v.src
     ? `<video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ''} src="${esc(v.src)}"></video>
        <button type="button" class="cover" aria-label="Video von ${esc(v.name)} abspielen">${coverInner(v)}<span class="play">Video ansehen</span></button>`
@@ -423,7 +383,7 @@
       const t = $('teaserText'); if(t) t.textContent = `Mach die Neujahrs-Umfrage von ${partner.name} und bekomm sofort deine persönliche Auswertung.`;
       document.querySelectorAll('.testteaser [data-test]').forEach(b => { b.textContent = 'Zur Umfrage'; });
     }
-    const webinarWa = partner ? waLink(`Hallo ${partner.name}, DABEI! Ich möchte beim kostenlosen Webinar am 28.12. um 20:00 dabei sein und mehr über das C9 erfahren. Schickst du mir bitte den Zugangslink?`) : '';
+    const askWa = partner ? waLink(`Hallo ${partner.name}, ich habe mir deine Seite zum C9 angeschaut und möchte gerne mehr darüber erfahren. Hast du kurz Zeit für meine Fragen?`) : '';
     if(partner){
       const pl = $('partnerLine'); pl.innerHTML = `Deine Begleitung: <b>${esc(partner.name)}</b>`; pl.hidden = false;
       const shop = (partner.shop && /^https:\/\//.test(partner.shop)) ? partner.shop : '';
@@ -432,42 +392,16 @@
         $('shopBox').innerHTML = `<div class="shopbox"><div class="pct">−15 %</div><div class="txt"><b>Gleich bestellen?</b> Mit dem Shop-Link von ${esc(partner.name)} aus dem Adventskalender sparst du 15 %.<small>Mindestbestellwert 30 €, gilt nur über diesen Link.</small></div><a class="btn" href="${esc(shop)}" target="_blank" rel="noopener">🛍️ Zum Shop von ${esc(partner.name)}</a></div>`;
       }
     }
-    if(webinarWa){
-      const hw = $('heroWa'); hw.href = webinarWa; hw.textContent = `Zum Webinar anmelden · WhatsApp an ${partner.name}`; hw.hidden = false; $('openInfo').hidden = true;
-      const bw = $('bandWa'); bw.href = webinarWa; bw.textContent = `Zum Webinar anmelden · WhatsApp an ${partner.name}`; bw.hidden = false; $('openInfo2').hidden = true;
-      $('mHow').innerHTML = `So bist du dabei: Tipp auf den Button und schick <b>„DABEI“</b> an ${esc(partner.name)}. Du bekommst dann den Zugangslink.`;
-      $('mCta').innerHTML = `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Ich bin dabei · WhatsApp an ${esc(partner.name)}</a>`;
-    } else {
-      $('mCta').innerHTML = `<button class="btn" type="button" data-zoom>Alles klar, ich bin dabei</button>`;
+    if(askWa){
+      const hw = $('heroWa'); hw.href = askWa; hw.textContent = `Fragen? WhatsApp an ${partner.name}`; hw.hidden = false;
+      const bw = $('bandWa'); bw.href = askWa; bw.textContent = `Frage stellen · WhatsApp an ${partner.name}`; bw.hidden = false;
+      $('bandHint').hidden = true;
     }
-    const q = slug ? '?p=' + encodeURIComponent(slug) : '';
-    $('c9Cta').innerHTML = (webinarWa ? `<a class="btn wa" href="${webinarWa}" target="_blank" rel="noopener">Zum Webinar anmelden</a>` : `<button class="btn green" type="button" data-open>Zum Webinar anmelden</button>`) +
+    $('c9Cta').innerHTML = (askWa ? `<a class="btn wa" href="${askWa}" target="_blank" rel="noopener">Fragen? WhatsApp an ${esc(partner.name)}</a>` : '') +
       `<button class="btn green" type="button" data-test style="background:transparent;color:var(--green);border:1.5px solid var(--green);">${partner ? 'Neujahrs-Umfrage machen' : 'Mini-Test: Was brauche ich für meinen Neustart?'}</button>`;
   }
 
-  // Pop-up bei jedem Öffnen der Seite
-  const overlay = $('overlay');
-  let lastFocus = null;
-  function openModal(){ lastFocus = document.activeElement; overlay.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(() => $('mClose').focus(), 50); }
-  function closeModal(){ overlay.classList.remove('open'); document.body.style.overflow = ''; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
-  $('mClose').addEventListener('click', closeModal);
-  $('mLater').addEventListener('click', closeModal);
-  // Allgemeine Version: Anmelde-Buttons zeigen den Hinweis "Frag nach dem Zoom-Link"
-  const zOverlay = $('zoomOverlay');
-  function openZoom(){ if(overlay.classList.contains('open')) overlay.classList.remove('open'); else lastFocus = document.activeElement; zOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(() => $('zOk').focus(), 50); }
-  function closeZoom(){ zOverlay.classList.remove('open'); document.body.style.overflow = ''; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
-  $('zClose').addEventListener('click', closeZoom);
-  $('zOk').addEventListener('click', closeZoom);
-  zOverlay.addEventListener('click', e => { if(e.target === zOverlay) closeZoom(); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && zOverlay.classList.contains('open')) closeZoom(); });
-  $('openInfo').addEventListener('click', openZoom);
-  $('openInfo2').addEventListener('click', openZoom);
-  document.addEventListener('click', e => { if(e.target.closest('[data-open]') || e.target.closest('[data-zoom]')) openZoom(); });
-  overlay.addEventListener('click', e => { if(e.target === overlay || e.target.closest('[data-close]')) closeModal(); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-
   renderCtas();
-  setTimeout(openModal, 700);
 
   if(slug){
     fetch('/.netlify/functions/c9-neujahr?p=' + encodeURIComponent(slug))
@@ -526,10 +460,10 @@
       <ul>${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       ${obst ? `<div class="tbox">${esc(obst)}</div>` : ''}
       <div class="tbox"><b>Dein größter Hebel im Alltag:</b> ${esc(T.levers[lever] || '')}.</div>
-      <div class="tcta"><p>${groupy ? 'Ein klarer Plan und eine Gruppe, die mitzieht: genau so funktioniert die C9 Neujahrs-Challenge. ' : ''}Im kostenlosen Webinar am 28.12. erfährst du, wie die Challenge zu deinem Ziel passt, und kannst deine Fragen stellen.</p>
-      <button class="btn" type="button" data-towebinar>Zum kostenlosen Webinar</button></div></div>`;
+      <div class="tcta"><p>${groupy ? 'Ein klarer Plan und eine Gruppe, die mitzieht: genau so funktioniert die C9 Neujahrs-Challenge. ' : ''}In den Videos erfährst du, wie das C9 abläuft und worauf es ankommt.</p>
+      <button class="btn" type="button" data-tovideos>Zu den Videos</button></div></div>`;
   }
-  $('tBody').addEventListener('click', e => { if(e.target.closest('[data-towebinar]')){ tClose(); openModal(); } });
+  $('tBody').addEventListener('click', e => { if(e.target.closest('[data-tovideos]')){ tClose(); $(RECORDING.youtube || RECORDING.src ? 'aufzeichnung' : 'experten').scrollIntoView({ behavior:'smooth' }); } });
 
   // Leiser Schneefall im Kopfbereich
   (function(){
