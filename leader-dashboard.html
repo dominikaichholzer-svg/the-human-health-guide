@@ -810,8 +810,8 @@
     </section>
 
     <section class="card" id="getfitCard" hidden>
-      <h2 class="card-title">Dein Link: Webinar &amp; C9 🎁</h2>
-      <p class="progress-sub" style="font-size:13.5px;">Deine persönliche Infoseite zum kostenlosen Webinar am 28.12. um 20:00 Uhr und zur C9 Neujahrs-Challenge. Wer über deinen Link kommt, schreibt dir „DABEI“ auf WhatsApp und macht deine Neujahrs-Umfrage (zählt bei Road to 200).</p>
+      <h2 class="card-title">Dein Link: C9-Infoseite 🎁</h2>
+      <p class="progress-sub" style="font-size:13.5px;">Deine persönliche Infoseite zur C9 Neujahrs-Challenge mit den Videos von 4 Experten. Wer über deinen Link kommt, kann dir direkt auf WhatsApp schreiben und macht deine Neujahrs-Umfrage (zählt bei Road to 200).</p>
       <div class="note-box" style="word-break:break-all; margin:10px 0;" id="getfitLink"></div>
       <button class="btn" type="button" id="getfitCopyBtn">Link kopieren</button>
       <p class="progress-sub" style="font-size:13px; margin-top:12px;">Vorschlag für deine Nachricht:</p>
@@ -1428,7 +1428,7 @@
 
   // ============ Weihnachts-Geschenke-Umfrage (nur in Sondermonaten mit xmas) ============
   const GESCHENKE_PAGES = ['alicia','bianca','chiara','laura','sandra','kathrin','ramona','sarah','rebecca','sandy','caroline','frank','nagel','melanie','stefanie'];
-  // Persönliche Webinar- und C9-Infoseite (/getfit/kürzel), nur wenn das Kürzel bei Road to 200 hinterlegt ist
+  // Persönliche C9-Infoseite (/getfit/kürzel), nur wenn das Kürzel bei Road to 200 hinterlegt ist
   let getfitShown = false;
   async function renderGetfit(slug){
     const card = document.getElementById('getfitCard');
@@ -1438,7 +1438,7 @@
       if(!r.ok){ card.hidden = true; return; }
     } catch(e){ card.hidden = true; return; }
     const url = 'https://mein-quiz-health.netlify.app/getfit/' + slug;
-    const msg = 'Hey 😊 Am 28.12. um 20:00 Uhr gibt es ein kostenloses Online-Webinar mit 4 Experten: Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer. Thema: wie du nach den Feiertagen wieder leicht ins neue Jahr startest. Alle Infos und die Anmeldung hier: ' + url;
+    const msg = 'Hey 😊 Magst du nach den Feiertagen wieder leicht ins neue Jahr starten? Hier erklären dir 4 Experten in kurzen Videos, wie das C9 abläuft: Ärztin, Darm-Expertin, Ernährungsberaterin und Personal Trainer. Schau gerne rein und schreib mir, wenn du Fragen hast: ' + url;
     document.getElementById('getfitLink').textContent = url;
     document.getElementById('getfitMsg').textContent = msg;
     card.hidden = false;
